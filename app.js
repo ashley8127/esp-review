@@ -1249,14 +1249,21 @@ function renderExam() {
     <p class="lead">Làm thẳng trên web theo đúng form đề Final Test. Ngữ pháp điền từ được chấm tự động; các câu mở có thể chấm bằng AI (Gemini) hoặc tự chấm Đúng/Sai.</p>
     <details class="settings-box">
       <summary>⚙️ Cài đặt chấm AI (Gemini) ${keySet ? '· đã có key ✓' : '· chưa có key'}</summary>
+      ${keySet ? `
+      <p class="lead">Chấm AI đang bật — key đã có sẵn, bạn không cần nhập gì thêm.</p>
+      <div class="settings-row">
+        <span class="key-masked" title="Key đã được che bớt">🔑 ${maskGeminiKey(getGeminiKey())}</span>
+        ${geminiKeySource() === 'browser' ? '<button class="btn" onclick="clearGeminiKey()">Xóa key</button>' : ''}
+      </div>
+      <div id="gemini-status" class="hint">Đã có key Gemini — chấm AI đang bật.</div>
+      ${geminiKeySource() === 'file' ? '<p class="hint">Key được nạp sẵn từ file <code>config.local.js</code> trên máy này — xóa file đó để gỡ key.</p>' : ''}` : `
       <p class="lead">Nhập API key Gemini để bật chấm AI và chatbot. Key chỉ lưu trong trình duyệt của bạn, không gửi đi đâu khác và không lưu vào repo.</p>
       <div class="settings-row">
-        <input type="password" id="gemini-key-input" placeholder="Dán API key Gemini (AIza…)" value="">
+        <input type="password" id="gemini-key-input" placeholder="Dán API key Gemini" value="">
         <button class="btn primary" onclick="saveGeminiKey()">Lưu key</button>
-        <button class="btn" onclick="clearGeminiKey()">Xóa key</button>
       </div>
-      <div id="gemini-status" class="hint">${keySet ? 'Đã có key Gemini — chấm AI đang bật.' : 'Chưa có key: các câu mở dùng tự chấm Đúng/Sai.'}</div>
-      <p class="hint">Hoặc tạo file <code>config.local.js</code> cạnh <code>index.html</code> với nội dung <code>window.GEMINI_API_KEY = 'KEY_CUA_BAN';</code> (file này đã có trong .gitignore nên không bao giờ bị commit).</p>
+      <div id="gemini-status" class="hint">Chưa có key: các câu mở dùng tự chấm Đúng/Sai.</div>
+      <p class="hint">Hoặc tạo file <code>config.local.js</code> cạnh <code>index.html</code> với nội dung <code>window.GEMINI_API_KEY = 'KEY_CUA_BAN';</code> (file này đã có trong .gitignore nên không bao giờ bị commit).</p>`}
     </details>
     <div id="ai-note"></div>
     <div id="timer-note"></div>
@@ -1478,6 +1485,18 @@ function getGeminiKey() {
   if (typeof window !== 'undefined' && window.GEMINI_API_KEY) return window.GEMINI_API_KEY;
   return localStorage.getItem(GEMINI_KEY) || '';
 }
+// Where the active key comes from: 'file' (config.local.js, pre-loaded) or 'browser' (typed + saved) or ''.
+function geminiKeySource() {
+  if (typeof window !== 'undefined' && window.GEMINI_API_KEY) return 'file';
+  if (localStorage.getItem(GEMINI_KEY)) return 'browser';
+  return '';
+}
+// Masked display only — never show the full key in the UI.
+function maskGeminiKey(k) {
+  k = String(k || '');
+  if (k.length <= 8) return '••••••••';
+  return k.slice(0, 4) + '••••••••' + k.slice(-4);
+}
 function updateGeminiSettingsUI(msg) {
   const status = document.getElementById('gemini-status');
   if (status) status.textContent = msg;
@@ -1489,10 +1508,16 @@ function saveGeminiKey() {
   const v = (inp && inp.value || '').trim();
   if (!v) { updateGeminiSettingsUI('Bạn chưa nhập key.'); return; }
   localStorage.setItem(GEMINI_KEY, v);
-  if (inp) inp.value = '';
-  updateGeminiSettingsUI('Đã lưu key Gemini — chấm AI đang bật.');
+  // Hide the input row now that a key is saved — no empty input left behind.
+  const row = inp && inp.closest('.settings-row');
+  if (row) row.style.display = 'none';
+  updateGeminiSettingsUI('Đã lưu key Gemini (' + maskGeminiKey(v) + ') — chấm AI đang bật.');
 }
 function clearGeminiKey() {
+  if (geminiKeySource() === 'file') {
+    updateGeminiSettingsUI('Key đang nạp từ file config.local.js trên máy này — xóa file đó để gỡ key.');
+    return;
+  }
   localStorage.removeItem(GEMINI_KEY);
   updateGeminiSettingsUI('Đã xóa key. Các câu mở dùng tự chấm Đúng/Sai.');
 }

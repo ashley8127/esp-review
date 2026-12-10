@@ -126,15 +126,19 @@ Tối đa 50 lần nộp gần nhất được giữ lại.
 
 #### Cách cung cấp API key Gemini (key không bao giờ bị commit)
 
-Key **không** lưu trong repo và **không** hard-code trong code. Có hai cách:
+Key **không** lưu trong repo và **không** hard-code trong code. Người dùng
+**không cần nhập key thủ công**: file `config.local.js` (đã có sẵn trên máy,
+cạnh `index.html`) được nạp **đồng bộ trước `app.js`**, nên key đã có sẵn ngay
+khi web mở lên — mục "Cài đặt chấm AI (Gemini)" chỉ hiện "Đã có key sẵn ✓"
+với key đã che bớt (4 ký tự đầu + 4 ký tự cuối), không hiện ô nhập trống.
+Chỉ khi máy chưa có file này mới hiện ô nhập key (lưu vào localStorage,
+xóa được bằng nút "Xóa key").
 
-1. Nhập key trong web: mở lớp ôn thi → mục "Cài đặt chấm AI (Gemini)" → dán key → Lưu key.
-   Key chỉ lưu trong localStorage của trình duyệt (có thể xóa bằng nút "Xóa key").
-2. Tạo file `config.local.js` cạnh `index.html` với nội dung:
-   ```js
-   window.GEMINI_API_KEY = 'KEY_CUA_BAN';
-   ```
-   File này đã có trong `.gitignore` nên không bao giờ bị commit.
+Tạo file `config.local.js` với nội dung:
+```js
+window.GEMINI_API_KEY = 'KEY_CUA_BAN';
+```
+File này đã có trong `.gitignore` nên không bao giờ bị commit.
 
 Lấy key miễn phí tại [Google AI Studio](https://aistudio.google.com/apikey).
 Nếu chưa có key hoặc gọi API lỗi, web hiện thông báo rõ ràng và tự động dùng lại

@@ -89,17 +89,17 @@ html[data-theme="dark"] body {
 header {
   background: var(--grad-header);
   color: #fff;
-  padding: 30px 0 26px;
-  border-radius: 0 0 28px 28px;
+  padding: 12px 0 10px;
+  border-radius: 0 0 18px 18px;
   box-shadow: var(--shadow);
 }
-header h1 { margin: 0; font-size: 27px; line-height: 1.25; letter-spacing: -.02em; font-weight: 800; }
-header .sub { margin: 6px 0 0; opacity: .92; font-size: 15px; }
+header h1 { margin: 0; font-size: 20px; line-height: 1.25; letter-spacing: -.02em; font-weight: 800; }
+header .sub { margin: 2px 0 0; opacity: .92; font-size: 13px; }
 .header-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
 .theme-btn {
-  flex-shrink: 0; margin-top: 4px;
+  flex-shrink: 0; margin-top: 2px;
   border: 1px solid rgba(255, 255, 255, .55); background: rgba(255, 255, 255, .16);
-  color: #fff; border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 600; cursor: pointer;
+  color: #fff; border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600; cursor: pointer;
 }
 .theme-btn:hover { background: rgba(255, 255, 255, .3); }
 
@@ -180,10 +180,10 @@ p.lead { color: var(--muted); margin-top: 0; }
 .tab.active { background: var(--grad-btn); border: none; color: #fff; box-shadow: 0 8px 20px rgba(236, 72, 153, .3); }
 
 /* Flashcards */
-.deck { max-width: 640px; margin: 20px auto 0; }
+.deck { max-width: 880px; margin: 20px auto 0; }
 .flashcard {
   background: var(--surface); border: 1px solid var(--border); border-radius: 26px;
-  box-shadow: var(--shadow-lg); min-height: 280px; padding: 32px 26px; cursor: pointer;
+  box-shadow: var(--shadow-lg); min-height: 440px; padding: 48px 40px; cursor: pointer;
   display: flex; flex-direction: column; justify-content: center; align-items: center;
   text-align: center; transition: transform .14s ease, border-color .14s ease;
 }
@@ -193,12 +193,12 @@ p.lead { color: var(--muted); margin-top: 0; }
 .flashcard .face.back { display: none; }
 .flashcard.flipped .face.front { display: none; }
 .flashcard.flipped .face.back { display: block; }
-.fc-kicker { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 16px; font-weight: 700; }
-.fc-term { font-size: 34px; font-weight: 800; line-height: 1.25; letter-spacing: -.02em; }
-.fc-hint { margin-top: 20px; font-size: 13px; color: var(--muted); }
-.fc-vi { font-size: 26px; font-weight: 800; color: var(--accent-dark); margin-bottom: 14px; letter-spacing: -.01em; }
-.fc-en { font-size: 16px; line-height: 1.65; }
-.fc-ex { font-size: 14.5px; color: var(--muted); font-style: italic; margin-top: 14px; line-height: 1.65; }
+.fc-kicker { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 20px; font-weight: 700; }
+.fc-term { font-size: 44px; font-weight: 800; line-height: 1.25; letter-spacing: -.02em; }
+.fc-hint { margin-top: 24px; font-size: 14px; color: var(--muted); }
+.fc-vi { font-size: 32px; font-weight: 800; color: var(--accent-dark); margin-bottom: 16px; letter-spacing: -.01em; }
+.fc-en { font-size: 18px; line-height: 1.65; }
+.fc-ex { font-size: 16px; color: var(--muted); font-style: italic; margin-top: 16px; line-height: 1.65; }
 .deck-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin: 18px 0 10px; }
 .deck-progress { font-weight: 800; font-size: 15px; min-width: 76px; text-align: center; }
 .badge-learned {
@@ -294,6 +294,11 @@ html[data-theme="dark"] .context-box { border-color: #713f12; }
   flex: 1; min-width: 220px; border: 1px solid var(--border); border-radius: var(--radius-sm);
   padding: 10px 14px; font: inherit; font-size: 14.5px; background: var(--surface-tint); color: var(--text);
 }
+.key-masked {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 700;
+  background: var(--green-soft); color: var(--green); border: 1px solid var(--green);
+  border-radius: var(--radius-sm); padding: 10px 14px;
+}
 .notice {
   background: var(--amber-soft); border: 1px solid var(--amber); color: var(--text);
   border-radius: var(--radius); padding: 13px 18px; margin: 12px 0; font-size: 14.5px;
@@ -336,11 +341,11 @@ html[data-theme="dark"] .context-box { border-color: #713f12; }
 .empty { color: var(--muted); padding: 24px 0; text-align: center; }
 
 @media (max-width: 640px) {
-  header h1 { font-size: 22px; }
+  header h1 { font-size: 18px; }
   .grid { grid-template-columns: 1fr; }
   input.blank { width: 120px; }
-  .fc-term { font-size: 28px; }
-  .flashcard { min-height: 230px; padding: 24px 18px; }
+  .fc-term { font-size: 34px; }
+  .flashcard { min-height: 340px; padding: 32px 20px; }
 }
 
 /* Loading state */

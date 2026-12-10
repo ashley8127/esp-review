@@ -41,6 +41,22 @@ Mỗi topic là một bài học với hai phần:
 - **Bài tập**: bài tập trong giáo trình của topic đó (trắc nghiệm bấm chọn, chấm đúng/sai ngay;
   câu hỏi mở có nút "Xem đáp án"). Cả 12 topic đều có bài tập.
 
+### Lớp Ngữ pháp — 12 chuyên đề (theo giáo trình)
+
+Mỗi topic có một chuyên đề ngữ pháp lấy từ mục 3.1 Grammar revision của giáo trình:
+
+1. Past Simple & Present Perfect · 2. Describing function & Prepositions of place
+3. Passive Voice · 4. allow / enable / let / make / have / get
+5. Relative clauses with a participle · 6. Predictions: certainty expressions
+7. If-sentences, types 1 and 2 · 8. Instructions / complex instructions
+9. If X, then Y · Do until · Do while · 10. -ing form: as noun and after prepositions
+11. Warnings · 12. Requirements: need to, have to, must
+
+Mỗi chuyên đề gồm: giải thích ngắn gọn bằng tiếng Việt + ví dụ lấy từ giáo trình,
+rồi làm bài tập ngữ pháp của topic đó (trắc nghiệm chấm ngay khi bấm chọn;
+câu mở viết đáp án rồi bấm **\"Chấm tất cả bằng AI\"** — chấm gộp trong 1 lần gọi Gemini,
+hoặc tự chấm Đúng/Sai từng câu nếu chưa có key). Tiến độ từng chuyên đề lưu trong trình duyệt.
+
 ### Lớp ôn thi — Final Test EIT (45 điểm, đúng form đề)
 
 - **Q1 Vocabulary** (10 điểm): giải nghĩa 5 thuật ngữ + ví dụ, xem đáp án mẫu, tự chấm.
@@ -78,19 +94,33 @@ và từng câu hỏi kèm câu trả lời của bạn, đáp án mẫu và k�
 Xem lại ở mục **"Lịch sử làm bài"** (thẻ ở trang chủ) — bấm vào một lần nộp để xem lại toàn bộ bài.
 Tối đa 50 lần nộp gần nhất được giữ lại.
 
+### Giới hạn 60 phút + toàn màn hình
+
+- Mỗi đề thi (Final Test EIT và đề luyện tổng hợp) làm trong **60 phút**.
+  Bấm **\"Bắt đầu làm bài\"** để bắt đầu tính giờ — đồng hồ đếm ngược (mm:ss) hiện trong bảng điểm,
+  cảnh báo khi còn 10 phút và 5 phút, **hết giờ tự động nộp** và lưu vào lịch sử (ghi chú \"Hết giờ\").
+  Mốc bắt đầu lưu trong trình duyệt nên tắt trang hay tải lại cũng không reset giờ.
+  Nút **\"Làm lại\"** xóa bài làm cũ và bắt đầu tính giờ lại từ đầu.
+- Nút **\"⛶ Toàn màn hình\"** ở đầu trang ôn thi: làm bài toàn màn hình (bấm lại hoặc phím Esc để thoát).
+
 ### Chấm điểm
 
 - **Ngữ pháp điền từ (Q3.1)**: chấm tự động theo quy tắc (so khớp đáp án, không phân biệt hoa/thường).
 - **Câu mở (Q1, Q2, Q3.2, Q4)**: chấm bằng AI Gemini theo nghĩa
   (Đúng / Đúng một phần / Sai + nhận xét ngắn bằng tiếng Việt) — xem mục Chấm AI dưới.
   Nếu không dùng AI thì tự chấm Đúng/Sai ở từng câu. Tự chấm (nếu có) được ưu tiên hơn điểm AI.
+- **\"Đã làm\"** đếm số câu đã viết đáp án (kể cả câu chưa chấm), nên nộp bài được ngay khi
+  đã làm ít nhất một câu mà chưa tự chấm câu nào.
 - **Bảng điểm** ở đầu mỗi đề hiện: điểm đã đạt / tổng điểm, số câu đúng / tổng số câu, số câu đã làm.
 
 ### Chấm bằng AI (Gemini) + chatbot "Hỏi về đáp án"
 
 - Nút **"Chấm bằng AI"** ở mỗi đề: gửi các câu mở đã viết đáp án cho Gemini
-  (model `gemini-2.0-flash`) để chấm theo nghĩa, trả về từng câu: Đúng / Đúng một phần / Sai
-  kèm nhận xét ngắn. Kết quả AI lưu lại cùng bài làm.
+  (model `gemini-3.5-flash` — model `gemini-2.0-flash` đã bị Google ngừng hỗ trợ)
+  để chấm theo nghĩa, trả về từng câu: Đúng / Đúng một phần / Sai
+  kèm nhận xét ngắn. **Tất cả câu mở của một đề được chấm gộp trong 1 lần gọi API duy nhất.**
+  Kết quả AI lưu lại cùng bài làm. Lớp Ngữ pháp dùng chung cách chấm này
+  (nút "Chấm tất cả bằng AI" cho cả chuyên đề).
 - Ô chat **"Hỏi về đáp án"** ở cuối trang ôn thi: hỏi vì sao một đáp án đúng/sai,
   Gemini giải thích dựa trên đề thi và đáp án mẫu (không bịa ngoài tài liệu).
 
@@ -125,11 +155,28 @@ chỉ đổi sang tông tối dịu hơn.
 - `data/mock-pool.json` — nguồn trộn đề luyện: 12 bài đọc chính trong giáo trình
   + 91 câu hỏi đọc hiểu có đáp án mẫu, 65 bài ngữ pháp (84 chỗ trống),
   109 câu mô tả chức năng, 5 context đặt câu hỏi (24 câu).
+- `data/grammar.json` — giải thích ngữ pháp 12 topic: điểm ngữ pháp, tóm tắt tiếng Việt,
+  quy tắc + ví dụ (trích từ mục 3.1 Grammar revision của giáo trình).
+  Bài tập ngữ pháp lấy từ `data/topic-exercises.json` (38 bài, kể cả bài dịch).
 
 Tiến độ học ("Đã thuộc"), bài làm thi thử, đề luyện đang làm và lịch sử nộp bài
 lưu trong localStorage của trình duyệt (các key `esp-learned`, `esp-exam`, `esp-mock`,
-`esp-history`, `esp-theme`, `esp-gemini-key`), nên refresh trang không mất.
+`esp-grammar`, `esp-history`, `esp-theme`, `esp-gemini-key`), nên refresh trang không mất.
 Nút "Làm lại" trong lớp ôn thi sẽ xóa bài làm của đề đó.
+
+
+## Hiệu năng
+
+- **Tải dữ liệu lười (lazy loading)**: trang chủ chỉ tải `vocab.json`; mỗi trang chỉ tải
+  đúng file dữ liệu nó cần (lớp học: vocab + gloss + exercises; ôn thi: exam + pool + vocab;
+  ngữ pháp: grammar + exercises). Dữ liệu đã tải được giữ trong bộ nhớ nên mở lại là tức thì;
+  đang tải thì hiện trạng thái loading thay vì trang trắng.
+- **Chấm AI gộp**: tất cả câu mở của một đề (hoặc một chuyên đề ngữ pháp) chấm trong
+  **1 lần gọi Gemini** thay vì 1 lần gọi mỗi câu.
+- **Ít re-render**: tự chấm, chấm ngữ pháp, chấm AI và chatbot chỉ cập nhật đúng câu/bảng điểm
+  bị thay đổi — không vẽ lại toàn bộ trang, không mất vị trí cuộn hay vị trí con trỏ khi đang gõ.
+- **Autosave có debounce**: bài làm tự lưu sau 400ms ngừng gõ; nộp bài/chấm AI luôn đồng bộ
+  nội dung đang gõ trước khi tính điểm, nên không mất chữ.
 
 ## Quy trình làm việc với repo
 

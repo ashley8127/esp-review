@@ -1,17 +1,45 @@
 /* ESP review web app — vanilla JS SPA, no build step.
-   Features: 12-topic class (flashcards + exercises), Final Test EIT,
-   mixed Final-Test-form mock exams, attempt history, Gemini AI grading + chatbot. */
+   Features: 12-topic class (flashcards + exercises), Grammar class,
+   Final Test EIT, mixed Final-Test-form mock exams, attempt history,
+   Gemini AI grading + chatbot, 60-minute exam timer, fullscreen. */
 const app = document.getElementById('app');
 const crumbs = document.getElementById('crumbs');
 
-let DATA = { vocab: null, gloss: null, exercises: null, exam: null, pool: null };
+let DATA = { vocab: null, gloss: null, exercises: null, exam: null, pool: null, grammar: null };
+
+/* Lazy loading: each JSON is fetched once, on first use, and cached in DATA. */
+const DATA_URLS = {
+  vocab: 'data/vocab.json', gloss: 'data/vi-gloss.json',
+  exercises: 'data/topic-exercises.json', exam: 'data/exam.json',
+  pool: 'data/mock-pool.json', grammar: 'data/grammar.json',
+};
+const DATA_PROMISES = {};
+function ensureData(...keys) {
+  const missing = keys.filter(k => !DATA[k]);
+  if (!missing.length) return Promise.resolve(true);
+  const jobs = missing.map(k => {
+    if (!DATA_PROMISES[k]) {
+      DATA_PROMISES[k] = fetchJSON(DATA_URLS[k]).then(d => { DATA[k] = d; return d; });
+    }
+    return DATA_PROMISES[k];
+  });
+  return Promise.all(jobs).then(() => true);
+}
+let routeSeq = 0; // guards against stale renders when navigating fast
+function loadingHtml(msg) {
+  return `<div class="loading"><div class="spinner"></div><p>${esc(msg || 'Đang tải dữ liệu…')}</p></div>`;
+}
 
 const LEARNED_KEY = 'esp-learned';   // { "Topic01::term": true }
 const EXAM_KEY = 'esp-exam';         // final test state
-const MOCK_KEY = 'esp-mock';         // { exam, answers, marks, ai, checked }
+const MOCK_KEY = 'esp-mock';         // { exam, answers, marks, ai, checked, startedAt }
 const HISTORY_KEY = 'esp-history';   // [attempts]
 const THEME_KEY = 'esp-theme';       // 'light' | 'dark'
 const GEMINI_KEY = 'esp-gemini-key'; // Gemini API key, browser only
+const GRAMMAR_KEY = 'esp-grammar';   // { [topicId]: { answers, mcq, marks, ai } }
+const TIMEOUT_NOTICE_KEY = 'esp-timeout-notice'; // exam type auto-submitted on timeout
+
+const EXAM_LIMIT_MS = 60 * 60 * 1000; // 60-minute limit for both exam types
 
 const FINAL_PFX = { explain: 'q1', reading: 'q2', blank: 'q3b', enabling: 'q3e', qa: 'q4' };
 const MOCK_PFX = { explain: 'm1', reading: 'm2', blank: 'm3b', enabling: 'm3e', qa: 'm4' };
@@ -72,17 +100,14 @@ function toggleTheme() {
 }
 
 async function init() {
-  const [vocab, gloss, exercises, exam, pool] = await Promise.all([
-    fetchJSON('data/vocab.json'),
-    fetchJSON('data/vi-gloss.json'),
-    fetchJSON('data/topic-exercises.json'),
-    fetchJSON('data/exam.json'),
-    fetchJSON('data/mock-pool.json'),
-  ]);
-  DATA = { vocab, gloss, exercises, exam, pool };
   applyTheme();
   const toggle = document.getElementById('theme-toggle');
   if (toggle) toggle.addEventListener('click', toggleTheme);
+  document.addEventListener('fullscreenchange', () => {
+    const btn = document.getElementById('fs-toggle');
+    if (btn) btn.textContent = document.fullscreenElement ? '⛶ Thoát toàn màn hình' : '⛶ Toàn màn hình';
+  });
+  setInterval(tickTimers, 1000);
   route();
   window.addEventListener('hashchange', route);
 }
@@ -94,12 +119,27 @@ function setCrumbs(parts) {
       : `<span>${esc(p.label)}</span>`).join('');
 }
 
-function route() {
+async function route() {
+  const mySeq = ++routeSeq;
   const hash = location.hash.replace(/^#/, '');
   const [page, arg] = hash.split('/');
+  // Lazy-load only the data each page needs; show a light loading state.
+  const needs = {
+    '': ['vocab'],
+    'class': ['vocab'],
+    'topic': ['vocab', 'gloss', 'exercises'],
+    'exam': ['exam', 'pool', 'vocab', 'gloss'],
+    'grammar': ['vocab', 'exercises', 'grammar'],
+  };
+  const keys = needs[page] || [];
+  if (keys.some(k => !DATA[k])) app.innerHTML = loadingHtml();
+  await ensureData(...keys);
+  if (mySeq !== routeSeq) return; // user navigated away while loading
   if (page === 'class') return renderClass();
   if (page === 'topic' && arg) return renderLesson(parseInt(arg, 10));
   if (page === 'exam') return renderExam();
+  if (page === 'grammar' && arg) return renderGrammarTopic(parseInt(arg, 10));
+  if (page === 'grammar') return renderGrammarHome();
   if (page === 'history' && arg) return renderHistoryDetail(arg);
   if (page === 'history') return renderHistory();
   return renderHome();
@@ -127,6 +167,12 @@ function renderHome() {
         <h3>Lớp ôn thi — Final Test EIT</h3>
         <p>Làm thẳng trên web theo đúng form đề Final Test: từ vựng, đọc hiểu, ngữ pháp, speaking &amp; writing. Có đáp án, tự chấm và chấm bằng AI.</p>
         <div class="meta">${DATA.exam ? `${DATA.exam.title} · ${DATA.exam.total_points} điểm` : 'Đang tải dữ liệu…'} · Có thêm đề luyện tổng hợp</div>
+      </div>
+      <div class="card" onclick="location.hash='#grammar'">
+        <div class="big">✍️</div>
+        <h3>Lớp Ngữ pháp</h3>
+        <p>Ngữ pháp từng topic trong giáo trình: giải thích ngắn gọn + ví dụ, rồi làm bài tập ngữ pháp — chấm bằng AI theo nghĩa.</p>
+        <div class="meta">${grammarStats().total ? `12 chuyên đề · ${grammarStats().total} bài tập · Đã làm ${grammarStats().done}` : 'Đang tải dữ liệu…'}</div>
       </div>
       <div class="card" onclick="location.hash='#history'">
         <div class="big">🕘</div>
@@ -320,6 +366,30 @@ function renderLessonProgress(id) {
 }
 
 /* ---- Exercises tab (textbook exercises, all 12 topics) ---- */
+let exLookup = {}; // `${topicId}-${idx}` -> exercise object (no data in onclick attrs)
+
+function parseTFSet(ex) {
+  // Grouped True/False set: "Mark True or False: a) ... b) ..." with answer "a-False, b-True, ..."
+  if (!ex.options || ex.options.length !== 2 || ex.options[0] !== 'True' || ex.options[1] !== 'False') return null;
+  if (!ex.answer || typeof ex.answer !== 'string') return null;
+  const ansParts = [...ex.answer.matchAll(/([a-e]|\d+)[\.\-\)]\s*(True|False)/gi)]
+    .map(m => ({ label: m[1].toLowerCase(), value: m[2] }));
+  if (ansParts.length < 2) return null;
+  const q = ex.question || '';
+  const introMatch = q.match(/^(.*?mark true or false:?)\s*/i);
+  const intro = introMatch ? introMatch[1] : 'Mark True or False:';
+  const rest = introMatch ? q.slice(introMatch[0].length) : q;
+  const marks = [...rest.matchAll(/(?:^|\s)([a-e]|\d+)[\.\)]\s+/g)];
+  if (marks.length !== ansParts.length) return null;
+  const items = marks.map((m, idx) => {
+    const start = m.index + m[0].length;
+    const end = idx + 1 < marks.length ? marks[idx + 1].index : rest.length;
+    return { label: m[1].toLowerCase(), text: rest.slice(start, end).trim().replace(/\s+/g, ' ') };
+  });
+  if (!items.every((it, idx) => it.label === ansParts[idx].label)) return null;
+  return { intro, items: items.map((it, idx) => ({ ...it, value: ansParts[idx].value })) };
+}
+
 function renderExerciseTab() {
   const body = document.getElementById('lesson-body');
   const id = parseInt(location.hash.split('/')[1], 10);
@@ -329,9 +399,29 @@ function renderExerciseTab() {
     return;
   }
   body.innerHTML = entry.exercises.map((ex, i) => {
+    const key = `${id}-${i}`;
+    exLookup[key] = ex;
     if (ex.options && ex.options.length) {
-      const opts = ex.options.map((o, j) =>
-        `<button class="option" onclick="answerMCQ(this, ${JSON.stringify(ex.answer ?? '')}, ${j})">${esc(o)}</button>`).join('');
+      const tf = parseTFSet(ex);
+      if (tf) {
+        return `<div class="exercise">
+          <div class="tag">${esc(ex.type || 'exercise')}</div>
+          <div class="q">${i + 1}. ${esc(tf.intro)}</div>
+          ${tf.items.map((it, j) => `
+            <div class="tf-row" data-tf="${key}-${j}">
+              <span class="tf-label">${esc(it.label)}.</span>
+              <span class="tf-text">${esc(it.text)}</span>
+              <span class="tf-btns">
+                <button class="btn small" onclick="answerTF(this, '${key}', ${j}, 'True')">True</button>
+                <button class="btn small" onclick="answerTF(this, '${key}', ${j}, 'False')">False</button>
+              </span>
+              <span class="feedback"></span>
+            </div>`).join('')}
+          <div class="feedback tf-summary"></div>
+        </div>`;
+      }
+      const opts = ex.options.map(o =>
+        `<button class="option" onclick="answerMCQ(this, '${key}')">${esc(o)}</button>`).join('');
       return `<div class="exercise">
         <div class="tag">${esc(ex.type || 'exercise')}</div>
         <div class="q">${i + 1}. ${esc(ex.question)}</div>
@@ -348,25 +438,291 @@ function renderExerciseTab() {
   }).join('');
 }
 
-function answerMCQ(btn, correctAnswer, idx) {
+function answerTF(btn, key, j, chosen) {
+  const ex = exLookup[key];
+  const tf = ex ? parseTFSet(ex) : null;
+  if (!tf) return;
+  const row = btn.closest('.tf-row');
+  const correct = tf.items[j].value;
+  const ok = chosen.toLowerCase() === correct.toLowerCase();
+  row.querySelectorAll('.tf-btns .btn').forEach(b => { b.disabled = true; });
+  btn.classList.add(ok ? 'correct' : 'wrong');
+  const fb = row.querySelector('.feedback');
+  fb.textContent = ok ? 'Đúng ✓' : 'Sai — đáp án: ' + correct;
+  fb.className = 'feedback ' + (ok ? 'ok' : 'no');
+  const box = btn.closest('.exercise');
+  const rows = box.querySelectorAll('.tf-row');
+  let done = 0, right = 0;
+  rows.forEach(r => {
+    const f = r.querySelector('.feedback');
+    if (f && f.textContent) { done++; if (f.classList.contains('ok')) right++; }
+  });
+  const sum = box.querySelector('.tf-summary');
+  if (sum) sum.textContent = done ? `Đã làm ${done}/${rows.length} câu — đúng ${right}.` : '';
+}
+
+function answerMCQ(btn, key) {
+  const ex = exLookup[key];
+  if (!ex) return;
   const box = btn.closest('.exercise');
   const opts = box.querySelectorAll('.option');
   const fb = box.querySelector('.feedback');
-  const chosen = btn.textContent.trim();
-  const norm = s => String(s).trim().toLowerCase().replace(/^([a-d])[\.\)]\s*/, '$1');
-  const isRight = correctAnswer
-    ? (norm(chosen) === norm(correctAnswer) || norm(chosen).startsWith(norm(correctAnswer)) || norm(correctAnswer).startsWith(norm(chosen)))
-    : false;
+  const norm = s => String(s).trim().toLowerCase().replace(/\s+/g, ' ');
+  const correct = ex.answer ? norm(ex.answer) : '';
+  const chosen = norm(btn.textContent);
   opts.forEach(o => { o.disabled = true; });
-  if (correctAnswer) {
-    opts.forEach(o => { if (norm(o.textContent) === norm(correctAnswer) || norm(o.textContent).startsWith(norm(correctAnswer))) o.classList.add('correct'); });
-    if (isRight) { btn.classList.add('correct'); fb.textContent = 'Đúng rồi ✓'; fb.className = 'feedback ok'; }
-    else { btn.classList.add('wrong'); fb.textContent = 'Chưa đúng. Đáp án đúng: ' + correctAnswer; fb.className = 'feedback no'; }
-  } else {
+  if (!correct) {
     btn.classList.add('correct');
     fb.textContent = 'Đã ghi nhận lựa chọn của bạn.';
     fb.className = 'feedback ok';
+    return;
   }
+  const isRight = chosen === correct;
+  opts.forEach(o => { if (norm(o.textContent) === correct) o.classList.add('correct'); });
+  if (isRight) { btn.classList.add('correct'); fb.textContent = 'Đúng rồi ✓'; fb.className = 'feedback ok'; }
+  else { btn.classList.add('wrong'); fb.textContent = 'Chưa đúng. Đáp án đúng: ' + ex.answer; fb.className = 'feedback no'; }
+}
+
+/* ---------------- Grammar class ---------------- */
+function grammarTopicState(topicId) {
+  const all = loadJSON(GRAMMAR_KEY);
+  const st = all[String(topicId)] || {};
+  st.answers = st.answers || {};
+  st.mcq = st.mcq || {};
+  st.marks = st.marks || {};
+  st.ai = st.ai || {};
+  return st;
+}
+function saveGrammarTopicState(topicId, st) {
+  const all = loadJSON(GRAMMAR_KEY);
+  all[String(topicId)] = st;
+  saveJSON(GRAMMAR_KEY, all);
+}
+function grammarExercisesFor(topicId) {
+  const entry = DATA.exercises ? DATA.exercises[String(topicId)] : null;
+  if (!entry) return [];
+  return (entry.exercises || []).filter(e => e.type === 'grammar');
+}
+function grammarStats() {
+  if (!DATA.grammar || !DATA.exercises) return { total: 0, done: 0 };
+  let total = 0, done = 0;
+  DATA.grammar.topics.forEach(t => {
+    const exs = grammarExercisesFor(t.id);
+    total += exs.length;
+    const st = grammarTopicState(t.id);
+    exs.forEach((ex, i) => {
+      if (st.mcq[i] !== undefined || (st.answers[i] && String(st.answers[i]).trim())) done++;
+    });
+  });
+  return { total, done };
+}
+function grammarTopicDone(topicId) {
+  const exs = grammarExercisesFor(topicId);
+  const st = grammarTopicState(topicId);
+  let done = 0;
+  exs.forEach((ex, i) => {
+    if (st.mcq[i] !== undefined || (st.answers[i] && String(st.answers[i]).trim())) done++;
+  });
+  return { done, total: exs.length };
+}
+
+function renderGrammarHome() {
+  setCrumbs([{ label: 'Trang chủ', hash: '' }, { label: 'Lớp Ngữ pháp', hash: 'grammar' }]);
+  if (!DATA.grammar) { app.innerHTML = '<p class="empty">Không tải được dữ liệu ngữ pháp.</p>'; return; }
+  const cards = DATA.grammar.topics.map(t => {
+    const p = grammarTopicDone(t.id);
+    const pct = p.total ? Math.round(p.done / p.total * 100) : 0;
+    return `<div class="card" onclick="location.hash='#grammar/${t.id}'">
+      <h3>Topic ${t.id}. ${esc(t.title)}</h3>
+      <p><b>${esc(t.point)}</b></p>
+      <p>${p.total} bài tập ngữ pháp trong giáo trình</p>
+      <div class="progress"><div style="width:${pct}%"></div></div>
+      <div class="meta">Đã làm ${p.done}/${p.total} bài (${pct}%)</div>
+    </div>`;
+  }).join('');
+  app.innerHTML = `
+    <h2>Lớp Ngữ pháp</h2>
+    <p class="lead">Mỗi topic có một chuyên đề ngữ pháp trong giáo trình: giải thích ngắn gọn + ví dụ, rồi làm bài tập — chấm bằng AI theo nghĩa (hoặc tự chấm nếu chưa có key).</p>
+    <div class="grid">${cards}</div>`;
+}
+
+function grammarMarkControls(topicId, idx, st) {
+  const m = st.marks[idx];
+  return `<div class="mark-row">
+    <span>Tự chấm:</span>
+    <button class="btn small ${m === 'right' ? 'primary' : ''}" onclick="setGrammarMark(${topicId}, ${idx}, 'right')">Đúng ✓</button>
+    <button class="btn small ${m === 'wrong' ? 'primary' : ''}" onclick="setGrammarMark(${topicId}, ${idx}, 'wrong')">Sai ✗</button>
+    ${m ? `<span class="marked ${m === 'right' ? 'ok' : 'no'}">${m === 'right' ? 'Đã chấm: Đúng' : 'Đã chấm: Sai'}</span>` : ''}
+  </div>`;
+}
+function setGrammarMark(topicId, idx, val) {
+  const st = grammarTopicState(topicId);
+  st.marks[idx] = val;
+  saveGrammarTopicState(topicId, st);
+  const item = document.querySelector(`[data-gitem="${topicId}-${idx}"]`);
+  if (item) {
+    const row = item.querySelector('.mark-row');
+    if (row) row.outerHTML = grammarMarkControls(topicId, idx, st);
+  }
+  refreshGrammarProgress(topicId);
+}
+const grammarSaveTimers = {};
+function grammarAnswerInput(topicId, idx, ta) {
+  clearTimeout(grammarSaveTimers[topicId + '-' + idx]);
+  grammarSaveTimers[topicId + '-' + idx] = setTimeout(() => {
+    const st = grammarTopicState(topicId);
+    st.answers[idx] = ta.value;
+    saveGrammarTopicState(topicId, st);
+    refreshGrammarProgress(topicId);
+  }, 400);
+}
+function refreshGrammarProgress(topicId) {
+  const p = grammarTopicDone(topicId);
+  const bar = document.querySelector('#grammar-progress > div');
+  if (bar) bar.style.width = (p.total ? Math.round(p.done / p.total * 100) : 0) + '%';
+  const label = document.querySelector('#grammar-progress-label');
+  if (label) label.textContent = `Đã làm ${p.done}/${p.total} bài`;
+}
+function answerGrammarMCQ(btn, topicId, idx) {
+  const ex = grammarExercisesFor(topicId)[idx];
+  if (!ex) return;
+  const box = btn.closest('.exercise');
+  const opts = box.querySelectorAll('.option');
+  const fb = box.querySelector('.feedback');
+  const norm = s => String(s).trim().toLowerCase().replace(/\s+/g, ' ');
+  const correct = ex.answer ? norm(ex.answer) : '';
+  const chosen = norm(btn.textContent);
+  opts.forEach(o => { o.disabled = true; });
+  const st = grammarTopicState(topicId);
+  st.mcq[idx] = btn.textContent.trim();
+  saveGrammarTopicState(topicId, st);
+  if (!correct) {
+    btn.classList.add('correct');
+    fb.textContent = 'Đã ghi nhận lựa chọn của bạn.';
+    fb.className = 'feedback ok';
+  } else if (chosen === correct) {
+    btn.classList.add('correct');
+    fb.textContent = 'Đúng rồi ✓';
+    fb.className = 'feedback ok';
+  } else {
+    btn.classList.add('wrong');
+    fb.textContent = 'Chưa đúng. Đáp án đúng: ' + ex.answer;
+    fb.className = 'feedback no';
+    opts.forEach(o => { if (norm(o.textContent) === correct) o.classList.add('correct'); });
+  }
+  refreshGrammarProgress(topicId);
+}
+function grammarAiBox(st, idx) {
+  return aiBox({ ai: st.ai }, String(idx));
+}
+async function gradeGrammarAI(topicId) {
+  const note = document.getElementById('grammar-ai-note');
+  if (!getGeminiKey()) {
+    if (note) note.innerHTML = '<div class="notice">Chưa có API key Gemini — chấm AI chưa bật. Nhập key ở lớp ôn thi (mục “Cài đặt chấm AI”) hoặc tự chấm Đúng/Sai ở từng câu.</div>';
+    return;
+  }
+  const exs = grammarExercisesFor(topicId);
+  const st = grammarTopicState(topicId);
+  const items = [];
+  exs.forEach((ex, i) => {
+    if (ex.options && ex.options.length) return; // MCQ already rule-checked
+    const ans = (st.answers[i] || '').trim();
+    if (!ans) return;
+    items.push({ key: String(i), question: ex.question, model: ex.answer || ex.question, answer: ans });
+  });
+  if (!items.length) {
+    if (note) note.innerHTML = '<div class="notice">Bạn chưa viết đáp án cho bài tập mở nào — hãy viết vài câu rồi bấm “Chấm tất cả bằng AI”.</div>';
+    return;
+  }
+  if (note) note.innerHTML = '<div class="notice">Đang chấm bằng AI, chờ một chút…</div>';
+  try {
+    const graded = await gradeOpenItems(items);
+    Object.assign(st.ai, graded);
+    saveGrammarTopicState(topicId, st);
+    if (note) note.innerHTML = '';
+    items.forEach(it => {
+      const item = document.querySelector(`[data-gitem="${topicId}-${it.key}"]`);
+      if (!item) return;
+      const html = grammarAiBox(st, it.key);
+      const old = item.querySelector('.ai-box');
+      if (old) old.outerHTML = html;
+      else if (html) { const model = item.querySelector('.model'); if (model) model.insertAdjacentHTML('afterend', html); }
+    });
+  } catch (err) {
+    if (note) note.innerHTML = `<div class="notice">Không gọi được Gemini lúc này (${esc(err.message)}) — các câu mở vẫn chấm được bằng tự chấm Đúng/Sai ở từng câu.</div>`;
+  }
+}
+
+function renderGrammarTopic(id) {
+  const g = DATA.grammar && DATA.grammar.topics.find(t => t.id === id);
+  setCrumbs([
+    { label: 'Trang chủ', hash: '' },
+    { label: 'Lớp Ngữ pháp', hash: 'grammar' },
+    { label: g ? `Topic ${g.id}. ${g.title}` : `Topic ${id}`, hash: `grammar/${id}` },
+  ]);
+  if (!g) { app.innerHTML = '<p class="empty">Không tìm thấy chuyên đề ngữ pháp này.</p>'; return; }
+  const exs = grammarExercisesFor(id);
+  const st = grammarTopicState(id);
+  const p = grammarTopicDone(id);
+  const pct = p.total ? Math.round(p.done / p.total * 100) : 0;
+  const rules = (g.rules || []).map(r => `
+    <div class="rule-card">
+      <h4>${esc(r.title)}</h4>
+      <p>${esc(r.text)}</p>
+      ${r.example ? `<p class="rule-ex"><b>Ví dụ:</b> ${esc(r.example)}</p>` : ''}
+    </div>`).join('');
+  const exercises = exs.map((ex, i) => {
+    const key = `g${id}-${i}`;
+    exLookup[key] = ex;
+    let body = '';
+    if (ex.options && ex.options.length) {
+      const tf = parseTFSet(ex);
+      if (tf) {
+        body = tf.items.map((it, j) => `
+          <div class="tf-row" data-tf="${key}-${j}">
+            <span class="tf-label">${esc(it.label)}.</span>
+            <span class="tf-text">${esc(it.text)}</span>
+            <span class="tf-btns">
+              <button class="btn small" onclick="answerTF(this, '${key}', ${j}, 'True')">True</button>
+              <button class="btn small" onclick="answerTF(this, '${key}', ${j}, 'False')">False</button>
+            </span>
+            <span class="feedback"></span>
+          </div>`).join('') + '<div class="feedback tf-summary"></div>';
+      } else {
+        body = `<div class="options">${ex.options.map(o =>
+          `<button class="option" onclick="answerGrammarMCQ(this, ${id}, ${i})">${esc(o)}</button>`).join('')}</div>
+          <div class="feedback"></div>`;
+      }
+    } else {
+      body = `
+        <textarea placeholder="Viết đáp án của bạn…" oninput="grammarAnswerInput(${id}, ${i}, this)">${esc(st.answers[i] || '')}</textarea>
+        <div style="margin-top:10px">
+          <button class="btn small" onclick="revealModel(this)">Xem đáp án mẫu</button>
+        </div>
+        ${ex.answer ? `<div class="model">${esc(ex.answer)}</div>` : `<div class="model">Câu hỏi mở — chấm bằng AI theo nghĩa, hoặc tự chấm sau khi đối chiếu với bài trong giáo trình.</div>`}
+        ${grammarAiBox(st, i)}
+        ${grammarMarkControls(id, i, st)}`;
+    }
+    return `<div class="exercise" data-gitem="${id}-${i}">
+      <div class="tag">Bài ${i + 1} · grammar</div>
+      <div class="q">${esc(ex.question)}</div>
+      ${body}
+    </div>`;
+  }).join('');
+  app.innerHTML = `
+    <h2>Topic ${g.id}. ${esc(g.title)} — ${esc(g.point)}</h2>
+    <div class="progress" id="grammar-progress"><div style="width:${pct}%"></div></div>
+    <div class="progress-label" id="grammar-progress-label">Đã làm ${p.done}/${p.total} bài</div>
+    <div class="grammar-summary"><p>${esc(g.summary)}</p></div>
+    <h3>Cách dùng</h3>
+    <div class="rules">${rules}</div>
+    <h3 style="margin-top:24px">Bài tập trong giáo trình</h3>
+    <div id="grammar-ai-note"></div>
+    <div style="margin-bottom:16px">
+      <button class="btn primary" onclick="gradeGrammarAI(${id})">Chấm tất cả bằng AI</button>
+      <span class="hint">Chấm các câu mở đã viết đáp án trong 1 lần gọi AI; câu trắc nghiệm chấm ngay khi bấm chọn.</span>
+    </div>
+    ${exercises || '<p class="empty">Chưa có bài tập ngữ pháp cho topic này.</p>'}`;
 }
 
 /* ---------------- Exam engine (shared by Final Test + mixed mock) ---------------- */
@@ -389,6 +745,17 @@ function blankMatches(val, expected) {
 
 /* Per-question detail list used for scoring + history.
    result: 'right' | 'partial' | 'wrong' | null (unanswered) */
+/* Sentence snippet around a fill-in blank, so history review makes sense. */
+function blankContext(sec, blankIdx) {
+  const text = sec.fill_text && sec.fill_text[0] ? sec.fill_text[0].text : '';
+  const marker = new RegExp('\\(' + (blankIdx + 1) + ' - [^)]+\\)');
+  const m = text.match(marker);
+  if (!m) return `Chỗ trống ${blankIdx + 1} (điền từ)`;
+  const start = Math.max(0, m.index - 60);
+  const end = Math.min(text.length, m.index + m[0].length + 60);
+  return '…' + text.slice(start, end).replace(marker, '___').trim() + '…';
+}
+
 function questionDetails(examObj, st, pfx) {
   const details = [];
   examObj.sections.forEach(sec => {
@@ -413,7 +780,7 @@ function questionDetails(examObj, st, pfx) {
         const val = st.answers[key] || '';
         const chk = st.checked[key];
         details.push({ key, kind: 'blank', section: sec.title,
-          q: `Chỗ trống ${i + 1} (điền từ)`, user: val,
+          q: blankContext(sec, i), user: val,
           model: Array.isArray(ans) ? ans.join(' / ') : ans,
           result: chk === undefined ? null : (chk ? 'right' : 'wrong'),
           points: sec.points / (blanks.length + sec.enabling.length) });
@@ -447,14 +814,15 @@ function resolveOpenResult(st, key) {
 }
 function scoreExam(examObj, st, pfx) {
   const details = questionDetails(examObj, st, pfx);
-  let earned = 0, total = 0, correct = 0, answered = 0;
+  let earned = 0, total = 0, correct = 0, answered = 0, attempted = 0;
   details.forEach(d => {
     total += d.points;
+    if (d.user && String(d.user).trim()) attempted++;
     if (d.result === 'right') { earned += d.points; correct++; answered++; }
     else if (d.result === 'partial') { earned += d.points / 2; correct += 0.5; answered++; }
     else if (d.result === 'wrong') { answered++; }
   });
-  return { earned, total, correct, totalQ: details.length, answered, details };
+  return { earned, total, correct, totalQ: details.length, answered, attempted, details };
 }
 
 function aiBox(st, key) {
@@ -474,27 +842,77 @@ function selfMarkControls(key, type) {
     ${m ? `<span class="marked ${m === 'right' ? 'ok' : 'no'}">${m === 'right' ? 'Đã chấm: Đúng' : 'Đã chấm: Sai'}</span>` : ''}
   </div>`;
 }
+/* Targeted in-place updates (no full exam re-render: keeps scroll + input focus). */
+function refreshScorePanel(type) {
+  const container = document.querySelector(`[data-exam-type="${type}"]`);
+  if (!container) return;
+  const stateKey = type === 'mock' ? MOCK_KEY : EXAM_KEY;
+  const examObj = type === 'mock' ? (loadJSON(MOCK_KEY).exam || null) : DATA.exam;
+  if (!examObj) return;
+  const pfx = type === 'mock' ? MOCK_PFX : FINAL_PFX;
+  const sc = scoreExam(examObj, examState(stateKey), pfx);
+  const panel = container.querySelector('.score-panel');
+  if (!panel) return;
+  const set = (cls, v) => { const el = panel.querySelector('.' + cls); if (el) el.textContent = v; };
+  set('sc-earned', `${fmtNum(sc.earned)}/${fmtNum(sc.total)}`);
+  set('sc-correct', `${fmtNum(sc.correct)}/${sc.totalQ}`);
+  set('sc-answered', `${sc.attempted}/${sc.totalQ}`);
+}
+function refreshAiBoxes(type, st) {
+  const container = document.querySelector(`[data-exam-type="${type}"]`);
+  if (!container) return;
+  Object.keys(st.ai || {}).forEach(key => {
+    const item = container.querySelector(`[data-qkey="${key}"]`);
+    if (!item) return;
+    const html = aiBox(st, key);
+    if (!html) return;
+    const old = item.querySelector('.ai-box');
+    if (old) old.outerHTML = html;
+    else { const model = item.querySelector('.model'); if (model) model.insertAdjacentHTML('afterend', html); }
+  });
+}
 function setMark(key, val, type) {
   const k = type === 'mock' ? MOCK_KEY : EXAM_KEY;
   const st = examState(k);
   st.marks[key] = val;
   saveExamState(k, st);
-  renderExam();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  const item = document.querySelector(`[data-exam-type="${type}"] [data-qkey="${key}"]`);
+  if (item) {
+    const row = item.querySelector('.mark-row');
+    if (row) row.outerHTML = selfMarkControls(key, type);
+  }
+  refreshScorePanel(type);
 }
 function revealModel(btn) {
-  const box = btn.parentElement.querySelector('.model');
+  const host = btn.closest('.exam-item, .exercise');
+  const box = host ? host.querySelector('.model') : null;
   if (box) box.classList.toggle('show');
   btn.textContent = box && box.classList.contains('show') ? 'Ẩn đáp án mẫu' : 'Xem đáp án mẫu';
 }
 function bindTextareas(host, stateKey) {
+  // Debounced autosave (400ms): keeps typing smooth and localStorage writes light.
   host.querySelectorAll('textarea[data-key]').forEach(ta => {
     ta.addEventListener('input', () => {
-      const st = examState(stateKey);
-      st.answers[ta.dataset.key] = ta.value;
-      saveExamState(stateKey, st);
+      clearTimeout(ta._saveTimer);
+      ta._saveTimer = setTimeout(() => {
+        const st = examState(stateKey);
+        st.answers[ta.dataset.key] = ta.value;
+        saveExamState(stateKey, st);
+      }, 400);
     });
   });
+}
+/* Flush any pending debounced textarea saves into state (call before grading/submit). */
+function syncTextareasFromDOM(container, stateKey) {
+  const host = container || document;
+  const st = examState(stateKey);
+  let changed = false;
+  host.querySelectorAll('textarea[data-key]').forEach(ta => {
+    clearTimeout(ta._saveTimer);
+    if (st.answers[ta.dataset.key] !== ta.value) { st.answers[ta.dataset.key] = ta.value; changed = true; }
+  });
+  if (changed) saveExamState(stateKey, st);
+  return st;
 }
 
 function renderExplainSection(host, sec, st, ctx) {
@@ -502,6 +920,7 @@ function renderExplainSection(host, sec, st, ctx) {
     const key = `${ctx.pfx.explain}-${i}`;
     const div = document.createElement('div');
     div.className = 'exam-item';
+    div.dataset.qkey = key;
     div.innerHTML = `
       ${it.topicTitle ? `<div class="tag">Topic ${it.topic} · ${esc(it.topicTitle)}</div>` : ''}
       <div class="q">${String.fromCharCode(97 + i)}) ${esc(it.term)}</div>
@@ -526,6 +945,7 @@ function renderReadingSection(host, sec, st, ctx) {
     const key = `${ctx.pfx.reading}-${i}`;
     const div = document.createElement('div');
     div.className = 'exam-item';
+    div.dataset.qkey = key;
     div.innerHTML = `
       <div class="q">${i + 1}. ${esc(it.q)}</div>
       <textarea placeholder="Viết đáp án của bạn…" data-key="${key}">${esc(st.answers[key] || '')}</textarea>
@@ -575,6 +995,7 @@ function renderGrammarSection(host, sec, st, ctx) {
     const key = `${ctx.pfx.enabling}-${i}`;
     const d = document.createElement('div');
     d.className = 'exam-item';
+    d.dataset.qkey = key;
     d.innerHTML = `
       <div class="q">${String.fromCharCode(97 + i)}. ${esc(it.item)}</div>
       <textarea placeholder="Viết câu của bạn với enable / allow…" data-key="${key}">${esc(st.answers[key] || '')}</textarea>
@@ -606,8 +1027,13 @@ function checkGrammar(type) {
     if (ok) right++;
   });
   saveExamState(stateKey, st);
-  renderExam();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  const host = document.querySelector(`[data-exam-type="${type}"]`);
+  const fb = host && host.querySelector('[data-grammar-result]');
+  if (fb) {
+    fb.textContent = `Đúng ${right}/${blanks.length} chỗ trống.`;
+    fb.className = 'feedback ' + (right === blanks.length ? 'ok' : 'no');
+  }
+  refreshScorePanel(type);
 }
 function renderQASection(host, sec, st, ctx) {
   const ctxEl = document.createElement('div');
@@ -618,6 +1044,7 @@ function renderQASection(host, sec, st, ctx) {
     const key = `${ctx.pfx.qa}-${i}`;
     const div = document.createElement('div');
     div.className = 'exam-item';
+    div.dataset.qkey = key;
     div.innerHTML = `
       <div class="q">${i + 1}. Form the question for the underlined words: ${esc(it.q)}</div>
       <textarea placeholder="Câu hỏi của bạn…" data-key="${key}-q">${esc(st.answers[key + '-q'] || '')}</textarea>
@@ -639,9 +1066,10 @@ function renderExamBlock(container, examObj, stateKey, pfx, type, extraButtons) 
   container.setAttribute('data-exam-type', type);
   container.innerHTML = `
     <div class="score-panel">
-      <div class="stat"><b>${fmtNum(sc.earned)}/${fmtNum(sc.total)}</b><span>Điểm (ngữ pháp tự động + tự chấm / AI)</span></div>
-      <div class="stat"><b>${fmtNum(sc.correct)}/${sc.totalQ}</b><span>Câu đúng / tổng số câu</span></div>
-      <div class="stat"><b>${sc.answered}/${sc.totalQ}</b><span>Đã làm</span></div>
+      <div class="stat timer" data-timer-for="${type}"><b>60:00</b><span>Thời gian còn lại</span></div>
+      <div class="stat"><b class="sc-earned">${fmtNum(sc.earned)}/${fmtNum(sc.total)}</b><span>Điểm (ngữ pháp tự động + tự chấm / AI)</span></div>
+      <div class="stat"><b class="sc-correct">${fmtNum(sc.correct)}/${sc.totalQ}</b><span>Câu đúng / tổng số câu</span></div>
+      <div class="stat"><b class="sc-answered">${sc.attempted}/${sc.totalQ}</b><span>Đã làm</span></div>
       <span class="spacer" style="flex:1"></span>
       ${extraButtons || ''}
       <button class="btn" onclick="gradeExamAI('${type}')">Chấm bằng AI</button>
@@ -791,17 +1219,19 @@ function retryMock() {
   const cur = loadJSON(MOCK_KEY);
   if (!cur.exam) return;
   if (Object.keys(cur.answers || {}).length && !confirm('Xóa hết bài làm của đề này và làm lại từ đầu?')) return;
-  saveJSON(MOCK_KEY, { exam: cur.exam, answers: {}, marks: {}, ai: {}, checked: {} });
+  saveJSON(MOCK_KEY, { exam: cur.exam, answers: {}, marks: {}, ai: {}, checked: {}, startedAt: Date.now() });
+  timerWarned = {};
   renderExam();
 }
 function resetExamState(stateKey, type) {
   if (!confirm('Xóa hết bài làm và tự chấm của đề thi này?')) return;
   if (type === 'mock') {
     const cur = loadJSON(MOCK_KEY);
-    saveJSON(MOCK_KEY, { exam: cur.exam || null, answers: {}, marks: {}, ai: {}, checked: {} });
+    saveJSON(MOCK_KEY, { exam: cur.exam || null, answers: {}, marks: {}, ai: {}, checked: {}, startedAt: Date.now() });
   } else {
-    saveJSON(EXAM_KEY, { answers: {}, marks: {}, ai: {}, checked: {} });
+    saveJSON(EXAM_KEY, { answers: {}, marks: {}, ai: {}, checked: {}, startedAt: Date.now() });
   }
+  timerWarned = {};
   renderExam();
 }
 
@@ -813,6 +1243,9 @@ function renderExam() {
   const keySet = !!getGeminiKey();
   app.innerHTML = `
     <h2>Lớp ôn thi</h2>
+    <div class="exam-toolbar">
+      <button class="btn" id="fs-toggle" onclick="toggleFullscreen()">⛶ Toàn màn hình</button>
+    </div>
     <p class="lead">Làm thẳng trên web theo đúng form đề Final Test. Ngữ pháp điền từ được chấm tự động; các câu mở có thể chấm bằng AI (Gemini) hoặc tự chấm Đúng/Sai.</p>
     <details class="settings-box">
       <summary>⚙️ Cài đặt chấm AI (Gemini) ${keySet ? '· đã có key ✓' : '· chưa có key'}</summary>
@@ -826,6 +1259,7 @@ function renderExam() {
       <p class="hint">Hoặc tạo file <code>config.local.js</code> cạnh <code>index.html</code> với nội dung <code>window.GEMINI_API_KEY = 'KEY_CUA_BAN';</code> (file này đã có trong .gitignore nên không bao giờ bị commit).</p>
     </details>
     <div id="ai-note"></div>
+    <div id="timer-note"></div>
     <h2 style="margin-top:24px">${ex ? esc(ex.title) : 'Final Test - EIT'}</h2>
     <div id="final-block"></div>
     <hr class="divider">
@@ -847,32 +1281,121 @@ function renderExam() {
     <p style="margin-top:18px"><a href="#history">Xem lịch sử làm bài →</a></p>`;
   const finalBlock = document.getElementById('final-block');
   if (ex) {
-    renderExamBlock(finalBlock, ex, EXAM_KEY, FINAL_PFX, 'final',
-      `<button class="btn" onclick="resetExamState('${EXAM_KEY}','final')">Làm lại</button>`);
+    if (examStartedAt('final')) {
+      renderExamBlock(finalBlock, ex, EXAM_KEY, FINAL_PFX, 'final',
+        `<button class="btn" onclick="resetExamState('${EXAM_KEY}','final')">Làm lại</button>`);
+    } else {
+      finalBlock.innerHTML = startCardHtml('final', ex, hasExamAnswers('final'));
+    }
   } else {
     finalBlock.innerHTML = '<p class="empty">Không tải được đề thi.</p>';
   }
   const mockBlock = document.getElementById('mock-block');
   if (mock && mock.exam) {
-    renderExamBlock(mockBlock, mock.exam, MOCK_KEY, MOCK_PFX, 'mock',
-      `<button class="btn" onclick="retryMock()">Làm lại</button>
-       <button class="btn" onclick="generateMock(true)">Làm đề khác</button>`);
+    if (examStartedAt('mock')) {
+      renderExamBlock(mockBlock, mock.exam, MOCK_KEY, MOCK_PFX, 'mock',
+        `<button class="btn" onclick="retryMock()">Làm lại</button>
+         <button class="btn" onclick="generateMock(true)">Làm đề khác</button>`);
+    } else {
+      mockBlock.innerHTML = startCardHtml('mock', mock.exam, hasExamAnswers('mock'));
+    }
   } else {
     mockBlock.innerHTML = `
       <p class="lead">Chưa có đề luyện nào. Bấm nút dưới để tạo đề mới (trộn từ cả 12 topic + bài tập trong giáo trình).</p>
       <button class="btn primary" onclick="generateMock(false)">Tạo đề mới</button>`;
   }
+  const timeoutType = localStorage.getItem(TIMEOUT_NOTICE_KEY);
+  if (timeoutType) {
+    localStorage.removeItem(TIMEOUT_NOTICE_KEY);
+    const tNote = document.getElementById('timer-note');
+    if (tNote) tNote.innerHTML = `<div class="notice">Đề ${timeoutType === 'mock' ? 'luyện tổng hợp' : 'Final Test EIT'} đã hết 60 phút nên tự động nộp và lưu vào lịch sử.</div>`;
+  }
+  tickTimers();
+}
+
+function hasExamAnswers(type) {
+  const st = examState(type === 'mock' ? MOCK_KEY : EXAM_KEY);
+  return Object.keys(st.answers || {}).length > 0;
+}
+function startCardHtml(type, examObj, hasAnswers) {
+  return `<div class="start-card">
+    <div class="big">⏱</div>
+    <h3>${esc(examObj.title)} — 60 phút</h3>
+    <p class="lead">Bấm “Bắt đầu làm bài” để bắt đầu tính giờ. Hết 60 phút bài sẽ tự động nộp và lưu vào lịch sử. Tắt trang hay tải lại cũng không reset giờ.</p>
+    ${hasAnswers ? '<p class="hint">Bạn đang có bài làm dở — bấm bắt đầu để tiếp tục tính giờ.</p>' : ''}
+    <button class="btn primary" onclick="startExam('${type}')">Bắt đầu làm bài</button>
+    ${type === 'mock' ? `<button class="btn" onclick="generateMock(true)">Tạo đề khác</button>` : ''}
+  </div>`;
+}
+
+/* ---------------- 60-minute exam timer + fullscreen ---------------- */
+function examStartedAt(type) {
+  const st = examState(type === 'mock' ? MOCK_KEY : EXAM_KEY);
+  return st.startedAt || null;
+}
+function examRemainingMs(type) {
+  const s = examStartedAt(type);
+  if (!s) return null;
+  return EXAM_LIMIT_MS - (Date.now() - s);
+}
+function fmtMMSS(ms) {
+  const t = Math.max(0, Math.ceil(ms / 1000));
+  return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
+}
+let timerWarned = {}; // `${type}:10` | `${type}:5` — warned once per attempt
+function startExam(type) {
+  const stateKey = type === 'mock' ? MOCK_KEY : EXAM_KEY;
+  const st = examState(stateKey);
+  st.startedAt = Date.now();
+  saveExamState(stateKey, st);
+  timerWarned = {};
+  renderExam();
+}
+function showTimerNote(type, msg) {
+  const note = document.getElementById('timer-note');
+  if (note) note.innerHTML = `<div class="notice">${esc(msg)}</div>`;
+}
+function tickTimers() {
+  document.querySelectorAll('[data-timer-for]').forEach(el => {
+    const type = el.dataset.timerFor;
+    const rem = examRemainingMs(type);
+    if (rem === null) return;
+    const b = el.querySelector('b');
+    if (b) b.textContent = fmtMMSS(rem);
+    el.classList.toggle('warn', rem <= 10 * 60 * 1000 && rem > 5 * 60 * 1000);
+    el.classList.toggle('danger', rem <= 5 * 60 * 1000);
+    if (rem <= 10 * 60 * 1000 && !timerWarned[type + ':10']) {
+      timerWarned[type + ':10'] = true;
+      showTimerNote(type, 'Còn 10 phút! Nhanh chóng hoàn thành và nộp bài nhé.');
+    }
+    if (rem <= 5 * 60 * 1000 && !timerWarned[type + ':5']) {
+      timerWarned[type + ':5'] = true;
+      showTimerNote(type, 'Còn 5 phút! Sắp hết giờ — nộp bài ngay khi xong.');
+    }
+    if (rem <= 0) autoSubmitExam(type);
+  });
+}
+function autoSubmitExam(type) {
+  if (!examStartedAt(type)) return; // already submitted / never started
+  submitExam(type, { timedOut: true });
+}
+function toggleFullscreen() {
+  if (document.fullscreenElement) { document.exitFullscreen(); return; }
+  const el = document.getElementById('app');
+  if (el && el.requestFullscreen) el.requestFullscreen();
 }
 
 /* ---------------- Attempt history ---------------- */
-function submitExam(type) {
+function submitExam(type, opts) {
+  opts = opts || {};
   const stateKey = type === 'mock' ? MOCK_KEY : EXAM_KEY;
   const examObj = type === 'mock' ? (loadJSON(MOCK_KEY).exam || null) : DATA.exam;
   if (!examObj) return;
   const pfx = type === 'mock' ? MOCK_PFX : FINAL_PFX;
-  const st = examState(stateKey);
+  const container = document.querySelector(`[data-exam-type="${type}"]`);
+  const st = container ? syncTextareasFromDOM(container, stateKey) : examState(stateKey);
   const sc = scoreExam(examObj, st, pfx);
-  if (!sc.answered) {
+  if (!opts.timedOut && !sc.attempted) {
     alert('Bạn chưa làm câu nào — hãy làm ít nhất một câu rồi nộp bài.');
     return;
   }
@@ -885,12 +1408,22 @@ function submitExam(type) {
     total: Math.round(sc.total * 10) / 10,
     correct: sc.correct,
     totalQ: sc.totalQ,
+    attempted: sc.attempted,
+    timedOut: !!opts.timedOut,
     details: sc.details,
   };
   const hist = loadJSON(HISTORY_KEY);
   const arr = Array.isArray(hist) ? hist : [];
   arr.unshift(attempt);
   saveJSON(HISTORY_KEY, arr.slice(0, 50));
+  // Fresh state for the next attempt (timer cleared).
+  if (type === 'mock') saveJSON(MOCK_KEY, { exam: examObj, answers: {}, marks: {}, ai: {}, checked: {} });
+  else saveJSON(EXAM_KEY, { answers: {}, marks: {}, ai: {}, checked: {} });
+  if (opts.timedOut) {
+    localStorage.setItem(TIMEOUT_NOTICE_KEY, type);
+    if ((location.hash || '').indexOf('#exam') === 0) location.hash = '#history/' + attempt.id;
+    return;
+  }
   location.hash = '#history/' + attempt.id;
 }
 
@@ -904,7 +1437,7 @@ function renderHistory() {
   }
   const rows = arr.map(a => `
     <div class="card history-row" onclick="location.hash='#history/${a.id}'">
-      <h3>${esc(a.type === 'mock' ? 'Đề luyện tổng hợp' : 'Final Test EIT')}</h3>
+      <h3>${esc(a.type === 'mock' ? 'Đề luyện tổng hợp' : 'Final Test EIT')}${a.timedOut ? ' ⏱ Hết giờ' : ''}</h3>
       <p>${fmtDate(a.date)}</p>
       <div class="meta">Điểm: <b>${fmtNum(a.earned)}/${fmtNum(a.total)}</b> · Đúng ${fmtNum(a.correct)}/${a.totalQ} câu · Bấm để xem lại</div>
     </div>`).join('');
@@ -934,7 +1467,7 @@ function renderHistoryDetail(id) {
       <div style="margin-top:8px">${badge(d.result)} <span class="hint">${fmtNum(d.points)} điểm</span></div>
     </div>`).join('');
   app.innerHTML = `
-    <h2>${esc(a.type === 'mock' ? 'Đề luyện tổng hợp' : 'Final Test EIT')}</h2>
+    <h2>${esc(a.type === 'mock' ? 'Đề luyện tổng hợp' : 'Final Test EIT')}${a.timedOut ? ' ⏱ Hết giờ — tự động nộp' : ''}</h2>
     <p class="lead">${fmtDate(a.date)} · Điểm: <b>${fmtNum(a.earned)}/${fmtNum(a.total)}</b> · Đúng ${fmtNum(a.correct)}/${a.totalQ} câu</p>
     <p><a href="#history">← Về lịch sử làm bài</a></p>
     ${items}`;
@@ -945,27 +1478,29 @@ function getGeminiKey() {
   if (typeof window !== 'undefined' && window.GEMINI_API_KEY) return window.GEMINI_API_KEY;
   return localStorage.getItem(GEMINI_KEY) || '';
 }
+function updateGeminiSettingsUI(msg) {
+  const status = document.getElementById('gemini-status');
+  if (status) status.textContent = msg;
+  const summary = document.querySelector('.settings-box summary');
+  if (summary) summary.textContent = '⚙️ Cài đặt chấm AI (Gemini) ' + (getGeminiKey() ? '· đã có key ✓' : '· chưa có key');
+}
 function saveGeminiKey() {
   const inp = document.getElementById('gemini-key-input');
   const v = (inp && inp.value || '').trim();
-  const status = document.getElementById('gemini-status');
-  if (!v) { if (status) status.textContent = 'Bạn chưa nhập key.'; return; }
+  if (!v) { updateGeminiSettingsUI('Bạn chưa nhập key.'); return; }
   localStorage.setItem(GEMINI_KEY, v);
   if (inp) inp.value = '';
-  if (status) status.textContent = 'Đã lưu key Gemini — chấm AI đang bật.';
-  renderExam();
+  updateGeminiSettingsUI('Đã lưu key Gemini — chấm AI đang bật.');
 }
 function clearGeminiKey() {
   localStorage.removeItem(GEMINI_KEY);
-  const status = document.getElementById('gemini-status');
-  if (status) status.textContent = 'Đã xóa key. Các câu mở dùng tự chấm Đúng/Sai.';
-  renderExam();
+  updateGeminiSettingsUI('Đã xóa key. Các câu mở dùng tự chấm Đúng/Sai.');
 }
 
 async function geminiCall(prompt) {
   const key = getGeminiKey();
   if (!key) throw new Error('no-key');
-  const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + encodeURIComponent(key);
+  const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent?key=' + encodeURIComponent(key);
   const r = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -986,13 +1521,34 @@ function aiUnavailableNote(err) {
   if (note) note.innerHTML = `<div class="notice">${msg}</div>`;
 }
 
+/* Shared batched AI grader: ONE Gemini call for all open items (exam or grammar).
+   Returns { key: { verdict, feedback } }. Throws on missing key / API error. */
+async function gradeOpenItems(items) {
+  const prompt = 'You are an English teacher grading a Vietnamese university student\'s ESP (English for Specific Purposes — IT) exam. '
+    + 'Grade each answer SEMANTICALLY (meaning matters, not exact wording). Be lenient with minor spelling/grammar slips if the meaning is right. '
+    + 'Return ONLY a JSON array, no other text: [{"key":"...","verdict":"correct|partial|wrong","feedback":"..."}]. '
+    + 'verdict: "correct" if the answer matches the model answer in meaning, "partial" if it is partly right or missing a key point, "wrong" if it is wrong or off-topic. '
+    + 'feedback: 1-2 short sentences in Vietnamese explaining why. Items:\n' + JSON.stringify(items, null, 1);
+  const raw = await geminiCall(prompt);
+  const m = raw.match(/\[[\s\S]*\]/);
+  if (!m) throw new Error('bad-response');
+  const results = JSON.parse(m[0]);
+  const out = {};
+  results.forEach(r => {
+    if (!r || !r.key) return;
+    out[r.key] = { verdict: ['correct', 'partial', 'wrong'].includes(r.verdict) ? r.verdict : 'wrong', feedback: String(r.feedback || '') };
+  });
+  return out;
+}
+
 async function gradeExamAI(type) {
   const stateKey = type === 'mock' ? MOCK_KEY : EXAM_KEY;
   const examObj = type === 'mock' ? (loadJSON(MOCK_KEY).exam || null) : DATA.exam;
   if (!examObj) return;
   if (!getGeminiKey()) { aiUnavailableNote(new Error('no-key')); return; }
   const pfx = type === 'mock' ? MOCK_PFX : FINAL_PFX;
-  const st = examState(stateKey);
+  const container = document.querySelector(`[data-exam-type="${type}"]`);
+  const st = container ? syncTextareasFromDOM(container, stateKey) : examState(stateKey);
   const details = questionDetails(examObj, st, pfx)
     .filter(d => d.kind !== 'blank' && d.user && d.user.trim());
   if (!details.length) {
@@ -1000,31 +1556,35 @@ async function gradeExamAI(type) {
     if (note) note.innerHTML = '<div class="notice">Bạn chưa viết đáp án cho câu mở nào — hãy viết vài câu rồi bấm “Chấm bằng AI”.</div>';
     return;
   }
-  const btns = document.querySelectorAll(`[data-exam-type="${type}"] button`);
+  const btns = container ? container.querySelectorAll('button') : [];
   btns.forEach(b => { b.disabled = true; });
   const note = document.getElementById('ai-note');
   if (note) note.innerHTML = '<div class="notice">Đang chấm bằng AI, chờ một chút…</div>';
   const items = details.map(d => ({ key: d.key, section: d.section, question: d.q, model: d.model, answer: d.user }));
-  const prompt = 'You are an English teacher grading a Vietnamese university student\'s ESP (English for Specific Purposes — IT) exam. '
-    + 'Grade each answer SEMANTICALLY (meaning matters, not exact wording). Be lenient with minor spelling/grammar slips if the meaning is right. '
-    + 'Return ONLY a JSON array, no other text: [{"key":"...","verdict":"correct|partial|wrong","feedback":"..."}]. '
-    + 'verdict: "correct" if the answer matches the model answer in meaning, "partial" if it is partly right or missing a key point, "wrong" if it is wrong or off-topic. '
-    + 'feedback: 1-2 short sentences in Vietnamese explaining why. Items:\n' + JSON.stringify(items, null, 1);
   try {
-    const raw = await geminiCall(prompt);
-    const m = raw.match(/\[[\s\S]*\]/);
-    if (!m) throw new Error('bad-response');
-    const results = JSON.parse(m[0]);
-    results.forEach(r => {
-      if (!r || !r.key) return;
-      st.ai[r.key] = { verdict: ['correct', 'partial', 'wrong'].includes(r.verdict) ? r.verdict : 'wrong', feedback: String(r.feedback || '') };
-    });
+    const graded = await gradeOpenItems(items);
+    Object.assign(st.ai, graded);
     saveExamState(stateKey, st);
-    renderExam();
+    if (note) note.innerHTML = '';
+    refreshAiBoxes(type, st);
+    refreshScorePanel(type);
   } catch (err) {
-    aiUnavailableNote(err);
-    renderExam();
+    aiUnavailableNote(err); // no full re-render: the note stays visible
+  } finally {
+    btns.forEach(b => { b.disabled = false; });
   }
+}
+
+function appendChatMsg(role, text) {
+  const thread = document.getElementById('chat-thread');
+  if (!thread) return;
+  const empty = thread.querySelector('.hint');
+  if (empty) empty.remove();
+  const div = document.createElement('div');
+  div.className = 'chat-msg ' + role;
+  div.innerHTML = `<b>${role === 'user' ? 'Bạn' : 'Gemini'}:</b> ${esc(text)}`;
+  thread.appendChild(div);
+  thread.scrollTop = thread.scrollHeight;
 }
 
 async function askChat() {
@@ -1033,7 +1593,7 @@ async function askChat() {
   if (!q) return;
   chatThread.push({ role: 'user', text: q });
   if (inp) inp.value = '';
-  renderExam();
+  appendChatMsg('user', q);
   const status = document.getElementById('chat-status');
   if (!getGeminiKey()) {
     if (status) status.textContent = 'Chưa có API key Gemini — nhập key ở phần Cài đặt chấm AI phía trên để dùng chatbot.';
@@ -1064,10 +1624,13 @@ async function askChat() {
   try {
     const ans = await geminiCall(prompt);
     chatThread.push({ role: 'ai', text: ans.trim() });
+    appendChatMsg('ai', ans.trim());
   } catch (err) {
-    chatThread.push({ role: 'ai', text: 'Xin lỗi, lúc này không gọi được Gemini (' + err.message + '). Bạn thử lại sau, hoặc xem đáp án mẫu ở từng câu nhé.' });
+    const t = 'Xin lỗi, lúc này không gọi được Gemini (' + err.message + '). Bạn thử lại sau, hoặc xem đáp án mẫu ở từng câu nhé.';
+    chatThread.push({ role: 'ai', text: t });
+    appendChatMsg('ai', t);
   }
-  renderExam();
+  if (status) status.textContent = '';
 }
 
 init();

@@ -135,6 +135,9 @@ async function route() {
   if (keys.some(k => !DATA[k])) app.innerHTML = loadingHtml();
   await ensureData(...keys);
   if (mySeq !== routeSeq) return; // user navigated away while loading
+  // If she left an exam page and comes back after the 60 minutes ran out,
+  // the timer elements were gone so tickTimers() never fired — auto-submit now.
+  if (page === 'exam') autoSubmitExpiredExams();
   if (page === 'class') return renderClass();
   if (page === 'topic' && arg) return renderLesson(parseInt(arg, 10));
   if (page === 'exam') return renderExam();
@@ -152,6 +155,7 @@ function renderHome() {
   const learned = Object.keys(loadJSON(LEARNED_KEY)).length;
   const attempts = loadJSON(HISTORY_KEY);
   const nAttempts = Array.isArray(attempts) ? attempts.length : 0;
+  const gStats = grammarStats();
   app.innerHTML = `
     <h2>Chọn lớp học</h2>
     <p class="lead">Ôn tập Tiếng Anh chuyên ngành theo giáo trình — học từ vựng bằng flashcard, làm bài tập từng topic, rồi làm đề thi thử.</p>
@@ -172,7 +176,7 @@ function renderHome() {
         <div class="big">✍️</div>
         <h3>Lớp Ngữ pháp</h3>
         <p>Ngữ pháp từng topic trong giáo trình: giải thích ngắn gọn + ví dụ, rồi làm bài tập ngữ pháp — chấm bằng AI theo nghĩa.</p>
-        <div class="meta">${grammarStats().total ? `12 chuyên đề · ${grammarStats().total} bài tập · Đã làm ${grammarStats().done}` : 'Đang tải dữ liệu…'}</div>
+        <div class="meta">${gStats.total ? `12 chuyên đề · ${gStats.total} bài tập · Đã làm ${gStats.done}` : 'Đang tải dữ liệu…'}</div>
       </div>
       <div class="card" onclick="location.hash='#history'">
         <div class="big">🕘</div>
@@ -181,6 +185,15 @@ function renderHome() {
         <div class="meta">${nAttempts ? `${nAttempts} lần đã nộp` : 'Chưa có lần nộp nào'}</div>
       </div>
     </div>`;
+  // Background prefetch: home loads only vocab for a fast first paint, but the
+  // exam + grammar cards need exam/grammar/exercises data for their meta lines.
+  // Fetch them quietly and re-render home (only if still on home) once ready,
+  // so the cards never sit on "Đang tải dữ liệu…" forever.
+  if (!DATA.exam || !DATA.grammar || !DATA.exercises) {
+    ensureData('exam', 'grammar', 'exercises').then(() => {
+      if (!location.hash || location.hash === '#') renderHome();
+    });
+  }
 }
 
 /* ---------------- Class: topic grid ---------------- */
@@ -1385,6 +1398,13 @@ function tickTimers() {
 function autoSubmitExam(type) {
   if (!examStartedAt(type)) return; // already submitted / never started
   submitExam(type, { timedOut: true });
+}
+/* Auto-submit any exam whose 60 minutes expired while the user was away
+   (no timer element on screen, so the 1s tick never got to fire). */
+function autoSubmitExpiredExams() {
+  ['final', 'mock'].forEach(type => {
+    if (examStartedAt(type) && examRemainingMs(type) <= 0) autoSubmitExam(type);
+  });
 }
 function toggleFullscreen() {
   if (document.fullscreenElement) { document.exitFullscreen(); return; }

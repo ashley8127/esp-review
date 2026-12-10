@@ -281,6 +281,7 @@ function renderVocabTab() {
     </div>
     <div class="deck">
       <div class="flashcard${deck.flipped ? ' flipped' : ''}${isLearned ? ' learned' : ''}" onclick="flipCard()">
+       <div class="flashcard-inner">
         <div class="face front">
           <div class="fc-kicker">Topic ${topic.id} · ${esc(topic.title)}</div>
           <div class="fc-term">${esc(term.term)}</div>
@@ -293,6 +294,7 @@ function renderVocabTab() {
           <div class="fc-en">${esc(term.en)}</div>
           ${term.example ? `<div class="fc-ex"><b>Example:</b> ${esc(term.example)}</div>` : ''}
         </div>
+       </div>
       </div>
       <div class="deck-controls">
         <button class="btn" onclick="deckPrev()">← Trước</button>

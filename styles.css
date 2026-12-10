@@ -179,20 +179,36 @@ p.lead { color: var(--muted); margin-top: 0; }
 .tab:hover { border-color: var(--accent); color: var(--accent-dark); }
 .tab.active { background: var(--grad-btn); border: none; color: #fff; box-shadow: 0 8px 20px rgba(236, 72, 153, .3); }
 
-/* Flashcards */
+/* Flashcards — real 3D flip: outer stage holds the perspective,
+   .flashcard-inner rotates, faces are absolutely positioned so both
+   keep exactly the same size and never mirror or clip. */
 .deck { max-width: 880px; margin: 20px auto 0; }
 .flashcard {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 26px;
-  box-shadow: var(--shadow-lg); min-height: 440px; padding: 48px 40px; cursor: pointer;
-  display: flex; flex-direction: column; justify-content: center; align-items: center;
-  text-align: center; transition: transform .14s ease, border-color .14s ease;
+  min-height: 440px; cursor: pointer;
+  perspective: 1400px; -webkit-perspective: 1400px;
 }
-.flashcard:hover { transform: translateY(-3px); border-color: var(--accent); }
-.flashcard.learned { border-color: var(--green); }
-.flashcard .face { width: 100%; }
-.flashcard .face.back { display: none; }
-.flashcard.flipped .face.front { display: none; }
-.flashcard.flipped .face.back { display: block; }
+.flashcard-inner {
+  position: relative; width: 100%; min-height: 440px;
+  transform-style: preserve-3d; -webkit-transform-style: preserve-3d;
+  transition: transform .55s cubic-bezier(.4, .1, .2, 1);
+  will-change: transform;
+}
+.flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+.flashcard .face {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; overflow-y: auto; overflow-wrap: break-word;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 26px;
+  box-shadow: var(--shadow-lg); padding: 48px 40px;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  transition: border-color .14s ease;
+}
+.flashcard .face.back { transform: rotateY(180deg); -webkit-transform: rotateY(180deg); }
+.flashcard:hover .face { border-color: var(--accent); }
+.flashcard.learned .face { border-color: var(--green); }
+@media (prefers-reduced-motion: reduce) {
+  .flashcard-inner { transition: none; }
+}
 .fc-kicker { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 20px; font-weight: 700; }
 .fc-term { font-size: 44px; font-weight: 800; line-height: 1.25; letter-spacing: -.02em; }
 .fc-hint { margin-top: 24px; font-size: 14px; color: var(--muted); }
@@ -345,7 +361,8 @@ html[data-theme="dark"] .context-box { border-color: #713f12; }
   .grid { grid-template-columns: 1fr; }
   input.blank { width: 120px; }
   .fc-term { font-size: 34px; }
-  .flashcard { min-height: 340px; padding: 32px 20px; }
+  .flashcard, .flashcard-inner { min-height: 340px; }
+  .flashcard .face { padding: 32px 20px; }
 }
 
 /* Loading state */

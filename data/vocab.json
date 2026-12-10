@@ -1,0 +1,1868 @@
+{
+ "topics": [
+  {
+   "id": 1,
+   "key": "Topic01",
+   "title": "Computer Types",
+   "terms": [
+    {
+     "term": "convergence",
+     "en": "the evolution of different devices towards common functionality.",
+     "example": "Convergence is blurring the lines between computer types."
+    },
+    {
+     "term": "embedded system",
+     "en": "a small computer with a specialized processor and ROM chip that controls a particular device.",
+     "example": "Embedded systems can be found in traffic lights, TV sets and refrigerators."
+    },
+    {
+     "term": "laptop",
+     "en": "a portable computer with a built-in screen, integrated keyboard and battery power, also called a notebook.",
+     "example": "She takes her laptop to class every day."
+    },
+    {
+     "term": "legacy system",
+     "en": "an older device or application that continues to be used because replacing it is expensive.",
+     "example": "Mainframes and minicomputers are now called legacy systems."
+    },
+    {
+     "term": "netbook",
+     "en": "a small laptop with less powerful components meant for surfing the web and other basic tasks.",
+     "example": "A netbook is enough for reading email and browsing."
+    },
+    {
+     "term": "PC (personal computer)",
+     "en": "a computer designed for use by one person at a time.",
+     "example": "Any computer you use by yourself for general purposes could be called a PC."
+    },
+    {
+     "term": "PDA (personal digital assistant)",
+     "en": "a handheld computer about the size of a wallet used as an organizer, web browser or game machine.",
+     "example": "A PDA is also known as a hand-held computer."
+    },
+    {
+     "term": "print server",
+     "en": "a device that connects a network with a printer and facilitates printing.",
+     "example": "All computers in the office print through the print server."
+    },
+    {
+     "term": "router",
+     "en": "a specialized computer which connects two networks.",
+     "example": "The router connects our home network to the Internet."
+    },
+    {
+     "term": "server",
+     "en": "a computer intended primarily for central distribution of data to other computers on the same network.",
+     "example": "A file server stores data for everyone in the company."
+    },
+    {
+     "term": "supercomputer",
+     "en": "the most powerful class of computer, designed for specialized tasks such as weather prediction or space research.",
+     "example": "Weather forecasting is suited to supercomputers."
+    },
+    {
+     "term": "tablet PC",
+     "en": "a portable computer shaped like a notebook that accepts input directly onto a screen via a stylus or on-screen keyboard.",
+     "example": "A tablet PC is capable of advanced handwriting recognition."
+    },
+    {
+     "term": "workstation",
+     "en": "a high-quality computer with lots of RAM, plenty of CPU power and a high-quality video card.",
+     "example": "Designers use a workstation for 3D modeling."
+    },
+    {
+     "term": "mainframe",
+     "en": "a large computer optimized for simple computations involving huge amounts of external data and many tasks at once.",
+     "example": "Insurance business and payroll processing are suited to mainframes."
+    },
+    {
+     "term": "minicomputer",
+     "en": "a mid-sized computer, smaller than a mainframe, popular in the 20th century and now a legacy system.",
+     "example": "Minicomputers were popular before the PC revolution."
+    },
+    {
+     "term": "desktop computer",
+     "en": "a personal computer designed to sit on a desk.",
+     "example": "Many people still believe a PC is synonymous with a desktop computer running Windows."
+    },
+    {
+     "term": "wearable computer",
+     "en": "a miniature electronic device worn by the user under, with or on top of clothing.",
+     "example": "Wearable computers are one of the new types emerging today."
+    },
+    {
+     "term": "web server",
+     "en": "a server that distributes web pages to other computers on a network.",
+     "example": "The company's website runs on a web server."
+    },
+    {
+     "term": "file server",
+     "en": "a server that stores and distributes files to other computers on a network.",
+     "example": "Students save their work on the school file server."
+    },
+    {
+     "term": "mass-production",
+     "en": "producing things in large numbers of units.",
+     "example": "IBM mass-produced computers for the first time in the 1950s."
+    },
+    {
+     "term": "parallel processing",
+     "en": "dividing program instructions among multiple processors so a program runs in less time.",
+     "example": "Both supercomputers and mainframes offer parallel processing."
+    },
+    {
+     "term": "throughput computing",
+     "en": "a computing approach that focuses on the efficient execution of a large number of loosely-coupled tasks.",
+     "example": "Mainframes focus on throughput computing and mixed workload."
+    },
+    {
+     "term": "simulation",
+     "en": "the imitation of the operation of a real-world process or system over time.",
+     "example": "Supercomputers are purpose-built for simulation and modeling."
+    },
+    {
+     "term": "modeling",
+     "en": "creating a representation of entities and relationships between them.",
+     "example": "Supercomputers are often used for simulation and modeling tasks."
+    },
+    {
+     "term": "warehousing",
+     "en": "a system used for storing data for reporting and data analysis.",
+     "example": "Mainframes typically handle data processing and warehousing."
+    },
+    {
+     "term": "mixed workload",
+     "en": "solving multiple different business problems at the same time.",
+     "example": "Mainframes are optimized for mixed workload."
+    },
+    {
+     "term": "number-crunching",
+     "en": "performing large amounts of calculations.",
+     "example": "Supercomputers focus on raw number-crunching power."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "key": "Topic02",
+   "title": "Computer Components",
+   "terms": [
+    {
+     "term": "BIOS (basic input output system)",
+     "en": "a ROM program that controls the base functionality of the computer such as video, hard drives and keyboard.",
+     "example": "The BIOS controls very low-level access to the hardware."
+    },
+    {
+     "term": "chipset",
+     "en": "a collection of integrated circuits on the motherboard designed to control components and system buses.",
+     "example": "The chipset sits on the motherboard next to the microprocessor."
+    },
+    {
+     "term": "coprocessor",
+     "en": "a processor that assists the main processor by performing a highly specialized task.",
+     "example": "Today coprocessors are mostly used for 3D graphics and sound generation."
+    },
+    {
+     "term": "graphics card",
+     "en": "a component designed to convert a binary image stored in memory to a display medium.",
+     "example": "A video card can be upgraded to improve graphics for 3D gaming."
+    },
+    {
+     "term": "GPU (Graphics Processing Unit)",
+     "en": "a specialized coprocessor designed to handle graphical calculations such as 3D modeling and games.",
+     "example": "The GPU is a coprocessor used for 3D graphics."
+    },
+    {
+     "term": "microprocessor",
+     "en": "an electronic device built from microscopic transistors on a single integrated circuit.",
+     "example": "Intel, AMD and IBM are popular microprocessor manufacturers."
+    },
+    {
+     "term": "motherboard",
+     "en": "the main printed circuit board in a computer that carries the system buses and sockets for processors and memory.",
+     "example": "The microprocessor, chipset and RAM all sit on the motherboard."
+    },
+    {
+     "term": "NIC (network interface card)",
+     "en": "a wired or wireless device that connects a computer to a network.",
+     "example": "Network interface cards are now standard on most motherboards."
+    },
+    {
+     "term": "PCI (Peripheral Component Interconnect)",
+     "en": "a computer bus used for attaching peripheral devices to a motherboard, running at 132 MB/s.",
+     "example": "PCI is a standard 32-bit bus."
+    },
+    {
+     "term": "PCIe (PCI Express)",
+     "en": "a newer bus type used mainly for graphic cards, running at speeds up to 16,000 MB/s.",
+     "example": "Modern graphics cards connect through PCIe."
+    },
+    {
+     "term": "power supply",
+     "en": "a unit that supplies the correct amount of electrical current to a computer system.",
+     "example": "A low-quality power supply can cause havoc in a computer system."
+    },
+    {
+     "term": "SATA (Serial ATA)",
+     "en": "a widely used bus for connecting hard disk drives to the motherboard, running at speeds up to 6 Gbit/s.",
+     "example": "SATA controllers allow data interchange between the CPU and drives."
+    },
+    {
+     "term": "sound card",
+     "en": "a component which allows a computer to play and record audio.",
+     "example": "The sound card and graphics card are the core multimedia components."
+    },
+    {
+     "term": "spec (specification)",
+     "en": "a clear set of technical or quantitative requirements.",
+     "example": "Check the spec before buying a new component."
+    },
+    {
+     "term": "USB (Universal Serial Bus)",
+     "en": "a fast and convenient technology allowing the connection of many peripherals such as cameras and scanners.",
+     "example": "USB is a much faster replacement for the old serial bus."
+    },
+    {
+     "term": "component",
+     "en": "a core internal device of a computer that defines what the computer is capable of doing.",
+     "example": "Nothing affects the overall quality of a computer more than its components."
+    },
+    {
+     "term": "peripheral",
+     "en": "an external device connected to a computer, such as a printer or scanner.",
+     "example": "Buses carry information out to display devices and other peripherals."
+    },
+    {
+     "term": "CPU (central processing unit)",
+     "en": "the 'brain' of the computer, normally including the microprocessor and RAM, which does all the calculations.",
+     "example": "The CPU is another name for the brain of the computer."
+    },
+    {
+     "term": "RAM (random access memory)",
+     "en": "the memory that holds the operating system and all running programs while the computer is in use.",
+     "example": "RAM allows your computer to hold running programs."
+    },
+    {
+     "term": "ROM (read-only memory)",
+     "en": "a kind of permanent memory that stays intact even when the computer is off.",
+     "example": "The BIOS is a good example of an application using ROM."
+    },
+    {
+     "term": "bus",
+     "en": "a set of connections made to carry information around the system between components.",
+     "example": "Core components are connected by several buses."
+    },
+    {
+     "term": "cache",
+     "en": "a small, fast memory used to accelerate a slower but larger memory type.",
+     "example": "Caching allows you to do your computer tasks more rapidly."
+    },
+    {
+     "term": "cache hit",
+     "en": "when the processor successfully finds the data it needs in the cache.",
+     "example": "If the data is in the cache, it is called a cache hit."
+    },
+    {
+     "term": "cache miss",
+     "en": "when the data is not in the cache and the computer must wait for the slower memory.",
+     "example": "A cache miss means a round trip to main memory."
+    },
+    {
+     "term": "L1 cache",
+     "en": "the fastest, smallest cache, usually embedded directly in the processor chip.",
+     "example": "L1 cache is accessed at the speed of the microprocessor."
+    },
+    {
+     "term": "L2 cache",
+     "en": "a fast memory bank, larger than L1, on the motherboard or in the chip that speeds up access to main memory.",
+     "example": "An L2 cache is about two times faster than main memory access."
+    },
+    {
+     "term": "L3 cache",
+     "en": "a third cache level that improves the performance of L1 and L2, often shared between cores.",
+     "example": "Some microprocessors have an L3 cache on the motherboard."
+    },
+    {
+     "term": "bottleneck",
+     "en": "a point that limits the overall performance of a system.",
+     "example": "IT professionals need good computers without performance bottlenecks."
+    },
+    {
+     "term": "compatible",
+     "en": "able to work together correctly.",
+     "example": "Not all processors are compatible with all motherboards."
+    },
+    {
+     "term": "upgrade",
+     "en": "to replace a part with a better one to attain increased performance.",
+     "example": "A graphics card can be upgraded for a better gaming experience."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "key": "Topic03",
+   "title": "Storage and Memory",
+   "terms": [
+    {
+     "term": "EPROM (erasable programmable read-only memory)",
+     "en": "a non-volatile memory type that is erasable via ultra-violet light and reprogrammable.",
+     "example": "EPROMs can retain their state even when the power is off."
+    },
+    {
+     "term": "floppy disk drive",
+     "en": "a legacy storage device that reads and writes data slowly from a removable magnetic medium holding 1.44 MB.",
+     "example": "Floppy disk drives are legacy devices that are unlikely to be made much past 2010."
+    },
+    {
+     "term": "hard disk drive",
+     "en": "a storage device using rotating magnetic platters to quickly store and retrieve digital data.",
+     "example": "The hard disk drive is the most popular example of magnetic storage."
+    },
+    {
+     "term": "magnetic storage",
+     "en": "a storage technique using patterns of charged particles on a metallic surface to store data.",
+     "example": "Hard disk drives, tape drives and floppy drives are magnetic storage."
+    },
+    {
+     "term": "optical storage",
+     "en": "a data storage technique using markings on a disc that can be read by a laser.",
+     "example": "CD-ROM and DVD-ROM are examples of optical storage."
+    },
+    {
+     "term": "RAM (random access memory)",
+     "en": "a type of computer memory known for being volatile (temporary) and fast.",
+     "example": "RAM feeds the CPU with data to process."
+    },
+    {
+     "term": "ROM (read-only memory)",
+     "en": "a type of memory known for being non-volatile (permanent) and fast.",
+     "example": "ROM keeps its data when the power is off."
+    },
+    {
+     "term": "semiconductor storage",
+     "en": "a type of storage using integrated circuits to store data, such as RAM, ROM and flash memory.",
+     "example": "Memory is almost always based on semiconductor technology."
+    },
+    {
+     "term": "SSD (solid state drive)",
+     "en": "a newer storage device meant to replace a traditional hard disk drive, with speed, no moving parts and lower energy consumption.",
+     "example": "SSDs are very good for laptops where battery life matters."
+    },
+    {
+     "term": "tape drive",
+     "en": "a legacy storage device using magnetic ribbon inside a plastic cassette.",
+     "example": "Tape drives are good examples of legacy devices."
+    },
+    {
+     "term": "VRAM (video RAM)",
+     "en": "dedicated or shared memory set aside specifically for the graphics processor.",
+     "example": "VRAM is memory reserved for graphics."
+    },
+    {
+     "term": "volatile memory",
+     "en": "memory that needs power to retain its state and loses data when the computer is shut down.",
+     "example": "Anything contained in volatile memory is lost when the computer is shut down."
+    },
+    {
+     "term": "non-volatile memory",
+     "en": "memory that retains its state even when the power is off.",
+     "example": "Storage is typically non-volatile in nature."
+    },
+    {
+     "term": "computer memory",
+     "en": "fast, temporary storage that holds the data and instructions the CPU needs while processing.",
+     "example": "Computer memory needs to be quick because it constantly feeds the CPU."
+    },
+    {
+     "term": "computer storage",
+     "en": "cheaper, slower and more plentiful technology used to retain digital data long term.",
+     "example": "Storage saves files like videos, photos and documents for long-term use."
+    },
+    {
+     "term": "platter",
+     "en": "a rigid rotating disk coated with magnetic material inside a hard disk drive.",
+     "example": "Hard disk drives use rotating, magnetically-charged platters to store data."
+    },
+    {
+     "term": "flash memory",
+     "en": "a type of semiconductor storage that keeps data without power.",
+     "example": "RAM, ROM and flash memory are examples of semiconductor storage."
+    },
+    {
+     "term": "cache memory",
+     "en": "RAM that a microprocessor can access more quickly than regular RAM, integrated with the CPU chip.",
+     "example": "Cache memory stores frequently re-referenced program instructions."
+    },
+    {
+     "term": "L1 cache",
+     "en": "an extremely fast but relatively small cache usually embedded in the processor chip.",
+     "example": "L1 cache is embedded in the CPU."
+    },
+    {
+     "term": "L2 cache",
+     "en": "a cache more capacious than L1, located on the CPU or a separate chip with a high-speed bus.",
+     "example": "L2 cache may sit on a separate chip or coprocessor."
+    },
+    {
+     "term": "L3 cache",
+     "en": "specialized memory that improves the performance of L1 and L2 and is usually double the speed of RAM.",
+     "example": "In multicore processors, cores share a common L3 cache."
+    },
+    {
+     "term": "multilevel caching",
+     "en": "using several levels of cache, with less frequently accessed data written to lower levels.",
+     "example": "Multi-tier caching has become popular in server and desktop architectures."
+    },
+    {
+     "term": "access time",
+     "en": "the time it takes for read/write heads to find a particular record on a disk.",
+     "example": "Access times vary from 8 ms to 20 ms."
+    },
+    {
+     "term": "seek time",
+     "en": "the time the read/write heads need to find the required track and sector.",
+     "example": "Seek time is different from the data transfer rate."
+    },
+    {
+     "term": "data transfer rate",
+     "en": "the average speed required to transmit data from a disk system to the RAM.",
+     "example": "The transfer rate also depends on the power of your computer."
+    },
+    {
+     "term": "read/write head",
+     "en": "the part of a disk drive that seeks tracks and sectors and transfers information.",
+     "example": "The read/write heads seek the required tracks and sectors."
+    },
+    {
+     "term": "track",
+     "en": "a circular path on a disk where data is stored.",
+     "example": "Heads move across the disk to find the required track."
+    },
+    {
+     "term": "sector",
+     "en": "a section of a track on a disk used to store data.",
+     "example": "Tracks are divided into sectors."
+    },
+    {
+     "term": "capacity",
+     "en": "the amount of data a storage device can hold.",
+     "example": "Hard disks can hold from 500 MB up to several gigabytes."
+    },
+    {
+     "term": "removable drive",
+     "en": "a drive whose cartridges can be removed and stored offline for security.",
+     "example": "Jaz and Zip drives are popular removable hard disks."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "key": "Topic04",
+   "title": "Input/Output Devices",
+   "terms": [
+    {
+     "term": "barcode reader",
+     "en": "a hardware peripheral designed to scan products into an inventory tracking system.",
+     "example": "Stores use barcode readers to enter stock and sell items at the cashier."
+    },
+    {
+     "term": "click",
+     "en": "to press and release the primary (left-side) mouse button.",
+     "example": "Point to an option with the cursor and click on the mouse to choose it."
+    },
+    {
+     "term": "double-click",
+     "en": "to press and release the left mouse button twice in quick succession.",
+     "example": "Double-click on the file name to load a document into a program."
+    },
+    {
+     "term": "fingerprint reader",
+     "en": "a device which forms a digitised image of a human fingerprint for biometric authentication.",
+     "example": "Fingerprint readers can replace username and password authentication."
+    },
+    {
+     "term": "graphics tablet",
+     "en": "an input device using a sensitive rectangular surface and a stylus, as a mouse alternative.",
+     "example": "Graphic artists prefer to use a stylus and graphics tablet rather than a mouse."
+    },
+    {
+     "term": "input device",
+     "en": "any peripheral used primarily to enter data into a computer.",
+     "example": "Input devices allow us to enter information into the computer."
+    },
+    {
+     "term": "joystick",
+     "en": "an input device with a vertical rod mounted on a base used to control on-screen objects.",
+     "example": "The joystick was popular before the mouse and the gamepad."
+    },
+    {
+     "term": "light pen",
+     "en": "an input device using a light-sensitive pen-shaped handle to draw on the computer screen.",
+     "example": "The light pen is almost unknown today."
+    },
+    {
+     "term": "microphone",
+     "en": "a hardware device plugged into a computer's sound card, optimized for voice commands or audio recording.",
+     "example": "Microphones can technically be called input devices."
+    },
+    {
+     "term": "mouse",
+     "en": "a handheld input device used to move an onscreen pointer by sliding on a flat surface.",
+     "example": "The mouse is designed to slide around on your desktop."
+    },
+    {
+     "term": "mouse pointer",
+     "en": "a special icon, normally an arrow, which indicates the current location of the mouse on the screen.",
+     "example": "The pointer mimics the movements of the mouse on your desktop."
+    },
+    {
+     "term": "OCR (optical character recognition)",
+     "en": "the ability of a computer to determine standard letters and numbers based on fuzzy logic.",
+     "example": "OCR software identifies vehicles by their number plates."
+    },
+    {
+     "term": "right-click",
+     "en": "to press the right-side mouse button.",
+     "example": "Right-click on the file to open the menu."
+    },
+    {
+     "term": "speech recognition",
+     "en": "the ability of a computer to convert spoken words from a user into usable data.",
+     "example": "Voice recognition software helps disabled users access computers."
+    },
+    {
+     "term": "stylus",
+     "en": "a pen-shaped part of an input device used to draw on the surface of a graphics tablet.",
+     "example": "Sufferers of carpal tunnel syndrome often prefer a stylus to a mouse."
+    },
+    {
+     "term": "touchpad",
+     "en": "an input device with a sensitive rectangular area where a finger moves a cursor on a display.",
+     "example": "Instead of a mouse on a laptop you normally have a touchpad."
+    },
+    {
+     "term": "touchscreen",
+     "en": "a display that also acts as an input device by allowing the user to press specific locations of the screen.",
+     "example": "Touch screens are already replacing keypads on mobile phones."
+    },
+    {
+     "term": "trackball",
+     "en": "a pointing device consisting of a ball on top of a base that is rotated to move a cursor.",
+     "example": "A trackball can replace the mouse for users with hand problems."
+    },
+    {
+     "term": "keyboard",
+     "en": "the most popular input device used to enter alphanumeric text into a computer.",
+     "example": "The keyboard and the mouse are the two most popular input devices."
+    },
+    {
+     "term": "cursor",
+     "en": "the on-screen marker that shows where input will appear or what is selected.",
+     "example": "Input devices let you move a cursor around the screen."
+    },
+    {
+     "term": "biometric authentication",
+     "en": "a system that relies on unique biological characteristics of individuals to verify identity.",
+     "example": "Biometric authentication is a remedy for weak passwords."
+    },
+    {
+     "term": "output device",
+     "en": "any computer component capable of conveying information to a user.",
+     "example": "An output device conveys information to a user."
+    },
+    {
+     "term": "output",
+     "en": "data that has been processed into a useful form called information.",
+     "example": "Four types of output are text, graphics, audio and video."
+    },
+    {
+     "term": "display device",
+     "en": "an output device that visually conveys text, graphics and video information.",
+     "example": "Display devices include CRT monitors and LCD monitors."
+    },
+    {
+     "term": "soft copy",
+     "en": "information shown on a display device that exists electronically and is displayed for a temporary period.",
+     "example": "Information shown on a display device is called soft copy."
+    },
+    {
+     "term": "hard copy",
+     "en": "printed information that exists physically and is a more permanent form of output.",
+     "example": "Printed information is called hard copy."
+    },
+    {
+     "term": "CRT monitor",
+     "en": "a monitor containing a cathode ray tube, a large sealed glass tube with a phosphor-coated screen.",
+     "example": "A CRT monitor is similar to a standard television set."
+    },
+    {
+     "term": "LCD monitor",
+     "en": "a monitor that uses liquid crystals between two sheets of material to present information.",
+     "example": "LCD monitors use liquid crystal to present information on the screen."
+    },
+    {
+     "term": "printer",
+     "en": "an output device that produces text and graphics on a physical medium such as paper.",
+     "example": "Printers can be grouped into impact and nonimpact categories."
+    },
+    {
+     "term": "laser printer",
+     "en": "a nonimpact printer that creates images using a laser beam and powdered ink called toner.",
+     "example": "A laser printer uses toner instead of liquid ink."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "key": "Topic05",
+   "title": "Peripherals",
+   "terms": [
+    {
+     "term": "peripheral",
+     "en": "a device external to a computer that extends what the computer can do without being part of the core machine.",
+     "example": "A printer is a peripheral because it is connected to the computer but is not part of the core machine."
+    },
+    {
+     "term": "accessory",
+     "en": "a device associated with a computer that only enhances the user experience but does not extend the computer's functionality.",
+     "example": "A mousepad is an accessory, not a peripheral, because it does not extend the computer's functionality."
+    },
+    {
+     "term": "display",
+     "en": "an electronic device for the visual presentation of data.",
+     "example": "The display shows the characters and pictures on the screen."
+    },
+    {
+     "term": "monitor",
+     "en": "a visual display device between the computer and the operator, normally a large LCD, LED, or CRT device.",
+     "example": "Portable computers use a flat liquid-crystal display instead of a picture tube monitor."
+    },
+    {
+     "term": "printer",
+     "en": "a peripheral device that produces a hard copy, normally on paper, from data stored in a computer.",
+     "example": "A printer produces a hard copy of the document on paper."
+    },
+    {
+     "term": "scanner",
+     "en": "a device for capturing a binary digital image from a hard copy.",
+     "example": "A scanner captures a digital image from a printed photo."
+    },
+    {
+     "term": "speaker",
+     "en": "an internal or external device that converts electrical impulses into audible sound.",
+     "example": "The speaker converts electrical impulses into sound we can hear."
+    },
+    {
+     "term": "webcam",
+     "en": "a specialized video camera designed to transmit video over the internet.",
+     "example": "A webcam lets people transmit video over the internet during a call."
+    },
+    {
+     "term": "microphone",
+     "en": "a device that captures sound and sends it to the computer.",
+     "example": "External microphones are common peripherals for recording voice."
+    },
+    {
+     "term": "modem",
+     "en": "a device that converts digital signals into analog signals and back again when needed.",
+     "example": "A modem converts digital signals into analog signals for transmission."
+    },
+    {
+     "term": "dongle",
+     "en": "a hardware device that plugs into a parallel or USB port, acting as copy protection for a particular software application.",
+     "example": "A dongle is used to protect very expensive applications from software piracy."
+    },
+    {
+     "term": "plug and play (PnP)",
+     "en": "technology that allows a peripheral device to be automatically recognized and configured when it is connected.",
+     "example": "Plug and play lets you connect a device and have it work automatically."
+    },
+    {
+     "term": "daisy chain",
+     "en": "to connect several devices one in back of another.",
+     "example": "With USB you can daisy chain a lot of peripherals together quickly."
+    },
+    {
+     "term": "driver",
+     "en": "software that must be installed so a new peripheral device works with all its functionality.",
+     "example": "You may need to install new drivers to get all the functionality from a new peripheral."
+    },
+    {
+     "term": "firmware",
+     "en": "built-in software inside a device where settings such as jumpers and DIP switches are virtualized.",
+     "example": "With plug and play, jumpers and DIP switches moved inside the peripheral and were virtualized into firmware."
+    },
+    {
+     "term": "jumper",
+     "en": "a small hardware setting that users once had to change manually to install a peripheral.",
+     "example": "Before plug and play, installing a peripheral could require changing jumper settings."
+    },
+    {
+     "term": "DIP switch",
+     "en": "a set of electric switches using a dual in-line package design, once set manually on hardware.",
+     "example": "Before plug and play, users had to change DIP switches to install a new peripheral."
+    },
+    {
+     "term": "interface",
+     "en": "a connection point or standard used to link peripherals to a computer, such as USB, HDMI, or VGA.",
+     "example": "Peripherals connect over a wide array of interfaces such as USB and HDMI."
+    },
+    {
+     "term": "USB",
+     "en": "a common peripheral linking technology that is fast, allows daisy chaining, and provides power to smaller devices.",
+     "example": "USB provides enough power to supply smaller peripheral devices like webcams and flash drives."
+    },
+    {
+     "term": "flash drive",
+     "en": "a small electronic device containing flash memory used for storing data or transferring it to or from a computer.",
+     "example": "A flash drive is an external storage device used to transfer data."
+    },
+    {
+     "term": "external storage device",
+     "en": "a storage device outside the computer, such as a USB flash drive or portable hard disk drive.",
+     "example": "Portable hard disk drives are external storage devices."
+    },
+    {
+     "term": "embedded system",
+     "en": "a computer system that does not require a mouse, keyboard, or display to be functional.",
+     "example": "Servers and embedded systems do not require mice or keyboards to be functional."
+    },
+    {
+     "term": "interrupt request (IRQ)",
+     "en": "a hardware signal used by parts of a computer to get the attention of the CPU.",
+     "example": "The mouse sends an IRQ every time it is moved to let the CPU know it is doing something."
+    },
+    {
+     "term": "direct memory access (DMA)",
+     "en": "a feature that lets a device access system memory without consulting the CPU first.",
+     "example": "DMA allows certain hardware subsystems to access main system memory independently of the CPU."
+    },
+    {
+     "term": "BIOS",
+     "en": "the core utility in firmware that enables plug and play and detects PnP devices.",
+     "example": "The PnP BIOS detects PnP devices and reads the ESCD for configuration information."
+    },
+    {
+     "term": "pixel",
+     "en": "a picture element; one of the dots that make up the characters and pictures on a screen.",
+     "example": "The characters and pictures on the screen are made up of dots called pixels."
+    },
+    {
+     "term": "resolution",
+     "en": "the total number of pixels in which the display is divided horizontally and vertically.",
+     "example": "Typical resolutions are 640 x 480 or 1,024 x 768 pixels."
+    },
+    {
+     "term": "refresh rate",
+     "en": "the number of times per second the electron beam repeats its scan of the screen.",
+     "example": "A fast 75 Hz refresh rate eliminates annoying flicker."
+    },
+    {
+     "term": "LCD (liquid-crystal display)",
+     "en": "a flat display that uses a grid of crystals and polarizing filters to show the image.",
+     "example": "Portable computers use a flat liquid-crystal display instead of a picture tube."
+    },
+    {
+     "term": "display adaptor",
+     "en": "a separate circuit board that plugs into the motherboard and controls the monitor.",
+     "example": "The VGA card is a display adaptor that has become a standard for colour monitors."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "key": "Topic06",
+   "title": "Introduction to Software",
+   "terms": [
+    {
+     "term": "software",
+     "en": "instructions written by a programmer that tell the computer what to do.",
+     "example": "Software is just instructions written by a programmer which tells the computer what to do."
+    },
+    {
+     "term": "programmer",
+     "en": "a person who writes or modifies computer programs or applications, also called a software developer.",
+     "example": "Programmers are also known as software developers, or just developers."
+    },
+    {
+     "term": "code",
+     "en": "the lines of instructions that make up a software program.",
+     "example": "Software programs can have millions of lines of code."
+    },
+    {
+     "term": "execute",
+     "en": "to start a program on a computer.",
+     "example": "The man executed the computer program."
+    },
+    {
+     "term": "run / launch / boot",
+     "en": "common verbs used to start a software program, with boot used when the software is an operating system.",
+     "example": "Other verbs used to start a program are run, launch, and boot."
+    },
+    {
+     "term": "feature",
+     "en": "something a computer program is supposed to do, often a reason to use or upgrade a program.",
+     "example": "Software normally has both features and bugs."
+    },
+    {
+     "term": "bug",
+     "en": "an error, flaw, or fault in a computer program that causes it to behave in unintended ways.",
+     "example": "If one line of code doesn't work, the whole program could break because of a bug."
+    },
+    {
+     "term": "crash",
+     "en": "a computer failure due to faulty hardware or a serious software bug.",
+     "example": "When software has a bug, the program can crash and terminate with a confusing message."
+    },
+    {
+     "term": "error message",
+     "en": "a message shown when a program fails, often confusing for end users.",
+     "example": "End users do not like confusing error messages."
+    },
+    {
+     "term": "abort",
+     "en": "to end a program or process before its completion.",
+     "example": "Sometimes you are forced to manually abort the program by pressing ctrl-alt-delete."
+    },
+    {
+     "term": "end user",
+     "en": "a person who uses a product or service on a computer.",
+     "example": "End users do not like confusing error messages."
+    },
+    {
+     "term": "compatible",
+     "en": "capable of being used without modification.",
+     "example": "It is very important that the software is compatible with all the components of the computer."
+    },
+    {
+     "term": "platform",
+     "en": "the hardware or system type that software is written and compiled for.",
+     "example": "Software programs are normally written and compiled for certain hardware platforms."
+    },
+    {
+     "term": "emulation software",
+     "en": "special software that lets a program written for one kind of computer run on another.",
+     "example": "You need special emulation software or a virtual machine to run Windows software on a Linux computer."
+    },
+    {
+     "term": "virtual machine",
+     "en": "software that allows users to run programs from one computer system on another.",
+     "example": "A virtual machine allows users to run Mac software on a Windows computer."
+    },
+    {
+     "term": "closed source software",
+     "en": "software whose license stipulates that the user cannot see, edit, or manipulate the source code.",
+     "example": "Microsoft Windows and Adobe Photoshop are examples of closed source software."
+    },
+    {
+     "term": "proprietary software",
+     "en": "privately developed and owned technology that users are not free to modify and improve.",
+     "example": "Adobe Photoshop is proprietary software, not open source."
+    },
+    {
+     "term": "open source software",
+     "en": "software whose source code is distributed so programmers can study, change, and distribute it.",
+     "example": "Linux, Mozilla Firefox, and Open Office are examples of open source software."
+    },
+    {
+     "term": "source code",
+     "en": "the original program code that programmers can read and modify in open source software.",
+     "example": "Download and unzip the source code from Mozilla to fix the bug."
+    },
+    {
+     "term": "IDE (Integrated Development Environment)",
+     "en": "a software application that provides comprehensive facilities to programmers for software development.",
+     "example": "Use an IDE and a debugger to find and fix the bug in the source code."
+    },
+    {
+     "term": "debugger",
+     "en": "a tool used to find and fix bugs in source code.",
+     "example": "You will need to know a little C++ to debug applications such as Firefox."
+    },
+    {
+     "term": "compiler",
+     "en": "a program that transforms source code written in a programming language into another computer language.",
+     "example": "Use a compiler to turn the source code into a binary file."
+    },
+    {
+     "term": "binary file",
+     "en": "the compiled form of a program that the computer can run.",
+     "example": "Once the source code is compiled into a binary file, the program should work."
+    },
+    {
+     "term": "bug report",
+     "en": "a report filed to the software maker describing a bug so it can be fixed later.",
+     "example": "With proprietary software you can only file a bug report and hope someone fixes it."
+    },
+    {
+     "term": "binary code",
+     "en": "the simple distinction between off and on, or 0 and 1, used in electronic computation.",
+     "example": "The electronic pulse technique led to binary code, the distinction between 0 and 1."
+    },
+    {
+     "term": "punch card",
+     "en": "a card perforated according to a code, formerly used in programming and entering data into computers.",
+     "example": "Punch cards became the driving force of corporate America from the 1930s to the 1950s."
+    },
+    {
+     "term": "assembler",
+     "en": "a program that translates between a more recognizable assembly notation and machine code.",
+     "example": "Assemblers translated between assembly notation and machine code."
+    },
+    {
+     "term": "mainframe",
+     "en": "a large high-speed computer, especially one supporting numerous workstations or peripherals.",
+     "example": "IBM's early massive mainframe machines were composed of tons of steel and glass."
+    },
+    {
+     "term": "FORTRAN",
+     "en": "a high-level computer programming language used especially for scientific computation.",
+     "example": "Cards were notated with programming languages such as IBM's FORTRAN."
+    },
+    {
+     "term": "COBOL",
+     "en": "a computer programming language designed for use in commerce.",
+     "example": "The U.S. Department of Defense's COBOL was used on punch cards."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "key": "Topic07",
+   "title": "Operating Systems",
+   "terms": [
+    {
+     "term": "operating system (OS)",
+     "en": "the software link between the computer and the operator that also provides a framework for productivity software.",
+     "example": "A computer would be fairly useless without an OS, so almost all computers come with an OS pre-installed."
+    },
+    {
+     "term": "multitasking",
+     "en": "concurrent execution of two or more tasks by a processor.",
+     "example": "An operating system is a multitasking software layer."
+    },
+    {
+     "term": "kernel",
+     "en": "the fundamental part of an operating system responsible for providing access to the machine's hardware.",
+     "example": "At the heart of an OS is the kernel, which controls the file systems and device drivers."
+    },
+    {
+     "term": "BIOS",
+     "en": "a set of computer instructions in firmware that control input and output operations, lower-level than the kernel.",
+     "example": "The only lower-level software than the kernel would be the BIOS."
+    },
+    {
+     "term": "log on",
+     "en": "to enter an account name and password in order to access a computer resource.",
+     "example": "The ability to log on with a username and password is a lower-level task."
+    },
+    {
+     "term": "log off",
+     "en": "to terminate a connection to a computer or network.",
+     "example": "You can log off the system and switch users."
+    },
+    {
+     "term": "format",
+     "en": "to prepare a device to store data, erasing any existing data.",
+     "example": "The OS lets you format storage devices."
+    },
+    {
+     "term": "compression",
+     "en": "a method of packing data in order to save disk storage space or download time.",
+     "example": "You can set default levels of file compression in the OS."
+    },
+    {
+     "term": "device driver",
+     "en": "software that converts data from a component or peripheral into data that an operating system can use.",
+     "example": "The OS lets you install and upgrade device drivers for new hardware."
+    },
+    {
+     "term": "file permissions",
+     "en": "a set of strict rules for controlling read, write, and execute access to a file or directory.",
+     "example": "You can set file permissions and hidden files with the OS."
+    },
+    {
+     "term": "hidden file",
+     "en": "a file that does not appear by default in a directory listing, normally for security reasons.",
+     "example": "Hidden files do not appear by default in a directory listing."
+    },
+    {
+     "term": "terminate",
+     "en": "to stop a misbehaving application.",
+     "example": "The OS lets you terminate misbehaving applications."
+    },
+    {
+     "term": "user interface",
+     "en": "the kind of link between the computer and its operator, either CLI or GUI.",
+     "example": "An OS must have at least one kind of user interface."
+    },
+    {
+     "term": "CLI (command line interface)",
+     "en": "a text-only link between a computer and its operator.",
+     "example": "The CLI in Windows is known as MS-DOS, and in Mac OS X it is the Terminal."
+    },
+    {
+     "term": "GUI (graphical user interface)",
+     "en": "an icon-based link between a computer and its operator.",
+     "example": "Windows and Mac OS X are popular operating systems with GUI interfaces."
+    },
+    {
+     "term": "shell",
+     "en": "a command-line interpreter that provides a traditional Unix-like command line user interface.",
+     "example": "The most popular CLI for Unix and Linux operating systems is called Bash, a shell."
+    },
+    {
+     "term": "dual-booting",
+     "en": "having two operating systems installed and choosing between them at boot time.",
+     "example": "Geeks often run more than one OS on a single computer with dual-booting."
+    },
+    {
+     "term": "virtual machine (VM)",
+     "en": "a software program that mimics the performance of hardware devices in order to run software independently of the actual hardware.",
+     "example": "You can run more than one OS on a single computer by using a virtual machine."
+    },
+    {
+     "term": "pre-installed",
+     "en": "already installed on a computer before the user receives it.",
+     "example": "Today almost all computers come with an OS pre-installed."
+    },
+    {
+     "term": "convergence",
+     "en": "the trend of more and more features being included in the basic GUI OS install.",
+     "example": "Including web browsers and games in the OS is an example of convergence."
+    },
+    {
+     "term": "NetBooting",
+     "en": "a process that allows the operating system for one computer to be served over a network connection by a remote computer.",
+     "example": "One NetBoot server can serve operating systems to several dozen client computers simultaneously."
+    },
+    {
+     "term": "update / bug fix",
+     "en": "corrections for program incompatibilities, discovered errors, and security vulnerabilities delivered to the OS.",
+     "example": "Developers deliver crucial operating system updates and bug fixes over the Internet."
+    },
+    {
+     "term": "open source",
+     "en": "a software distribution philosophy requiring original source materials to be distributed so they can be studied, altered, and built upon.",
+     "example": "Linux was created and distributed according to the principles of open source."
+    },
+    {
+     "term": "developer mode",
+     "en": "a mode in consumer devices that allows changes to be made to the operating system.",
+     "example": "Devices often leave a developer's mode open to allow changes to be made."
+    },
+    {
+     "term": "system software",
+     "en": "all the programs that control the basic functions of a computer, including operating systems and utilities.",
+     "example": "The operating system is the most important type of system software."
+    },
+    {
+     "term": "application software",
+     "en": "applications used for specific purposes, such as word processors and spreadsheets.",
+     "example": "Applications are usually stored on disks and loaded into RAM when activated by the user."
+    },
+    {
+     "term": "utility",
+     "en": "a system program such as an anti-virus program or a back-up utility.",
+     "example": "System utilities include an anti-virus program and a back-up utility."
+    },
+    {
+     "term": "language translator",
+     "en": "software such as a compiler that translates instructions into machine code.",
+     "example": "A compiler is a language translator that translates instructions into machine code."
+    },
+    {
+     "term": "RAM",
+     "en": "the memory section into which the OS is automatically loaded in most configurations.",
+     "example": "The OS is automatically loaded into the RAM section."
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "key": "Topic08",
+   "title": "Software Application",
+   "terms": [
+    {
+     "term": "application",
+     "en": "a type of software that allows you to perform specific tasks.",
+     "example": "An app is a type of software that allows you to perform specific tasks."
+    },
+    {
+     "term": "desktop application",
+     "en": "an application for desktop or laptop computers.",
+     "example": "Applications for desktop or laptop computers are sometimes called desktop applications."
+    },
+    {
+     "term": "mobile app",
+     "en": "an application for mobile devices such as smartphones and tablets.",
+     "example": "You can also download apps for mobile devices like smartphones and tablets."
+    },
+    {
+     "term": "multitasking",
+     "en": "having more than one application open at the same time.",
+     "example": "Most of the time you will have more than one application open at the same time, and this is known as multitasking."
+    },
+    {
+     "term": "development cycle",
+     "en": "the stages and versions software goes through before it is released.",
+     "example": "The development cycle goes through certain stages and versions before software is released."
+    },
+    {
+     "term": "alpha version",
+     "en": "normally the first version of a software application that is feature-ready and released to testers, with known bugs.",
+     "example": "Alpha versions are normally not released to the public and have known bugs."
+    },
+    {
+     "term": "proof of concept",
+     "en": "an early version seen internally as a demonstration that an idea works.",
+     "example": "Alpha versions are often seen internally as a proof of concept."
+    },
+    {
+     "term": "tester",
+     "en": "a person who tests software and gives feedback before release.",
+     "example": "Avoid alphas unless you are being paid as a tester."
+    },
+    {
+     "term": "beta version",
+     "en": "a software program used for testing purposes before it is released to the public.",
+     "example": "Companies release public beta versions to get free, real-world testing and feedback."
+    },
+    {
+     "term": "release candidate (RC)",
+     "en": "software that has passed the beta testing stage and is almost ready to be released to the public.",
+     "example": "Release candidates are normally called RC 1, RC 2, RC 3, and so on."
+    },
+    {
+     "term": "release",
+     "en": "the final stage of software, the real program that you buy in a shop or download.",
+     "example": "The release is the real program that you buy in a shop or download."
+    },
+    {
+     "term": "patch",
+     "en": "a software update intended to fix bugs or security holes in a software release.",
+     "example": "Software companies offer patches to fix any major problems that end users complain about."
+    },
+    {
+     "term": "help file",
+     "en": "a file containing instructions on how to use a certain feature or program.",
+     "example": "An application's instructions are often included in the form of a help file."
+    },
+    {
+     "term": "freeware",
+     "en": "software distributed without cost by the developer which normally cannot be modified or sold without permission.",
+     "example": "Software is distributed over the Internet as open source, shareware, or freeware."
+    },
+    {
+     "term": "shareware",
+     "en": "proprietary software which can be distributed freely but is limited by features and/or time limit until a full version is purchased.",
+     "example": "Shareware is limited by features or a time limit until a full version is purchased."
+    },
+    {
+     "term": "trial version",
+     "en": "a version of software released for a limited trial before purchase.",
+     "example": "Applications are released in versions including trial versions and full versions."
+    },
+    {
+     "term": "full version",
+     "en": "the complete version of software that is purchased.",
+     "example": "Shareware is limited until a full version is purchased."
+    },
+    {
+     "term": "upgrade",
+     "en": "to replace an older version of software or hardware with a newer version.",
+     "example": "Applications are released in upgrade versions as well as full versions."
+    },
+    {
+     "term": "retail box",
+     "en": "a boxed version of software bought in stores, the way most software was sold in the past.",
+     "example": "In the past most software has been bought in stores in versions called retail boxes."
+    },
+    {
+     "term": "word processor",
+     "en": "an application that allows you to write a letter, design a flyer, and create many other types of documents.",
+     "example": "The most well-known word processor is Microsoft Word."
+    },
+    {
+     "term": "personal finance software",
+     "en": "software that lets you keep track of income and expenses and create a budget.",
+     "example": "Personal finance software, such as Quicken, allows you to keep track of your income and expenses."
+    },
+    {
+     "term": "web browser",
+     "en": "the tool you use to access the Internet.",
+     "example": "Examples of browsers include Firefox, Google Chrome, and Safari."
+    },
+    {
+     "term": "media player",
+     "en": "an application used to listen to MP3s or watch movies you have downloaded.",
+     "example": "Windows Media Player and iTunes are popular media players."
+    },
+    {
+     "term": "gadget / widget",
+     "en": "simple applications you can place on your desktop, such as calendars, calculators, and maps.",
+     "example": "Gadgets, sometimes called widgets, include calendars, calculators, and maps."
+    },
+    {
+     "term": "full-featured",
+     "en": "having the most advanced available functionality.",
+     "example": "Some applications are more full-featured, like Microsoft Word."
+    },
+    {
+     "term": "in-app purchase",
+     "en": "buying additional content or services within the app.",
+     "example": "Some mobile apps are free, although they may require you to make in-app purchases."
+    },
+    {
+     "term": "tablet",
+     "en": "a wireless, portable personal computer with a touch screen interface.",
+     "example": "You can download apps for mobile devices like smartphones and tablets."
+    },
+    {
+     "term": "stream",
+     "en": "to play media such as radio, music, or podcasts directly over the Internet.",
+     "example": "TuneIn Radio allows you to stream talk radio, music, and podcasts from around the world."
+    },
+    {
+     "term": "podcast",
+     "en": "a digital audio file made available on the Internet for downloading, typically available as a series.",
+     "example": "TuneIn Radio allows you to stream talk radio, music, and podcasts."
+    },
+    {
+     "term": "WYSIWYG",
+     "en": "What You See Is What You Get; showing exactly how text will appear on paper when printed.",
+     "example": "WYSIWYG shows bold, italic, and underline characteristics on the screen."
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "key": "Topic09",
+   "title": "Programming Language",
+   "terms": [
+    {
+     "term": "compiler",
+     "en": "a program that translates human-readable source code into machine code for running at a later time.",
+     "example": "The compiler turned the C program into an executable file."
+    },
+    {
+     "term": "interpreter",
+     "en": "a program that converts high-level code into machine code and runs it immediately, line by line.",
+     "example": "Python uses an interpreter to run programs."
+    },
+    {
+     "term": "syntax",
+     "en": "the rules that govern the structure of a programming language.",
+     "example": "A missing semicolon is a syntax error in C."
+    },
+    {
+     "term": "object-oriented language",
+     "en": "a programming language organized around objects rather than actions, used to model real-world objects and concepts.",
+     "example": "Java is an object-oriented language."
+    },
+    {
+     "term": "procedural language",
+     "en": "a programming language based on a step-by-step approach to solving a problem.",
+     "example": "C is a procedural language."
+    },
+    {
+     "term": "multi-paradigm language",
+     "en": "a programming language that supports more than one programming paradigm, such as both procedural and object-oriented styles.",
+     "example": "Python is a multi-paradigm language."
+    },
+    {
+     "term": "portability",
+     "en": "a measure of how easily programs can be moved to a new system without making any changes.",
+     "example": "Java is famous for its code portability."
+    },
+    {
+     "term": "Java",
+     "en": "a high-level, compiled, object-oriented programming language developed by Sun Microsystems.",
+     "example": "Many university computer science classes teach Java."
+    },
+    {
+     "term": "C",
+     "en": "a low-level, compiled, procedural programming language developed by Dennis Ritchie for the UNIX operating system.",
+     "example": "C is still widely used for system programming."
+    },
+    {
+     "term": "C++",
+     "en": "an enhancement of the C language that adds object-oriented programming features.",
+     "example": "C++ is used to create applications from games to office suites."
+    },
+    {
+     "term": "C#",
+     "en": "a compiled, object-oriented language written by Microsoft as its premium language in the .NET Framework.",
+     "example": "C# is very similar to Java in both syntax and nature."
+    },
+    {
+     "term": "Python",
+     "en": "a high-level, interpreted, multi-paradigm language developed by Guido van Rossum, known for readability and elegant code.",
+     "example": "Python uses indentation to make code easy to read."
+    },
+    {
+     "term": "PHP",
+     "en": "a high-level, interpreted programming language aimed mainly at web developers creating dynamic applications.",
+     "example": "PHP is the most popular language for writing web applications."
+    },
+    {
+     "term": "JavaScript",
+     "en": "a popular web page scripting language created to provide client-side interactivity in web pages.",
+     "example": "JavaScript is used for web form validation in browsers."
+    },
+    {
+     "term": "ECMAScript",
+     "en": "the official name and standard for the JavaScript language.",
+     "example": "Almost nobody actually calls JavaScript by its real name, ECMAScript."
+    },
+    {
+     "term": "Perl",
+     "en": "a high-level, interpreted language typically used for text processing and system administration scripting.",
+     "example": "Perl is perhaps still the best language for text processing."
+    },
+    {
+     "term": "Ruby",
+     "en": "an object-oriented, high-level, interpreted language in which everything is an object.",
+     "example": "In Ruby, even letters and numbers can have method calls."
+    },
+    {
+     "term": "Visual Basic (VB)",
+     "en": "a Windows-only, multi-paradigm programming language developed by Microsoft, intended for beginners or casual use.",
+     "example": "Visual Basic only runs in Windows."
+    },
+    {
+     "term": ".NET Framework",
+     "en": "a software framework by Microsoft which executes code via a virtual machine.",
+     "example": "C# was conceived as Microsoft's premium language in its .NET Framework."
+    },
+    {
+     "term": "elegant code",
+     "en": "concise, clean, and clear code which allows other developers to understand and extend it.",
+     "example": "Python encourages elegant code by making developers do similar things in similar ways."
+    },
+    {
+     "term": "compiled language",
+     "en": "a language whose implementations are typically compilers that generate machine code from source code before the program runs.",
+     "example": "C and Java are compiled languages."
+    },
+    {
+     "term": "interpreted language",
+     "en": "a language whose implementations execute instructions directly, without previously compiling a program into machine-language instructions.",
+     "example": "Python and Perl are interpreted languages."
+    },
+    {
+     "term": "JVM (Java Virtual Machine)",
+     "en": "the virtual machine that lets Java programs run on many different computer architectures and operating systems.",
+     "example": "Thanks to the JVM, Java programs can run almost anywhere."
+    },
+    {
+     "term": "WORA (write once, run anywhere)",
+     "en": "the Java principle that a program written once can run on any platform without changes.",
+     "example": "WORA is one of Java's main strengths."
+    },
+    {
+     "term": "embedded system",
+     "en": "a computer system built into a device to perform dedicated functions.",
+     "example": "C is widely used in embedded systems."
+    },
+    {
+     "term": "system programming",
+     "en": "writing software that operates computer systems, such as operating systems.",
+     "example": "C is widely used for system programming and writing other programming languages."
+    },
+    {
+     "term": "scripting",
+     "en": "writing short programs that automate tasks or control the behavior of applications.",
+     "example": "Visual Basic is good for scripting Windows applications."
+    },
+    {
+     "term": "high-level language",
+     "en": "a programming language with strong abstraction from the details of the computer.",
+     "example": "APL\\360 implemented a timesharing operating system in addition to a high-level language."
+    },
+    {
+     "term": "machine code",
+     "en": "the low-level instructions that a computer's processor executes directly.",
+     "example": "A compiler translates source code into machine code."
+    },
+    {
+     "term": "algorithm",
+     "en": "a set of steps or procedures used to solve a problem or describe a process.",
+     "example": "Iverson's notation was used to express general algorithms such as sorting and searching."
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "key": "Topic10",
+   "title": "Networking",
+   "terms": [
+    {
+     "term": "authenticate",
+     "en": "to verify that a process, user, or message is true or genuine.",
+     "example": "Networks provide centralized data security and authentication."
+    },
+    {
+     "term": "Bluetooth",
+     "en": "an open wireless protocol for exchanging data, mainly used for connecting mobile devices to computers.",
+     "example": "Bluetooth is optimized for networking between mobile phones and mp3 players."
+    },
+    {
+     "term": "client-server",
+     "en": "a networking model in which functions are divided between client computers and a central server that stores and controls access to data.",
+     "example": "Distributed computing can use a client-server architecture."
+    },
+    {
+     "term": "distributed computing",
+     "en": "a type of computing in which a task is divided into subtasks that execute on a collection of networked computers.",
+     "example": "Distributed computing shares components of a software system among multiple computers."
+    },
+    {
+     "term": "domain",
+     "en": "a named group of networked computers administered as a unit with common rules and procedures.",
+     "example": "Combining computers into a single domain facilitates system administration."
+    },
+    {
+     "term": "encryption",
+     "en": "the process of making information more secure by rendering it unreadable to anyone but the intended recipient.",
+     "example": "VPNs use strong data encryption to hide data as it moves over the Internet."
+    },
+    {
+     "term": "ethernet",
+     "en": "a baseband local-area network standard originally developed by Xerox, normally running between 10 Mbps and 1,000 Mbps.",
+     "example": "Computers send data packets using ethernet cable or Wi-Fi connections."
+    },
+    {
+     "term": "firewall",
+     "en": "a device or software program designed to prevent unauthorized access to a network by blocking and filtering unwanted traffic.",
+     "example": "Firewalls can both block and filter unwanted network traffic."
+    },
+    {
+     "term": "groupware",
+     "en": "software applications that facilitate shared work on documents and information.",
+     "example": "A single domain can facilitate groupware applications."
+    },
+    {
+     "term": "IP address",
+     "en": "a unique string of numbers that identifies a computer or server on the Internet.",
+     "example": "Every node on the Internet has its own unique IP address."
+    },
+    {
+     "term": "LAN (local area network)",
+     "en": "a small computer network normally contained within one room or building.",
+     "example": "LANs are especially good for sharing Internet access and commonly used files."
+    },
+    {
+     "term": "node",
+     "en": "any computer or other device connected to a network.",
+     "example": "A network is a group of nodes connected by communications circuits."
+    },
+    {
+     "term": "packet",
+     "en": "a collection of bits sent through a network that contains data surrounded by error correction information.",
+     "example": "Computers talk to each other by sending data packets."
+    },
+    {
+     "term": "P2P (peer-to-peer)",
+     "en": "a networking model where computers seamlessly share data, used primarily to reduce server bottlenecks and costs.",
+     "example": "Peer-to-peer networking shares data without a central server."
+    },
+    {
+     "term": "protocol",
+     "en": "a set of standards or rules which govern communication between devices over a network.",
+     "example": "Computers send data packets using various protocols."
+    },
+    {
+     "term": "VPN (virtual private network)",
+     "en": "a relatively high-security connection to a private network over the Internet, used to connect remote users without jeopardizing security.",
+     "example": "VPNs connect remote users to office networks."
+    },
+    {
+     "term": "Wi-Fi",
+     "en": "a trademarked, nontechnical term used to describe a certain quality of wireless networking compatibility.",
+     "example": "Wireless access points allow Wi-Fi devices to connect to a wired network."
+    },
+    {
+     "term": "WAN (wide area network)",
+     "en": "a network which covers more than one building or a large geographical area, connecting multiple locations.",
+     "example": "The Internet itself is basically a large WAN."
+    },
+    {
+     "term": "MAN (metropolitan area network)",
+     "en": "a network that covers a city or metropolitan area, larger than a LAN but smaller than a WAN.",
+     "example": "You may see references to Metropolitan Area Networks (MAN)."
+    },
+    {
+     "term": "WLAN (wireless LAN)",
+     "en": "a local area network that connects devices wirelessly instead of by cable.",
+     "example": "A Wireless LAN (WLAN) uses radio waves to link computers."
+    },
+    {
+     "term": "server",
+     "en": "a computer that runs continuously to provide services, such as file storage and printing, to other computers on a network.",
+     "example": "Servers tend to be more powerful than workstations."
+    },
+    {
+     "term": "workstation",
+     "en": "a computer with a human user who interacts with the network through it, traditionally a desktop or laptop.",
+     "example": "Workstations are usually connected by a cable to the network."
+    },
+    {
+     "term": "router",
+     "en": "a device that determines the next network point to which a packet should be forwarded toward its destination.",
+     "example": "A WAN uses routers to connect local networks to the Internet."
+    },
+    {
+     "term": "bridge",
+     "en": "networking hardware that connects multiple network segments.",
+     "example": "Bridges connect local and metropolitan networks to global communications networks."
+    },
+    {
+     "term": "wireless access point (WAP)",
+     "en": "a networking hardware device that allows a Wi-Fi compliant device to connect to a wired network.",
+     "example": "Wireless access to a wired network is made possible by wireless access points."
+    },
+    {
+     "term": "multiplexer",
+     "en": "a device that selects one of several analog or digital input signals and forwards the selected input into a single line.",
+     "example": "A WAN uses multiplexers to connect networks over long distances."
+    },
+    {
+     "term": "transmission medium",
+     "en": "the physical media over which communication takes place in computer networks, such as cables or radio waves.",
+     "example": "Computers communicate using transmission mediums such as ethernet cable or Wi-Fi."
+    },
+    {
+     "term": "network engineer",
+     "en": "a person who works on networks for a living, often taking certification exams by companies such as Cisco.",
+     "example": "If you work on networks for a living, you are called a network engineer."
+    },
+    {
+     "term": "topology",
+     "en": "the physical distribution of nodes and their circuits in a network, also called its architecture.",
+     "example": "The physical structure that links the equipment is known as network topology."
+    },
+    {
+     "term": "gateway",
+     "en": "a device that interconnects LANs and changes data to make it compatible with the protocols of different networks.",
+     "example": "LANs can be interconnected by gateways that control traffic on large networks."
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "key": "Topic11",
+   "title": "The Internet",
+   "terms": [
+    {
+     "term": "ARPANET",
+     "en": "the predecessor to the Internet developed by ARPA, the first worldwide network with packet switching.",
+     "example": "The original backbone of the Internet is based on ARPANET."
+    },
+    {
+     "term": "backbone",
+     "en": "a central high-speed network that connects smaller, independent networks.",
+     "example": "The Internet's backbone was built so information could withstand a nuclear war."
+    },
+    {
+     "term": "BBS (Bulletin Board System)",
+     "en": "a predecessor to modern websites; early online communities that users could dial into using a modem.",
+     "example": "Thousands of privately run Bulletin Board Systems served curious researchers."
+    },
+    {
+     "term": "cookie",
+     "en": "a text file created by websites which contains personal information about an end user.",
+     "example": "Cookie became a household word as the Web grew."
+    },
+    {
+     "term": "domain name",
+     "en": "the unique name which identifies a web site.",
+     "example": "URL and domain name became everyday words in the 1990s."
+    },
+    {
+     "term": "download",
+     "en": "to transfer a file or files from a remote computer to the user's computer.",
+     "example": "Users download files from websites every day."
+    },
+    {
+     "term": "e-commerce",
+     "en": "the buying and selling of goods and services over the world wide web.",
+     "example": "E-commerce means commercial transactions conducted electronically on the Internet."
+    },
+    {
+     "term": "emoticon",
+     "en": "a symbol that uses keyboard characters to convey emotion in an email or instant message, such as the smiley face :).",
+     "example": "The smiley face is a common emoticon."
+    },
+    {
+     "term": "hyperlink",
+     "en": "a cross-reference technique enabling the retrieval of a related document or resource simply by clicking on an underlined word or image.",
+     "example": "Web pages use hyperlinks to connect related documents."
+    },
+    {
+     "term": "hypertext",
+     "en": "electronic cross-referencing documents that link to related information.",
+     "example": "Tim Berners-Lee added a hypertext and multimedia layer to the Internet."
+    },
+    {
+     "term": "HTML (Hypertext Markup Language)",
+     "en": "the coding or tagging syntax used to write documents for web browsers.",
+     "example": "Web editing software is designed to work with hypertext languages such as HTML."
+    },
+    {
+     "term": "URL (Uniform Resource Locator)",
+     "en": "the address which specifies the location of a file on the Internet.",
+     "example": "A URL is the generic term for names and addresses that refer to objects on the Web."
+    },
+    {
+     "term": "upload",
+     "en": "to transfer a file from a local computer to a remote computer.",
+     "example": "Users can upload photos to social networking sites."
+    },
+    {
+     "term": "WWW (World Wide Web)",
+     "en": "a global hypertext system operating on the Internet that enables electronic communication of text and multimedia.",
+     "example": "The World Wide Web is an application that runs on the Internet."
+    },
+    {
+     "term": "W3C (World Wide Web Consortium)",
+     "en": "an organization which develops specifications and guidelines for the World Wide Web.",
+     "example": "In 1994, Tim Berners-Lee started the W3C to set standards for the Web."
+    },
+    {
+     "term": "web browser",
+     "en": "a software application used to search, view, and edit data on the World Wide Web.",
+     "example": "Google Chrome and Mozilla Firefox are popular web browsers."
+    },
+    {
+     "term": "packet switching",
+     "en": "a technology in which packets of information carry from and to addresses and travel by whatever routes are open to them.",
+     "example": "Without packet switching, the Internet would simply not work."
+    },
+    {
+     "term": "spam",
+     "en": "irrelevant or inappropriate messages sent on the Internet to a large number of recipients.",
+     "example": "Spam became a common problem as email spread."
+    },
+    {
+     "term": "search engine",
+     "en": "a service that helps users find information on the Web.",
+     "example": "Search engine technology improved on sites like Google."
+    },
+    {
+     "term": "ISP (Internet Service Provider)",
+     "en": "a company that provides access to the Internet.",
+     "example": "Choosing a free ISP depends on the user's needs."
+    },
+    {
+     "term": "broadband",
+     "en": "a high-speed Internet connection, thousands of times faster than old dial-up speeds.",
+     "example": "Broadband modems enabled sites like YouTube to become possible."
+    },
+    {
+     "term": "modem",
+     "en": "a device used to connect a computer to a network or the Internet over a line.",
+     "example": "BBS users dialed in using a modem."
+    },
+    {
+     "term": "dial-up connection",
+     "en": "a slow Internet connection made by dialing a server, typical of early online services.",
+     "example": "A modem initiates a dial-up connection to a server."
+    },
+    {
+     "term": "Web 2.0",
+     "en": "a phrase describing the transition to a faster, more dynamic, and more usable second web.",
+     "example": "Facebook is based on Web 2.0."
+    },
+    {
+     "term": "dot com bubble",
+     "en": "the 1999 financial crash in which many Web companies failed to live up to sales expectations.",
+     "example": "The dot com bubble was caused by slow connection speeds and too much optimism."
+    },
+    {
+     "term": "cloud computing",
+     "en": "the delivery of computing resources and services over the Internet instead of keeping data on your own hard drive.",
+     "example": "When you use webmail, you are using a cloud computing service."
+    },
+    {
+     "term": "SaaS (Software as a Service)",
+     "en": "a cloud model in which a pre-made application, along with its software and hardware, is provided over the Internet.",
+     "example": "Gmail is a SaaS cloud service."
+    },
+    {
+     "term": "PaaS (Platform as a Service)",
+     "en": "a cloud model that provides an operating system, hardware, and network so the customer can develop its own applications.",
+     "example": "PaaS provides a platform for developers to build applications over the internet."
+    },
+    {
+     "term": "IaaS (Infrastructure as a Service)",
+     "en": "a cloud model that provides just the hardware and network, while the customer installs its own operating systems and software.",
+     "example": "IaaS provides virtualized computing resources over the Internet."
+    },
+    {
+     "term": "WYSIWYG",
+     "en": "denoting the representation of text on screen in a form exactly corresponding to its appearance on a printout.",
+     "example": "Web editing software allows WYSIWYG creation of text and images."
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "key": "Topic12",
+   "title": "IT Careers",
+   "terms": [
+    {
+     "term": "CIO (chief information officer)",
+     "en": "an executive responsible for internal information processes and practices, normally with a stronger business administration background than technical background.",
+     "example": "The CIO is the most senior executive responsible for IT systems that support enterprise goals."
+    },
+    {
+     "term": "CTO (chief technical officer)",
+     "en": "an executive responsible for all scientific and technological issues related to a company, normally with a strong technical background.",
+     "example": "The CTO focuses on scientific and technological issues within an organization."
+    },
+    {
+     "term": "DBA (database administrator)",
+     "en": "a person in charge of managing and maintaining relational databases and their access rights.",
+     "example": "A database administrator manages access rights to relational databases."
+    },
+    {
+     "term": "database developer",
+     "en": "a position responsible for programming and optimizing databases.",
+     "example": "Database developers process giant data sets."
+    },
+    {
+     "term": "enterprise architect",
+     "en": "a high-level position responsible for understanding a business's overall needs and designing an IT structure to support it.",
+     "example": "The enterprise architect talks to all other departments."
+    },
+    {
+     "term": "graphic designer",
+     "en": "a position responsible for creating images, typography, and mock-ups for an organization's front-end systems.",
+     "example": "Graphic designers need excellent drawing skills and good color matching."
+    },
+    {
+     "term": "information architect",
+     "en": "a position responsible for making complex data structures easy to understand and navigate, especially at the start of software projects.",
+     "example": "An information architect ensures the application performs in a useful way for its end-users."
+    },
+    {
+     "term": "IT manager",
+     "en": "a job position acting as a bridge between upper management and IT, and the boss of an IT worker.",
+     "example": "Show your IT manager that you are a good performer."
+    },
+    {
+     "term": "IT security manager",
+     "en": "a position responsible for setting best practices for securing wi-fi networks, servers, backups, laptops, and VPNs.",
+     "example": "The IT security manager is basically a cop for the company's systems."
+    },
+    {
+     "term": "IT support engineer",
+     "en": "a position responsible for on-demand support for end users, including fixing hardware, installing software, and troubleshooting minor network issues.",
+     "example": "IT support engineers must be good at dealing with technically incompetent people."
+    },
+    {
+     "term": "network administrator",
+     "en": "a position responsible for maintenance of all aspects of a computer network, often a specialist in TCP/IP, Linux, and routing technology such as Cisco.",
+     "example": "Network administrators maintain all aspects of the computer network."
+    },
+    {
+     "term": "project manager (PM)",
+     "en": "a position responsible for organizing and delivering a project on time and on budget, often acting as a bridge between developers and stakeholders.",
+     "example": "Project managers need cooperation, leadership, and organization skills."
+    },
+    {
+     "term": "QA manager (quality assurance manager)",
+     "en": "a job title whose responsibilities include ensuring appropriate performance for a software project and organizing and instructing testers.",
+     "example": "The QA manager organizes and instructs the testing team."
+    },
+    {
+     "term": "software developer",
+     "en": "a position responsible for gathering information around a programming task and performing it.",
+     "example": "Software developers need creativity and a thirst for knowledge."
+    },
+    {
+     "term": "software tester",
+     "en": "a job title whose responsibilities include ensuring that a software project meets established quality guidelines by finding bugs before deployment.",
+     "example": "Software testers conduct automated and manual tests to ensure software is fit for purpose."
+    },
+    {
+     "term": "technical writer",
+     "en": "a position responsible for creating and maintaining documentation relating to an IT project, including online help, user guides, and design specifications.",
+     "example": "Technical writers need excellent writing skills and a good technical mind."
+    },
+    {
+     "term": "system administrator",
+     "en": "a position responsible for maintaining computer systems, with access to everything in the company.",
+     "example": "Never anger a sysadmin, because they have access to everything."
+    },
+    {
+     "term": "ScrumMaster",
+     "en": "the facilitator for a product development team that uses a methodology allowing a team to self-organize and make changes quickly.",
+     "example": "Study to be a ScrumMaster or another type of project manager."
+    },
+    {
+     "term": "IT certification",
+     "en": "a designation demonstrating a professional's competency in a certain aspect of technology.",
+     "example": "Take a certification such as Microsoft, Linux Professional Institute, or Cisco."
+    },
+    {
+     "term": "quality assurance",
+     "en": "the stage of software development in which testers check that software meets quality guidelines before deployment.",
+     "example": "A software tester is involved in the quality assurance stage of software development."
+    },
+    {
+     "term": "bug report",
+     "en": "a document describing a bug or issue found in software so developers can fix it.",
+     "example": "Writing bug reports is a typical activity of a software tester."
+    },
+    {
+     "term": "stress testing",
+     "en": "testing that determines the ability of a system to maintain effectiveness under unfavorable conditions.",
+     "example": "Stress testing is part of a tester's typical work activities."
+    },
+    {
+     "term": "performance testing",
+     "en": "testing how well a software system performs under expected workloads.",
+     "example": "Testers carry out performance testing before software is deployed."
+    },
+    {
+     "term": "functional testing",
+     "en": "testing that checks whether software functions work according to requirements.",
+     "example": "Functional testing verifies that the software is fit for purpose."
+    },
+    {
+     "term": "scalability testing",
+     "en": "testing a software application to measure its capability to scale up or scale out.",
+     "example": "Scalability testing measures non-functional capability."
+    },
+    {
+     "term": "test script",
+     "en": "a set of instructions written and executed to test software.",
+     "example": "Testers write and execute test scripts in different environments."
+    },
+    {
+     "term": "software deployment",
+     "en": "all of the activities that make a software system available for use.",
+     "example": "Testers find bugs before software gets deployed to everyday users."
+    },
+    {
+     "term": "business requirements",
+     "en": "the critical activities of an enterprise that must be performed to meet organizational objectives.",
+     "example": "Testers meet with system users to identify business requirements."
+    },
+    {
+     "term": "stakeholder",
+     "en": "a person or group with an interest in a project, such as a client or manager.",
+     "example": "The project manager acts as a bridge between developers and stakeholders."
+    },
+    {
+     "term": "help desk",
+     "en": "a support service where users get help with technical problems, staffed by help desk operators.",
+     "example": "IT technical support officers may be known as help desk operators."
+    }
+   ]
+  }
+ ]
+}

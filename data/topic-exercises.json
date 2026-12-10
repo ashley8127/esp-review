@@ -1,0 +1,501 @@
+{
+  "1": {
+    "title": "Computer Types",
+    "exercises": [
+      {
+        "type": "vocabulary",
+        "question": "Match the terms with the statements: a. mass-production; b. legacy system; c. wearable computers; d. tablet PCs; e. workstation. Statements: i. Systems were popular in the past but not in the present. ii. Things are produced with big number of units. iii. A computer that accepts input directly onto an LCD screen rather than via a keyboard or mouse. iv. A desktop computer terminal, typically networked and more powerful than a personal computer. v. Miniature electronic devices worn by the bearer, with or on top of clothing.",
+        "options": null,
+        "answer": "a-ii, b-i, c-v, d-iii, e-iv"
+      },
+      {
+        "type": "reading",
+        "question": "Mark True or False: a) We can always bring a computer around. b) Apple Watch is a PC. c) A mini computer is a PC. d) Netbook is a legacy system.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "a-False, b-False, c-False, d-True"
+      },
+      {
+        "type": "vocabulary",
+        "question": "Match the terms with the statements: a. throughput computing; b. parallel processing; c. simulation; d. modeling; e. warehousing. Statements: i. The imitation of the operation of a real-world process or system over time. ii. A computing paradigm that focuses on the efficient execution of a large number of loosely-coupled tasks. iii. A system used for reporting and data analysis. iv. The processing of program instructions by dividing them among multiple processors to run a program in less time. v. A representation of entities and relationships between them.",
+        "options": null,
+        "answer": "a-ii, b-iv, c-i, d-v, e-iii"
+      },
+      {
+        "type": "reading",
+        "question": "Find the answers in the text (Mainframe vs Supercomputer): a) What is the distinction between supercomputers and mainframes? b) Why are supercomputers optimized? c) Why are mainframes optimized? d) Why can most supercomputers be one-off designs? e) What is the purpose of service processors?",
+        "options": null,
+        "answer": "a) Supercomputers focus on problems limited by calculation speed; mainframes focus on problems limited by input/output and reliability. b) For complicated computations largely in memory. c) For simple computations involving huge amounts of external data. d) They are purpose-built for one or a very few specific tasks. e) Cryptographic support, I/O handling, monitoring, memory handling."
+      },
+      {
+        "type": "reading",
+        "question": "Mark True or False: a) Adding processors to a mainframe can speed up an individual task. b) Mainframe does not support parallel processing. c) Supercomputers focus on raw number-crunching power. d) Mainframe cannot run simulation.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "a-False, b-False, c-True, d-False"
+      },
+      {
+        "type": "grammar",
+        "question": "Complete with Past Simple or Present Perfect: 1. I (play, never) ___ that game. 2. Sam (arrive) ___ in San Diego a week ago. 3. My best friend and I (know) ___ each other for over fifteen years. 4. Stinson (write) ___ ten very creative games in the last year. 5. I (have, not) ___ this much fun since I (be) ___ a kid.",
+        "options": null,
+        "answer": "1. have never played; 2. arrived; 3. have known; 4. has written; 5. haven't had / was"
+      },
+      {
+        "type": "grammar",
+        "question": "Translate into Vietnamese: 'What can computers do?' Computers and microchips have become part of our everyday lives: we visit shops and offices which have been designed with the help of computers, we read magazines produced on computer, we pay bills prepared by computers.",
+        "options": null,
+        "answer": null
+      }
+    ]
+  },
+  "2": {
+    "title": "Computer Components",
+    "exercises": [
+      {
+        "type": "vocabulary",
+        "question": "Match the terms with the statements: a. The CPU; b. RAM; c. ROM; d. USB; e. SCSI. Statements: i. Random Access Memory. ii. The 'brain' of the computer. iii. Small Computer System Interface. iv. Read Only Memory. v. Universal Serial Bus.",
+        "options": null,
+        "answer": "a-ii, b-i, c-iv, d-v, e-iii"
+      },
+      {
+        "type": "reading",
+        "question": "Mark True or False: 1. Components decide the overall quality of a computer. 2. 'The more expensive a component is, the better it performs' is always correct. 3. It is always good to use a bigger than necessary power supply. 4. If a computer has a cheap case, it's possible that components inside are cheap. 5. We have to buy a high quality graphic card in order to play games smoothly.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "1-True, 2-False, 3-False, 4-True, 5-True"
+      },
+      {
+        "type": "grammar",
+        "question": "Complete with the correct preposition: The computer printer is (at / next to / on / under) the table (at / next to / on / under) the computer.",
+        "options": [
+          "on / next to",
+          "under / at",
+          "next to / on",
+          "at / under"
+        ],
+        "answer": "on / next to"
+      },
+      {
+        "type": "grammar",
+        "question": "Complete with the correct preposition: Her wallet wasn't (behind / in / in front of / on) her purse; it was (behind / in / in front of / on) her coat pocket.",
+        "options": [
+          "in / in",
+          "behind / on",
+          "in front of / behind",
+          "on / in"
+        ],
+        "answer": "in / in"
+      },
+      {
+        "type": "grammar",
+        "question": "Complete with the correct preposition: 1. Shawn and Noel stood ___ the tree waiting for the rain to stop. (at / next to / on / under) 2. I didn't see the mailbox even though I was standing right ___ it. 3. Every evening, the dog sits ___ the dinner table begging for food.",
+        "options": null,
+        "answer": "1. next to; 2. next to; 3. under"
+      },
+      {
+        "type": "grammar",
+        "question": "Translate into Vietnamese: 'Most PCs are held back not by the speed of their main processor, but by the time it takes to move data in and out of memory. One of the most important techniques for getting around this bottleneck is the memory cache.'",
+        "options": null,
+        "answer": null
+      }
+    ]
+  },
+  "3": {
+    "title": "Storage and Memory",
+    "exercises": [
+      {
+        "type": "vocabulary",
+        "question": "Match the terms with the statements: a. non-volatile memory; b. volatile memory; c. computer memory; d. computer storage; e. hard disk drive. Statements: i. Computer memory can retrieve stored information even after having been power cycled. ii. A temporary storage area that holds the data and instructions the CPU needs and allows the CPU direct access to the program. iii. When the computer is shut down, anything contained in volatile memory is lost. iv. A technology consisting of computer components and recording media used to retain digital data. v. A data storage device used for storing and retrieving digital information using one or more rigid rapidly rotating disks coated with magnetic material.",
+        "options": null,
+        "answer": "a-i, b-iii, c-ii, d-iv, e-v"
+      },
+      {
+        "type": "reading",
+        "question": "Mark True or False: a. Storage does not need to be quick. b. Storage does need to hold a lot more than memory. c. Memory is based on semiconductor technology. d. Storage is based only on semiconductor technology. e. SSDs have no moving parts.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "a-True, b-True, c-True, d-False, e-True"
+      },
+      {
+        "type": "grammar",
+        "question": "Complete the sentences (Active or Passive Voice). Use Simple Present: 1. He (sell) ___ cars. 2. The blue car (sell) ___. 3. In summer, more ice-cream (eat) ___ than in winter. 4. Milk (keep) ___ in the refrigerator.",
+        "options": null,
+        "answer": "1. sells; 2. is sold; 3. is eaten; 4. is kept"
+      },
+      {
+        "type": "grammar",
+        "question": "Complete the sentences (Active or Passive Voice). Use Simple Past: 1. They (visit) ___ their granny. 2. We (visit) ___ by our teacher. 3. The new shopping centre (build) ___ last year. 4. The film (produce / not) ___ in Hollywood.",
+        "options": null,
+        "answer": "1. visited; 2. were visited; 3. was built; 4. was not produced"
+      },
+      {
+        "type": "grammar",
+        "question": "Rewrite in the passive voice: 1. I can answer the question. 2. She would carry the box. 3. You should open the window. 4. He must fill in the form.",
+        "options": null,
+        "answer": "1. The question can be answered. 2. The box would be carried (by her). 3. The window should be opened (by you). 4. The form must be filled in (by him)."
+      },
+      {
+        "type": "grammar",
+        "question": "Translate into Vietnamese: 'When buying a hard disk' — Hard disks have important advantages over floppy disks: they spin at a higher speed, so you can store and retrieve information much faster than with floppies. They can also hold vast amounts of information, from 500 MB up to several gigabytes.",
+        "options": null,
+        "answer": null
+      }
+    ]
+  },
+  "4": {
+    "title": "Input/Output Devices",
+    "exercises": [
+      {
+        "type": "vocabulary",
+        "question": "Match the terms with the statements: a. the power button; b. retina scanners; c. biometric authentication; d. joystick; e. game pad. Statements: i. A type of game controller held in two hands, where the fingers (especially thumbs) are used to provide input. ii. A device that reads the unique patterns on a person's retina blood vessels. iii. An input device used for telling the computer to power on or power off. iv. A cursor control device used in computer games and assistive technology. v. A type of system that relies on the unique biological characteristics of individuals to verify identity for secure access to electronic systems.",
+        "options": null,
+        "answer": "a-iii, b-ii, c-v, d-iv, e-i"
+      },
+      {
+        "type": "reading",
+        "question": "Mark True or False: a. Microphone is an input device. b. We can use touch screens instead of keypads. c. Barcode readers can read fingerprints. d. Biometric authentication is more secure than username/password authentication. e. Touchpad has the function as the mouse.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "a-True, b-True, c-False, d-True, e-True"
+      },
+      {
+        "type": "grammar",
+        "question": "Complete with the correct form of 'let', 'make', 'have' or 'get': 1. Sam really wanted a dog, but his parents wouldn't ___ him have a pet. 2. Tommy didn't want to go to his cousin's birthday party, but his mom ___ him go. 3. Cheryl didn't want to wash her car, so she ___ her boyfriend to wash it for her.",
+        "options": null,
+        "answer": "1. let; 2. made; 3. got"
+      },
+      {
+        "type": "grammar",
+        "question": "Complete the gap with the correct form of the verb in brackets: 1. The Help facility enables users (get) ___ advice on most problems. 2. Adding more memory lets your computer (work) ___ faster. 3. Windows allows you (display) ___ two different folders at the same time. 4. The Shift key allows you (type) ___ in upper case.",
+        "options": null,
+        "answer": "1. to get; 2. work; 3. to display; 4. to type"
+      },
+      {
+        "type": "grammar",
+        "question": "Translate into Vietnamese: 'Point and click!' Typically, a mouse is a palm-sized device, slightly smaller than a pack of cards. On top of the mouse there are one or more buttons for communicating with the computer.",
+        "options": null,
+        "answer": null
+      }
+    ]
+  },
+  "5": {
+    "title": "Peripherals",
+    "exercises": [
+      {
+        "type": "vocabulary",
+        "question": "Match the terms with the statements: a. Computer peripherals; b. flash drive; c. Plug and play technology; d. USB technology; e. Bluetooth. Statements: i. A small electronic device containing flash memory used for storing data or transferring it to or from a computer, digital camera, etc. ii. A standard for the short-range wireless interconnection of cellular phones, computers, and other electronic devices. iii. A technology that gives users the ability to plug a device into a computer and have the computer recognize that the device is there. iv. Devices that connect to a computer system to add functionality. v. An industry standard that defines the cables, connectors and communications protocols used in a bus for connection, communication, and power supply between computers and electronic devices.",
+        "options": null,
+        "answer": "a-iv, b-i, c-iii, d-v, e-ii"
+      },
+      {
+        "type": "reading",
+        "question": "Mark True or False: a. A printer is a part of a core computer. b. A mousepad is not a peripheral. c. Plug and play technology allows peripherals to work automatically when they are plugged into a computer. d. A dongle is used for security. e. A light pen is a peripheral.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "a-False, b-True, c-True, d-True, e-True"
+      },
+      {
+        "type": "grammar",
+        "question": "Complete these definitions with the correct participle of the verb in brackets: 1. A gateway is an interface (enable) ___ dissimilar networks to communicate. 2. A bridge is a hardware and software combination (use) ___ to connect the same type of networks. 3. A router is a special computer (direct) ___ messages when several networks are linked. 4. A network is a number of computers and peripherals (link) ___ together. 5. A LAN is a network (connect) ___ computers over a small distance.",
+        "options": null,
+        "answer": "1. enabling; 2. used; 3. directing; 4. linked; 5. connecting"
+      },
+      {
+        "type": "grammar",
+        "question": "Link these statements using a relative clause with a participle: 1. The technology is here today. It is needed to set up a home network. 2. You only need one network printer. It is connected to the server. 3. Her house has a network. It allows basic file-sharing and multi-player gaming.",
+        "options": null,
+        "answer": "1. The technology needed to set up a home network is here today. 2. You only need one network printer connected to the server. 3. Her house has a network allowing basic file-sharing and multi-player gaming."
+      },
+      {
+        "type": "grammar",
+        "question": "Translate into Vietnamese: 'The monitor' — The characters and pictures that we see on the screen are made up of dots, also called picture elements (pixels). The total number of pixels in which the display is divided both horizontally and vertically is known as the resolution.",
+        "options": null,
+        "answer": null
+      }
+    ]
+  },
+  "6": {
+    "title": "Introduction to Software",
+    "exercises": [
+      {
+        "type": "vocabulary",
+        "question": "Match the terms with the statements: a. open source software; b. proprietary software; c. IDE; d. compiler; e. bug. Statements: 1. A software application that provides comprehensive facilities to computer programmers for software development. 2. An error, flaw, failure or fault in a computer program or system that causes it to produce an incorrect or unexpected result. 3. Software owned by an individual or a company (usually the one that developed it). 4. A computer program that transforms source code written in a programming language into another computer language. 5. Computer software with its source code made available with a license giving the rights to study, change, and distribute the software to anyone and for any purpose.",
+        "options": null,
+        "answer": "a-5, b-3, c-1, d-4, e-2"
+      },
+      {
+        "type": "reading",
+        "question": "Mark True or False: 1. Programming forces you to think like a computer. 2. We have no way to run software written for a Windows computer on a Linux computer. 3. Even a normal software user can fix a bug of the software. 4. Virtual machine allows users to run Mac software on a Windows computer. 5. Adobe Photoshop is an open source software.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "1-True, 2-False, 3-False, 4-True, 5-False"
+      },
+      {
+        "type": "grammar",
+        "question": "Complete the sentences with the correct certainty expression (letters given): 1. I s_______ we'll have to wait until the boss is back from holiday before making that decision. (possible) 2. We m_______ consider the needs of the growing numbers of elderly consumers. (certain) 3. We've been told they _______ definitely move production to the Far East. (certain) 4. I g______ we could wait until next week to see if the results of the survey have come back. (possible)",
+        "options": null,
+        "answer": "1. suppose; 2. must; 3. will; 4. guess"
+      },
+      {
+        "type": "grammar",
+        "question": "Look at the pairs of predictions and decide which in each pair is the most certain: 1. A: I guess we will have to do things differently in the future. B: It'll probably be another year before they have broadband in rural areas. 2. A: We might well recruit forty new people in the New Year. B: I suppose we'll have to refund them if we don't get the order to them on time. 3. A: It looks probable that the company will offer him a promotion. B: There could be a problem with that.",
+        "options": null,
+        "answer": "1-B (probably is more certain than guess); 2-B (suppose is more certain than might well); 3-A (looks probable is more certain than could)"
+      },
+      {
+        "type": "grammar",
+        "question": "Translate into Vietnamese: 'From Personal to Global Network: the World Wide Web' — Early computer networking technology was commercialized especially for use in corporations or other large organizations. Local area networks (LANs) allowed both the internal exchange of information and the sharing of peripheral devices such as expensive printers.",
+        "options": null,
+        "answer": null
+      }
+    ]
+  },
+  "7": {
+    "exercises": [
+      {
+        "answer": "a-ii, b-iv, c-i, d-v, e-iii",
+        "options": null,
+        "question": "Match the terms with the statements: a. operating system; b. BIOS - basic input output system; c. dual-booting; d. virtual machine; e. geek. Statements: i. Having two operating systems installed and choosing between them at boot time. ii. The software that supports a computer's basic functions, such as scheduling tasks, executing applications, and controlling peripherals. iii. A person who is inordinately dedicated to and involved with technology. iv. A set of computer instructions in firmware that control input and output operations. v. An emulation of a particular computer system.",
+        "type": "vocabulary"
+      },
+      {
+        "answer": "b-False, c-True, d-True, e-True",
+        "options": [
+          "True",
+          "False"
+        ],
+        "question": "Mark True or False: b) We use most functions of a computer without an OS. c) Windows is the most popular OS today. d) People can write an email with CLIs. e) There are many programs integrated in GUI OSs nowadays.",
+        "type": "reading"
+      },
+      {
+        "answer": "1. wash / will cook; 2. has / will paint; 3. isn't / will play; 4. won't get / don't catch",
+        "options": null,
+        "question": "Complete the Conditional Sentences Type I: 1. If you (wash) ___ the dishes, I (cook) ___ dinner tonight. 2. If my dad (have) ___ time next week, we (paint) ___ my room. 3. If the weather (be / not) ___ too bad tomorrow, we (play) ___ golf. 4. We (get / not) ___ there on time if we (catch / not) ___ the bus.",
+        "type": "grammar"
+      },
+      {
+        "answer": "1. had / would learn; 2. studied / would get; 3. knew / wouldn't be; 4. would surprise / didn't help",
+        "options": null,
+        "question": "Complete the Conditional Sentences Type II: 1. If I (have) ___ more time, I (learn) ___ to play the guitar. 2. If she (study) ___ harder, she (get) ___ better marks. 3. If we (know) ___ more about history, we (be / not) ___ afraid of the test. 4. It (surprise) ___ me if she (help / not) ___ you.",
+        "type": "grammar"
+      },
+      {
+        "answer": "1-f, 2-h, 3-b, 4-e, 5-g, 6-c, 7-a, 8-d",
+        "options": null,
+        "question": "Match the actions in Column A with the effects in Column B, then join each pair with an if-sentence. A: 1. you press Print Screen; 2. you press Ctrl + Alt + Del in Windows 98; 3. you added more memory; 4. you installed a modem; 5. you used a better search engine; 6. you forget to save regularly; 7. you hold down the mouse button over an icon; 8. you used an LCD display. B: a. you can drag it across the screen; b. it would speed up the computer; c. you may lose data; d. you would have more space at your desk; e. you would be able to connect to a telephone line; f. you can make a copy of the screen; g. you would find more relevant results; h. it displays a list of active programs.",
+        "type": "grammar"
+      },
+      {
+        "answer": null,
+        "options": null,
+        "question": "Translate into Vietnamese: 'Operating systems' — Information provided by programs and data is known as software. Programs are sets of instructions that make the computer execute operations and tasks. There are two main types of software: system software and application software.",
+        "type": "grammar"
+      }
+    ],
+    "title": "Operating Systems"
+  },
+  "8": {
+    "exercises": [
+      {
+        "answer": "a-v, b-iv, c-i, d-ii, e-iii",
+        "options": null,
+        "question": "Match the terms with the statements: a. software tester; b. release candidate; c. beta version; d. alpha version; e. patch. Statements: i. A version of a piece of software made available for testing, typically by a limited number of users outside the company developing it, before its general release. ii. A version of a piece of software made available for testing, typically by employees of the company developing it, before its general release. iii. A piece of software designed to update a computer program or its supporting data, to fix or improve it. iv. A beta version with potential to be a final product, ready to release unless significant bugs emerge. v. A technician who conducts prescribed tests on software programs and applications prior to their implementation to ensure quality, design integrity and proper functionality.",
+        "type": "vocabulary"
+      },
+      {
+        "answer": "1-False, 2-False, 3-False, 4-True, 5-True",
+        "options": [
+          "True",
+          "False"
+        ],
+        "question": "Mark True or False: 1. There is no bug in a release version. 2. We can use all beta versions freely. 3. All people can try an alpha version. 4. Not all beta versions are unstable. 5. Software is a big business.",
+        "type": "reading"
+      },
+      {
+        "answer": "First, After, by, Once, order, Finally, clicking",
+        "options": null,
+        "question": "Read the instructions for creating a VPN connection and complete the gaps with ONE appropriate word: ___ click on the 'Start' button and type 'VPN' in the search box. ___ you have typed 'samos-vpn.aegean.gr' in the Internet address, go to the next dialog box ___ clicking 'Next'. ___ typed your username and password, check the 'Remember password' box, in ___ not to type your password every time you connect. ___, connect to the VPN you have just created by ___ on the 'Connect' button.",
+        "type": "grammar"
+      },
+      {
+        "answer": "1. Excuse / get; 2. straight on; 3. left; 4. second / right; 5. Continue / end; 6. Turn; 7. right / opposite; 8. Thank; 9. welcome",
+        "options": null,
+        "question": "Fill in the words below correctly (continue, end, excuse, get, left, next, opposite, right, second, straight on, thank, turn, welcome): 1. ___ me, how do I ___ to the cinema? 2. Go ___. 3. Turn ___ at the corner. 4. Then take the ___ road on your ___. 5. ___ to the ___ of the road. 6. ___ left there. 7. The cinema is on your ___, ___ the castle. 8. ___ you very much. 9. You're ___.",
+        "type": "grammar"
+      },
+      {
+        "answer": null,
+        "options": null,
+        "question": "Translate into Vietnamese: 'Word-processing facilities' — Writing letters, memos or reports are the ways most people use computers. They manipulate words and text on a screen primarily to print at some later time and store for safe keeping.",
+        "type": "grammar"
+      }
+    ],
+    "title": "Software Application"
+  },
+  "9": {
+    "exercises": [
+      {
+        "answer": "a-v, b-ii, c-iii, d-i, e-iv",
+        "options": null,
+        "question": "Match the terms with the statements: a. procedural language; b. multi-paradigm language; c. object-oriented language; d. compiled language; e. interpreted language. Statements: i. Programming language whose implementations are typically compilers (translators that generate machine code from source code), and not interpreters. ii. A programming language that supports more than one programming paradigm. iii. Programming language model organized around objects rather than 'actions' and data rather than logic. iv. A programming language for which most of its implementations execute instructions directly, without previously compiling a program into machine-language instructions. v. A type of computer programming language that specifies a series of well-structured steps and procedures within its programming context to compose a program.",
+        "type": "vocabulary"
+      },
+      {
+        "answer": "1-True, 2-True, 3-True, 4-True, 5-True",
+        "options": [
+          "True",
+          "False"
+        ],
+        "question": "Mark True or False: 1. We can use C# without Windows. 2. PHP can be used for both desktop and web applications development. 3. C can be used for web applications development. 4. A character is an object in Ruby. 5. We can run a Java application everywhere.",
+        "type": "reading"
+      },
+      {
+        "answer": "1. Calculate all sales until there are no more sales. 2. Search for records containing the term while there are still records containing the term. 3. Total extra items while extra items remain. 4. Search member records until there are no more records. 5. Print all addresses while there are still addresses available. 6. Display client names until there are no names remaining.",
+        "options": null,
+        "question": "Link these statements with 'while' or 'until', whichever is most appropriate: 1. Calculate all sales. There are no more sales. 2. Search for records containing the term. There are still records containing the term. 3. Total extra items. Extra items remain. 4. Search member records. There are no more records. 5. Print all addresses. There are still addresses available. 6. Display client names. There are no names remaining.",
+        "type": "grammar"
+      },
+      {
+        "answer": null,
+        "options": null,
+        "question": "Make statements about this graph using if-then sentences, while or until. (Graph exercise from the textbook — describe a trend graph with if-then / while / until sentences.)",
+        "type": "grammar"
+      },
+      {
+        "answer": null,
+        "options": null,
+        "question": "Translate into Vietnamese: 'Why I made a programming language' — If you ask me why I made a programming language, I could justify it in a lot of ways, point out its strengths, what I think it does better than the others, and so on. But I don't think that's really the driving force.",
+        "type": "grammar"
+      }
+    ],
+    "title": "Programming Language"
+  },
+  "10": {
+    "exercises": [
+      {
+        "answer": "a-iii, b-i, c-v, d-ii, e-iv",
+        "options": null,
+        "question": "Match the terms with the statements: a. network protocol; b. transmission medium; c. distributed computing; d. wide area networks; e. local area networks. Statements: i. The physical media over which communication takes place in computer networks. ii. A telecommunications network or computer network that extends over a large geographical distance. iii. Formal standards and policies comprised of rules, procedures and formats that define communication between two or more devices over a network. iv. A computer network that interconnects computers within a limited area such as a residence, school, laboratory, or office building. v. A model in which components of a software system are shared among multiple computers to improve efficiency and performance.",
+        "type": "vocabulary"
+      },
+      {
+        "answer": "b-True, c-False, d-False, e-True",
+        "options": [
+          "True",
+          "False"
+        ],
+        "question": "Mark True or False: b) Each node in the Internet must have a unique address. c) A firewall can resolve all security issues. d) A VPN can protect against a DOS attack. e) Networking is a complex field.",
+        "type": "reading"
+      },
+      {
+        "answer": "1. Loading into memory nonresident programs as required is one task of the supervisor program. 2. Communicating directly with the hardware is the role of the operating system. 3. Establishing a user interface is one of the key functions of the operating system.",
+        "options": null,
+        "question": "Rewrite each sentence like the example (infinitive -> -ing form as subject): Example: An important function of the operating system is to manage the computer's resources. -> Managing the computer's resources is an important function of the operating system. 1. One task of the supervisor program is to load into memory nonresident programs as required. 2. The role of the operating system is to communicate directly with the hardware. 3. One of the key functions of the operating system is to establish a user interface.",
+        "type": "grammar"
+      },
+      {
+        "answer": "1. closing down; 2. to upgrade; 3. logging on; 4. using; 5. paying",
+        "options": null,
+        "question": "Complete with the correct form of the verb: infinitive or -ing form: 1. Don't switch off without (close down) ___ your PC. 2. I want to (upgrade) ___ my computer. 3. He can't get used to (log on) ___ with a password. 4. You can find information on the Internet by (use) ___ a search engine. 5. He objected to (pay) ___ expensive telephone calls for Internet access.",
+        "type": "grammar"
+      },
+      {
+        "answer": null,
+        "options": null,
+        "question": "Translate into Vietnamese: 'Network configuration' — A network is a group of devices (PCs, printers, etc.) or 'nodes' connected by communications circuits so that users can share data, programs and hardware resources. A network has two main elements: the physical structure that links the equipment and the software that allows communication.",
+        "type": "grammar"
+      }
+    ],
+    "title": "Networking"
+  },
+  "11": {
+    "exercises": [
+      {
+        "answer": "a-v, b-iii, c-i, d-ii, e-iv",
+        "options": null,
+        "question": "Match the terms with the statements: a. WYSIWYG; b. URL; c. Bulletin Board Systems; d. e-commerce; e. spam. Statements: i. A computer server running custom software that allows users to connect to the system using a terminal program. ii. Commercial transactions conducted electronically on the Internet. iii. One type of Uniform Resource Identifier (URI); the generic term for all types of names and addresses that refer to objects on the World Wide Web. iv. Irrelevant or inappropriate messages sent on the Internet to a large number of recipients. v. Denoting the representation of text on screen in a form exactly corresponding to its appearance on a printout.",
+        "type": "vocabulary"
+      },
+      {
+        "answer": "1-True, 2-False, 3-True, 4-False, 5-True",
+        "options": [
+          "True",
+          "False"
+        ],
+        "question": "Mark True or False: 1. No one manages the internet. 2. Only programmers can build the web. 3. At the beginning, the internet was used for military purposes. 4. We cannot use the internet without a browser. 5. Facebook is based on Web 2.0.",
+        "type": "reading"
+      },
+      {
+        "answer": "1. Avoid giving open access to PCs. 2. Never use your own floppies on these machines. 3. Coffee must not be taken into this lab. 4. Don't give financial information in a chat room. 5. Always keep your password secret. 6. Use up-to-date anti-virus software.",
+        "options": null,
+        "question": "Rewrite each warning according to the prompt. Add a reason where appropriate: 1. Don't give open access to PCs. (Avoid...) 2. You must not use your own floppies on these machines. (Never...) 3. No coffee in this lab. (... must not...) 4. Avoid giving financial information in a chat room. (Don't...) 5. NEVER GIVE OUT YOUR PASSWORD. (Always...) 6. Don't use out-of-date anti-virus software. (Use...)",
+        "type": "grammar"
+      },
+      {
+        "answer": null,
+        "options": null,
+        "question": "Translate into Vietnamese: 'IaaS - The Key Benefits' — The main benefit of IaaS is affordability, because the economies of scale made available by dedicated cloud hosting providers means that the expenses associated with running server hardware and networking equipment are in the hands of external experts.",
+        "type": "grammar"
+      },
+      {
+        "answer": null,
+        "options": null,
+        "question": "Translate into English: 'NỘI QUY SỬ DỤNG PHÒNG MÁY VI TÍNH — Điều 1: Thời gian phục vụ. Thời gian phục vụ phòng máy dựa theo lịch học do phòng Đào tạo thông báo. 1. Giờ mở cửa: trước giờ bắt đầu buổi học 10 phút. 2. Giờ đóng cửa: ngay sau giờ kết thúc buổi học.'",
+        "type": "grammar"
+      }
+    ],
+    "title": "The Internet"
+  },
+  "12": {
+    "exercises": [
+      {
+        "answer": "a-v, b-i, c-ii, d-iii, e-iv",
+        "options": null,
+        "question": "Match the terms with the statements: a. IT certification; b. ScrumMaster; c. Chief Information Officer; d. Enterprise Architect; e. Chief Technical Officer. Statements: i. The facilitator for a product development team that uses a development methodology that allows a team to self-organize and make changes quickly. ii. A job title commonly given to the most senior executive in an enterprise responsible for the information technology and computer systems that support enterprise goals. iii. Practitioners of enterprise architecture; an enterprise strategic management discipline that operates within organizations. iv. An executive-level position in a company whose occupation is focused on scientific and technological issues within an organization. v. A designation demonstrating a professional's competency in a certain aspect of technology.",
+        "type": "vocabulary"
+      },
+      {
+        "answer": "1-False, 2-True, 3-False, 4-True, 5-False",
+        "options": [
+          "True",
+          "False"
+        ],
+        "question": "Mark True or False: 1. You can always ask for a senior position after graduation. 2. You can ask for a higher salary after years of working. 3. You do not need to learn more after IT graduation. 4. Becoming socializing has many advantages for you. 5. You should follow others' ideas and opinions.",
+        "type": "reading"
+      },
+      {
+        "answer": "1. need; 2. must not; 3. need; 4. don't need to / don't have to; 5. must",
+        "options": null,
+        "question": "Fill in the blanks with the appropriate form of the verbs, need to, have to and must: 1. Technical qualifications ___ to be renewed at intervals. 2. You ___ become an expert in too narrow a field. 3. You ___ to have good communication skills to become an IT Manager. 4. You ___ be an expert in hardware to become a programmer. 5. You ___ have worked with IBM mainframes for at least two years.",
+        "type": "grammar"
+      },
+      {
+        "answer": "1. needn't; 2. have; 3. mustn't; 4. needn't; 5. needn't",
+        "options": null,
+        "question": "Fill in the blanks with must, mustn't, have / has (not), needn't: 1. You ___ bring your tracksuits for your PE classes. 2. The monitors ___ to be cleaned before leaving every night. 3. Those who finish their exam ___ start making noise. 4. The workbooks ___ be brought to the class unless I tell you to bring them. 5. Students ___ to pay for transportation as the university has its own bus system.",
+        "type": "grammar"
+      },
+      {
+        "answer": null,
+        "options": null,
+        "question": "Translate into Vietnamese: 'IT technical support officers monitor and maintain the computer systems and networks of an organisation. They may install and configure computer systems, diagnose hardware and software faults and solve technical and applications problems, either over the phone or in person.'",
+        "type": "grammar"
+      }
+    ],
+    "title": "IT Careers"
+  }
+}

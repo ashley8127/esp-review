@@ -27,10 +27,10 @@
 <nav class="wrap" id="crumbs"></nav>
 <main class="wrap" id="app"></main>
 <footer class="wrap"><p>Chạy local trên máy của bạn · dữ liệu lưu trong trình duyệt</p></footer>
-<script>
-  // Load optional local config (API key) if present; ignore 404 on fresh clones.
-  (function () { var s = document.createElement('script'); s.src = 'config.local.js'; s.onerror = function () {}; document.head.appendChild(s); })();
-</script>
+<!-- Load optional local config (API key) SYNCHRONOUSLY before app.js, so
+     window.GEMINI_API_KEY is already set when the app renders. Missing file
+     on a fresh clone just fires onerror (one console note) and is ignored. -->
+<script src="config.local.js" onerror="window.__noLocalConfig = true;"></script>
 <script src="app.js"></script>
 </body>
 </html>

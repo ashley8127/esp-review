@@ -387,6 +387,59 @@ html[data-theme="dark"] .context-box { border-color: #713f12; }
 .tf-btns { display: flex; gap: 6px; }
 .tf-summary { margin-top: 8px; }
 
+/* Home dashboard — stats, activity/trend bars, per-topic progress,
+   strengths & weaknesses. Pure CSS bars, no chart library. */
+.dash { margin-bottom: 8px; }
+.dash-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 16px; }
+.dash-stat {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 16px 18px; box-shadow: var(--shadow);
+}
+.dash-stat .ds-label {
+  display: block; font-size: 13px; color: var(--muted); font-weight: 700;
+  text-transform: uppercase; letter-spacing: .05em;
+}
+.dash-stat .ds-num { display: block; font-size: 30px; font-weight: 800; letter-spacing: -.02em; margin: 4px 0 2px; }
+.dash-stat .ds-sub { font-size: 13px; color: var(--muted); }
+.dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+.dash-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 18px 20px; box-shadow: var(--shadow); margin-top: 16px;
+}
+.dash-grid .dash-card { margin-top: 0; }
+.dash-card h3 { margin: 0 0 6px; }
+.bars { display: flex; align-items: flex-end; gap: 10px; height: 150px; padding-top: 10px; }
+.bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; }
+.bar { width: 100%; max-width: 46px; background: var(--grad-progress); border-radius: 8px 8px 0 0; }
+.bar-val { font-size: 12px; font-weight: 800; margin-bottom: 4px; }
+.bar-label { font-size: 11px; color: var(--muted); margin-top: 6px; white-space: nowrap; }
+.streak-line { font-weight: 700; margin-top: 10px; }
+.topic-row {
+  display: grid; grid-template-columns: minmax(150px, 230px) 1fr auto; gap: 12px;
+  align-items: center; padding: 8px 0; border-top: 1px solid var(--border); cursor: pointer;
+}
+.topic-row:first-of-type { border-top: none; }
+.topic-row:hover .tr-label { color: var(--accent-dark); }
+.topic-row .progress { margin: 0; }
+.tr-label { font-size: 14px; font-weight: 600; }
+.tr-num { font-size: 13px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sw-row { padding: 12px 0; border-top: 1px solid var(--border); }
+.sw-row:first-of-type { border-top: none; }
+.sw-head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.sw-label { font-weight: 700; font-size: 15px; }
+.sw-pct { font-size: 13px; font-weight: 800; padding: 3px 12px; border-radius: 999px; white-space: nowrap; }
+.sw-pct.ok { background: var(--green-soft); color: var(--green); }
+.sw-pct.mid { background: var(--amber-soft); color: var(--amber); }
+.sw-pct.low { background: var(--red-soft); color: var(--red); }
+.progress.slim { height: 8px; margin: 8px 0 4px; }
+.sw-tip { font-size: 13.5px; color: var(--muted); margin: 6px 0 8px; }
+@media (max-width: 640px) {
+  .dash-stats { grid-template-columns: 1fr 1fr; }
+  .dash-grid { grid-template-columns: 1fr; }
+  .topic-row { grid-template-columns: 1fr auto; }
+  .topic-row .progress { grid-column: 1 / -1; }
+}
+
 /* Grammar class */
 .grammar-summary { background: var(--accent-soft); border-radius: var(--radius-sm); padding: 16px 18px; font-size: 15.5px; line-height: 1.7; margin: 16px 0; }
 .rules { display: grid; gap: 12px; }

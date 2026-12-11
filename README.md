@@ -17,6 +17,32 @@ Mở trình duyệt: http://localhost:8000
 Giao diện pastel hồng/trắng, bo góc lớn (22px), card gradient hồng → tím/xanh,
 nút pill, bóng mềm. Có chế độ sáng/tối (xem dưới).
 
+### Bảng điều khiển (Dashboard) — trang chủ
+
+Ở đầu trang chủ, phía trên các thẻ lớp học:
+
+- **Thống kê tổng quan**: từ đã thuộc (x/356 + % từ vựng, kèm tiến độ ngữ pháp),
+  số đề đã làm (Final Test / đề trộn), điểm trung bình, điểm cao nhất.
+- **Hoạt động 7 ngày qua**: biểu đồ cột số đề làm mỗi ngày + streak (số ngày liên tiếp
+  làm đề, tính từ hôm nay, hoặc từ hôm qua nếu hôm nay chưa làm).
+- **Xu hướng điểm số**: biểu đồ cột điểm (%) của 8 lần nộp gần nhất.
+- **Tiến độ từ vựng theo topic**: 12 hàng, mỗi hàng một topic với thanh tiến độ
+  và số từ đã thuộc — bấm vào hàng để mở flashcard của topic đó.
+- **Phân tích điểm mạnh / điểm yếu**: tính từ lịch sử làm bài + bài tập ngữ pháp,
+  theo từng dạng câu — Từ vựng Q1, Đọc hiểu Q2, Điền từ Q3.1, Mô tả chức năng Q3.2,
+  Đặt câu hỏi & trả lời Q4, và Ngữ pháp từng topic. Câu đúng = 1, đúng một phần = 0.5,
+  câu chưa làm không tính vào mẫu số. Top 3 mạnh nhất và top 3 yếu nhất (không trùng nhau)
+  hiện kèm tỉ lệ đúng và số câu đã làm; mỗi điểm yếu có gợi ý ôn lại và nút mở đúng
+  lớp/topic cần ôn. Bài tập True/False trong Lớp Ngữ pháp không được lưu lại nên chưa
+  tính vào tỉ lệ ngữ pháp.
+- **Chưa có dữ liệu**: nếu chưa làm đề nào và chưa làm bài ngữ pháp, phần phân tích hiện
+  "Chưa có dữ liệu — làm một đề để xem phân tích" kèm nút mở lớp ôn thi (không hiện số 0
+  gây hiểu lầm).
+
+Mọi số liệu đều tính trực tiếp trong trình duyệt từ localStorage (lịch sử làm bài
+`esp-history`, từ đã thuộc `esp-learned`, tiến độ ngữ pháp `esp-grammar`) — không có
+backend, không thư viện biểu đồ (cột vẽ bằng CSS thuần).
+
 ### Lớp học — 12 Topic (theo giáo trình)
 
 1. Computer Types

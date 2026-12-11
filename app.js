@@ -125,7 +125,7 @@ async function route() {
   const [page, arg] = hash.split('/');
   // Lazy-load only the data each page needs; show a light loading state.
   const needs = {
-    '': ['vocab'],
+    '': ['vocab', 'grammar', 'exercises', 'exam'], // home dashboard reads all of these
     'class': ['vocab'],
     'topic': ['vocab', 'gloss', 'exercises'],
     'exam': ['exam', 'pool', 'vocab', 'gloss'],
@@ -145,6 +145,218 @@ async function route() {
   return renderHome();
 }
 
+/* ---------------- Home dashboard: stats + strengths/weaknesses ----------------
+   Everything is computed client-side from localStorage (attempt history,
+   learned words, grammar progress). No backend, no new dependencies. */
+const DASH_AREAS = {
+  explain: { label: 'Từ vựng — Q1', link: '#exam', tip: 'Ôn lại flashcard các topic rồi làm lại Q1 trong đề thi.' },
+  reading: { label: 'Đọc hiểu — Q2', link: '#exam', tip: 'Đọc lại các bài đọc trong giáo trình rồi làm Q2.' },
+  blank: { label: 'Điền từ ngữ pháp — Q3.1', link: '#grammar', tip: 'Ôn lại thì và dạng động từ ở Lớp Ngữ pháp.' },
+  enabling: { label: 'Mô tả chức năng — Q3.2', link: '#grammar/4', tip: 'Ôn lại enable / allow / let / make ở Topic 4.' },
+  qa: { label: 'Đặt câu hỏi & trả lời — Q4', link: '#exam', tip: 'Luyện đặt câu hỏi với từ để hỏi (what, when, where, who, how).' },
+  grammar: { label: 'Ngữ pháp từng topic', link: '#grammar', tip: 'Mở Lớp Ngữ pháp, làm lại các chuyên đề có tỉ lệ đúng thấp.' },
+};
+function dayKey(d) {
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+/* Accuracy of the Grammar class, from its saved state: MCQ answers are
+   compared with the key; open answers use the self-mark or AI verdict.
+   True/False grammar rows are not saved, so they are not counted here. */
+function grammarAccuracy() {
+  if (!DATA.grammar || !DATA.exercises) return { scored: 0, score: 0 };
+  const norm = s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  let scored = 0, score = 0;
+  DATA.grammar.topics.forEach(t => {
+    const exs = grammarExercisesFor(t.id);
+    const st = grammarTopicState(t.id);
+    exs.forEach((ex, i) => {
+      if (ex.options && ex.options.length) {
+        const chosen = st.mcq[i];
+        if (chosen === undefined || !ex.answer) return;
+        scored++;
+        if (norm(chosen) === norm(ex.answer)) score++;
+      } else {
+        const ans = (st.answers[i] || '').trim();
+        if (!ans) return;
+        if (st.marks[i]) { scored++; if (st.marks[i] === 'right') score++; }
+        else if (st.ai[i]) {
+          scored++;
+          score += st.ai[i].verdict === 'correct' ? 1 : (st.ai[i].verdict === 'partial' ? 0.5 : 0);
+        }
+      }
+    });
+  });
+  return { scored, score };
+}
+function dashboardData() {
+  const hist = loadJSON(HISTORY_KEY);
+  const attempts = (Array.isArray(hist) ? hist : []).slice()
+    .sort((a, b) => new Date(a.date) - new Date(b.date));
+  const learned = loadJSON(LEARNED_KEY);
+  const totalTerms = DATA.vocab ? DATA.vocab.topics.reduce((n, t) => n + t.terms.length, 0) : 0;
+  const learnedCountTotal = Object.keys(learned).length;
+  const perTopic = DATA.vocab ? DATA.vocab.topics.map(t => {
+    const done = learnedCount(t);
+    return { id: t.id, title: t.title, total: t.terms.length, done,
+      pct: t.terms.length ? Math.round(done / t.terms.length * 100) : 0 };
+  }) : [];
+  // Exam scores
+  const scoredAttempts = attempts.filter(a => a.total > 0);
+  const pcts = scoredAttempts.map(a => a.earned / a.total * 100);
+  const avgPct = pcts.length ? pcts.reduce((s, x) => s + x, 0) / pcts.length : null;
+  const bestPct = pcts.length ? Math.max(...pcts) : null;
+  const nFinal = attempts.filter(a => a.type === 'final').length;
+  const nMock = attempts.filter(a => a.type === 'mock').length;
+  // Activity: attempts per day over the last 7 days (oldest -> newest)
+  const byDay = {};
+  attempts.forEach(a => { const k = dayKey(new Date(a.date)); byDay[k] = (byDay[k] || 0) + 1; });
+  const activity = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(); d.setDate(d.getDate() - i);
+    activity.push({
+      label: i === 0 ? 'Hôm nay' : d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' }),
+      count: byDay[dayKey(d)] || 0,
+    });
+  }
+  // Streak: consecutive days with >= 1 attempt, counting back from today
+  // (or yesterday if nothing was done today yet).
+  let streak = 0;
+  const cursor = new Date();
+  if (!byDay[dayKey(cursor)]) cursor.setDate(cursor.getDate() - 1);
+  while (byDay[dayKey(cursor)]) { streak++; cursor.setDate(cursor.getDate() - 1); }
+  // Score trend: last 8 attempts, chronological
+  const trend = attempts.slice(-8).map(a => ({
+    label: new Date(a.date).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' }),
+    pct: a.total > 0 ? Math.round(a.earned / a.total * 100) : 0,
+    title: a.type === 'mock' ? 'Đề luyện tổng hợp' : 'Final Test EIT',
+  }));
+  // Per-type accuracy from history details (right = 1, partial = 0.5, wrong = 0;
+  // unanswered questions are excluded from the denominator)
+  const typeAgg = {};
+  attempts.forEach(a => (a.details || []).forEach(d => {
+    if (!DASH_AREAS[d.kind] || d.result === null || d.result === undefined) return;
+    const agg = typeAgg[d.kind] || (typeAgg[d.kind] = { scored: 0, score: 0 });
+    agg.scored++;
+    agg.score += d.result === 'right' ? 1 : (d.result === 'partial' ? 0.5 : 0);
+  }));
+  const areas = Object.keys(typeAgg).map(k => ({
+    key: k, label: DASH_AREAS[k].label, link: DASH_AREAS[k].link, tip: DASH_AREAS[k].tip,
+    scored: typeAgg[k].scored, pct: Math.round(typeAgg[k].score / typeAgg[k].scored * 100),
+  }));
+  const g = grammarAccuracy();
+  if (g.scored > 0) areas.push({ key: 'grammar', label: DASH_AREAS.grammar.label,
+    link: '#grammar', tip: DASH_AREAS.grammar.tip, scored: g.scored,
+    pct: Math.round(g.score / g.scored * 100) });
+  // Strengths = top 3 by accuracy; weaknesses = bottom 3, never overlapping strengths.
+  const sorted = areas.slice().sort((a, b) => b.pct - a.pct || b.scored - a.scored);
+  const strong = sorted.slice(0, 3);
+  const weak = sorted.slice().reverse().filter(a => !strong.includes(a)).slice(0, 3);
+  const gStats = grammarStats();
+  return { attempts, learnedCountTotal, totalTerms, perTopic, avgPct, bestPct, nFinal, nMock,
+    activity, streak, trend, areas, strong, weak,
+    grammarDone: gStats.done, grammarTotal: gStats.total,
+    lastAttempt: attempts.length ? attempts[attempts.length - 1] : null };
+}
+function swListHtml(list, kind) {
+  if (!list.length) return '<p class="hint">Chưa đủ dữ liệu.</p>';
+  return list.map(a => `
+    <div class="sw-row">
+      <div class="sw-head">
+        <span class="sw-label">${esc(a.label)}</span>
+        <span class="sw-pct ${a.pct >= 70 ? 'ok' : (a.pct >= 40 ? 'mid' : 'low')}">${a.pct}% · ${a.scored} câu</span>
+      </div>
+      <div class="progress slim"><div style="width:${a.pct}%"></div></div>
+      ${kind === 'weak' ? `<p class="sw-tip">💡 ${esc(a.tip)}</p>
+      <button class="btn small" onclick="location.hash='${a.link}'">Ôn lại →</button>` : ''}
+    </div>`).join('');
+}
+function dashboardHtml() {
+  const d = dashboardData();
+  const pct = x => (x === null || x === undefined) ? '—' : Math.round(x) + '%';
+  const maxAct = Math.max(1, ...d.activity.map(a => a.count));
+  const activityBars = d.activity.map(a => `
+    <div class="bar-col">
+      <div class="bar-val">${a.count || ''}</div>
+      <div class="bar" style="height:${a.count ? Math.max(6, Math.round(a.count / maxAct * 96)) : 4}px"></div>
+      <div class="bar-label">${esc(a.label)}</div>
+    </div>`).join('');
+  const trendBars = d.trend.length ? d.trend.map(t => `
+    <div class="bar-col" title="${esc(t.title)} — ${t.pct}%">
+      <div class="bar-val">${t.pct}%</div>
+      <div class="bar" style="height:${Math.max(4, t.pct)}px"></div>
+      <div class="bar-label">${esc(t.label)}</div>
+    </div>`).join('') : '';
+  const topicRows = d.perTopic.map(t => `
+    <div class="topic-row" onclick="location.hash='#topic/${t.id}'">
+      <span class="tr-label">Topic ${t.id}. ${esc(t.title)}</span>
+      <span class="progress"><div style="width:${t.pct}%"></div></span>
+      <span class="tr-num">${t.done}/${t.total} · ${t.pct}%</span>
+    </div>`).join('');
+  const analysisEmpty = d.areas.length === 0;
+  return `
+  <section class="dash">
+    <h2>📊 Bảng điều khiển</h2>
+    <p class="lead">Tổng quan tiến độ ôn tập của bạn — tính từ dữ liệu lưu trên trình duyệt.</p>
+    <div class="dash-stats">
+      <div class="dash-stat">
+        <span class="ds-label">Từ đã thuộc</span>
+        <b class="ds-num">${d.learnedCountTotal}/${d.totalTerms}</b>
+        <span class="ds-sub">${d.totalTerms ? Math.round(d.learnedCountTotal / d.totalTerms * 100) : 0}% từ vựng · Ngữ pháp ${d.grammarDone}/${d.grammarTotal} bài</span>
+      </div>
+      <div class="dash-stat">
+        <span class="ds-label">Đề đã làm</span>
+        <b class="ds-num">${d.attempts.length}</b>
+        <span class="ds-sub">${d.nFinal} Final Test · ${d.nMock} đề trộn</span>
+      </div>
+      <div class="dash-stat">
+        <span class="ds-label">Điểm trung bình</span>
+        <b class="ds-num">${pct(d.avgPct)}</b>
+        <span class="ds-sub">${d.attempts.length ? `từ ${d.attempts.length} lần nộp` : 'chưa có lần nộp nào'}</span>
+      </div>
+      <div class="dash-stat">
+        <span class="ds-label">Điểm cao nhất</span>
+        <b class="ds-num">${pct(d.bestPct)}</b>
+        <span class="ds-sub">${d.lastAttempt ? 'gần nhất: ' + fmtDate(d.lastAttempt.date) : 'chưa có lần nộp nào'}</span>
+      </div>
+    </div>
+    <div class="dash-grid">
+      <div class="dash-card">
+        <h3>Hoạt động 7 ngày qua</h3>
+        <div class="bars">${activityBars}</div>
+        <div class="streak-line">${d.streak > 0
+          ? `🔥 Streak: ${d.streak} ngày liên tiếp làm đề — giữ vững nhé!`
+          : 'Chưa có streak — làm một đề hôm nay để bắt đầu!'}</div>
+      </div>
+      <div class="dash-card">
+        <h3>Xu hướng điểm số</h3>
+        ${d.trend.length
+          ? `<div class="bars">${trendBars}</div><p class="hint">8 lần nộp gần nhất (cũ → mới).</p>`
+          : '<p class="empty">Chưa có lần nộp nào — làm xong một đề, điểm của bạn sẽ hiện ở đây.</p>'}
+      </div>
+    </div>
+    <div class="dash-card">
+      <h3>Tiến độ từ vựng theo topic</h3>
+      <p class="hint">Bấm vào một topic để mở flashcard của topic đó.</p>
+      ${topicRows || '<p class="empty">Chưa tải được dữ liệu từ vựng.</p>'}
+    </div>
+    <div class="dash-grid">
+      <div class="dash-card">
+        <h3>💪 Điểm mạnh</h3>
+        ${analysisEmpty
+          ? '<p class="empty">Chưa có dữ liệu — làm một đề để xem phân tích.</p>'
+          : swListHtml(d.strong, 'strong')}
+      </div>
+      <div class="dash-card">
+        <h3>🎯 Điểm yếu — cần ôn lại</h3>
+        ${analysisEmpty
+          ? `<p class="empty">Chưa có dữ liệu — làm một đề để xem phân tích.</p>
+             <button class="btn primary" onclick="location.hash='#exam'">Làm một đề thử →</button>`
+          : swListHtml(d.weak, 'weak')}
+      </div>
+    </div>
+  </section>`;
+}
+
 /* ---------------- Home ---------------- */
 function renderHome() {
   setCrumbs([{ label: 'Trang chủ', hash: '' }]);
@@ -153,7 +365,8 @@ function renderHome() {
   const attempts = loadJSON(HISTORY_KEY);
   const nAttempts = Array.isArray(attempts) ? attempts.length : 0;
   app.innerHTML = `
-    <h2>Chọn lớp học</h2>
+    ${dashboardHtml()}
+    <h2 style="margin-top:28px">Chọn lớp học</h2>
     <p class="lead">Ôn tập Tiếng Anh chuyên ngành theo giáo trình — học từ vựng bằng flashcard, làm bài tập từng topic, rồi làm đề thi thử.</p>
     <div class="grid home-grid">
       <div class="card" onclick="location.hash='#class'">

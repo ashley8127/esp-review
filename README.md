@@ -153,7 +153,10 @@ chỉ đổi sang tông tối dịu hơn.
 ## Dữ liệu
 
 - `data/vocab.json` — 356 từ vựng, 12 topic (từ + giải nghĩa tiếng Anh + ví dụ).
-- `data/vi-gloss.json` — nghĩa tiếng Việt cho 356 từ.
+  Giải nghĩa tiếng Anh lấy theo đúng bảng từ vựng "IT's specific vocabularies"
+  trong giáo trình, không bịa thêm.
+- `data/vi-gloss.json` — nghĩa tiếng Việt cho 356 từ, theo đúng cột Vietnamese
+  của bảng từ vựng trong giáo trình.
 - `data/topic-exercises.json` — 65 bài tập từng topic trích từ giáo trình.
 - `data/exam.json` — đề Final Test EIT + đáp án mẫu.
 - `data/mock-pool.json` — nguồn trộn đề luyện: 12 bài đọc chính trong giáo trình

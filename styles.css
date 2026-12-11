@@ -206,8 +206,24 @@ p.lead { color: var(--muted); margin-top: 0; }
 .flashcard .face.back { transform: rotateY(180deg); -webkit-transform: rotateY(180deg); }
 .flashcard:hover .face { border-color: var(--accent); }
 .flashcard.learned .face { border-color: var(--green); }
+
+/* Card-switch animation (outer stage only — the 3D flip lives on
+   .flashcard-inner, so the two never fight). Out: quick slide + fade
+   in the navigation direction. In: one-shot keyframe entrance. */
+.flashcard { transition: transform .16s ease-in, opacity .16s ease-in; }
+.flashcard.switch-out-left { transform: translateX(-56px); opacity: 0; }
+.flashcard.switch-out-right { transform: translateX(56px); opacity: 0; }
+.flashcard.switch-out-fade { transform: scale(.96); opacity: 0; }
+@keyframes card-in-right { from { transform: translateX(56px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes card-in-left { from { transform: translateX(-56px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes card-in-fade { from { transform: scale(.96); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.flashcard.switch-in-right { animation: card-in-right .3s ease-out; }
+.flashcard.switch-in-left { animation: card-in-left .3s ease-out; }
+.flashcard.switch-in-fade { animation: card-in-fade .3s ease-out; }
 @media (prefers-reduced-motion: reduce) {
   .flashcard-inner { transition: none; }
+  .flashcard { transition: none; }
+  .flashcard.switch-in-right, .flashcard.switch-in-left, .flashcard.switch-in-fade { animation: none; }
 }
 .fc-kicker { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 20px; font-weight: 700; }
 .fc-term { font-size: 44px; font-weight: 800; line-height: 1.25; letter-spacing: -.02em; }

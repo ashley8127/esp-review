@@ -485,6 +485,11 @@ function renderVocabTab() {
   const key = topic.key + '::' + term.term;
   const isLearned = !!learned[key];
   const vi = glossFor(topic.key, term.term);
+  /* One-shot entrance animation after a card switch (consumed once). */
+  const switchCls = deck.switchDir === 'next' ? ' switch-in-right'
+    : deck.switchDir === 'prev' ? ' switch-in-left'
+    : deck.switchDir === 'shuffle' ? ' switch-in-fade' : '';
+  deck.switchDir = null;
   body.innerHTML = `
     <div class="toolbar">
       <button class="btn ${lessonFilter === 'all' ? 'active' : ''}" onclick="setFilter('all')">Tất cả (${topic.terms.length})</button>
@@ -493,7 +498,7 @@ function renderVocabTab() {
       <span class="hint">Bấm vào thẻ để lật.</span>
     </div>
     <div class="deck">
-      <div class="flashcard${deck.flipped ? ' flipped' : ''}${isLearned ? ' learned' : ''}" onclick="flipCard()">
+      <div class="flashcard${deck.flipped ? ' flipped' : ''}${isLearned ? ' learned' : ''}${switchCls}" onclick="flipCard()">
        <div class="flashcard-inner">
         <div class="face front">
           <div class="fc-kicker">Topic ${topic.id} · ${esc(topic.title)}</div>
@@ -532,26 +537,52 @@ function flipCard() {
   const card = document.querySelector('.flashcard');
   if (card) card.classList.toggle('flipped', deck.flipped);
 }
-function deckPrev() {
+/* Card switch: animate the outgoing card out, swap content, animate the
+   new card in. Runs on the outer .flashcard stage so it never fights the
+   3D flip, which lives on .flashcard-inner. */
+function switchDeck(dir, mutate) {
   if (!deck || !deck.order.length) return;
-  deck.idx = (deck.idx - 1 + deck.order.length) % deck.order.length;
+  if (deck.switching) return;
+  const card = document.querySelector('.flashcard');
+  /* Snap a flipped card back to its front face instantly so the flip-back
+     (0.55s) does not play underneath the 0.16s slide-out. */
+  if (card && card.classList.contains('flipped')) {
+    const inner = card.querySelector('.flashcard-inner');
+    if (inner) inner.style.transition = 'none';
+    card.classList.remove('flipped');
+    void card.offsetWidth; /* force reflow so the snap applies */
+    if (inner) inner.style.transition = '';
+  }
   deck.flipped = false;
-  renderVocabTab();
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!card || reduced) { mutate(); renderVocabTab(); return; }
+  deck.switching = true;
+  deck.switchDir = dir;
+  card.classList.add(dir === 'next' ? 'switch-out-left'
+    : dir === 'prev' ? 'switch-out-right' : 'switch-out-fade');
+  setTimeout(() => {
+    mutate();
+    deck.switching = false;
+    renderVocabTab();
+  }, 170);
+}
+function deckPrev() {
+  switchDeck('prev', () => {
+    deck.idx = (deck.idx - 1 + deck.order.length) % deck.order.length;
+  });
 }
 function deckNext() {
-  if (!deck || !deck.order.length) return;
-  deck.idx = (deck.idx + 1) % deck.order.length;
-  deck.flipped = false;
-  renderVocabTab();
+  switchDeck('next', () => {
+    deck.idx = (deck.idx + 1) % deck.order.length;
+  });
 }
 function deckShuffle() {
-  if (!deck || !deck.order.length) return;
-  const cur = deck.order[deck.idx];
-  deck.order = shuffle(deck.order);
-  deck.idx = deck.order.indexOf(cur);
-  deck.flipped = false;
-  deck.shuffled = true;
-  renderVocabTab();
+  switchDeck('shuffle', () => {
+    const cur = deck.order[deck.idx];
+    deck.order = shuffle(deck.order);
+    deck.idx = deck.order.indexOf(cur);
+    deck.shuffled = true;
+  });
 }
 function deckMarkLearned() {
   if (!deck || !deck.order.length) return;

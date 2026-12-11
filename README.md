@@ -64,6 +64,8 @@ Mỗi topic là một bài học với hai phần:
   Mặt trước: từ tiếng Anh. Mặt sau: nghĩa tiếng Việt + giải nghĩa tiếng Anh + ví dụ.
   Có nút Trước / Sau, Xáo trộn, tiến độ "x / n" trong topic, nút "Đã thuộc" cho từng từ,
   kèm lọc "Tất cả / Chưa thuộc". Tiến độ "Đã thuộc" lưu trong trình duyệt.
+  Thẻ có hiệu ứng lật 3D khi bấm và hiệu ứng trượt/mờ khi chuyển thẻ (Sau: vào từ phải,
+  Trước: vào từ trái, Xáo trộn: mờ dần; tắt khi hệ thống bật giảm chuyển động).
 - **Bài tập**: bài tập trong giáo trình của topic đó (trắc nghiệm bấm chọn, chấm đúng/sai ngay;
   câu hỏi mở có nút "Xem đáp án"). Cả 12 topic đều có bài tập.
 

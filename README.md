@@ -61,7 +61,9 @@ backend, không thư viện biểu đồ (cột vẽ bằng CSS thuần).
 Mỗi topic là một bài học với hai phần:
 
 - **Từ vựng — flashcard kiểu Quizlet**: một thẻ một từ, bấm để lật.
-  Mặt trước: từ tiếng Anh. Mặt sau: nghĩa tiếng Việt + giải nghĩa tiếng Anh + ví dụ.
+  Mặt trước (từ vựng): ảnh minh họa ở trên, từ tiếng Anh ở dưới — bố cục gọn,
+  ảnh rồi mới tới từ. Mặt sau (nghĩa): nghĩa tiếng Việt + giải nghĩa tiếng Anh + ví dụ,
+  chỉ có chữ, không có ảnh.
   Có nút Trước / Sau, Xáo trộn, tiến độ "x / n" trong topic, nút "Đã thuộc" cho từng từ,
   kèm lọc "Tất cả / Chưa thuộc". Tiến độ "Đã thuộc" lưu trong trình duyệt.
 - **Bài tập**: bài tập trong giáo trình của topic đó (trắc nghiệm bấm chọn, chấm đúng/sai ngay;
@@ -183,6 +185,15 @@ chỉ đổi sang tông tối dịu hơn.
   trong giáo trình, không bịa thêm.
 - `data/vi-gloss.json` — nghĩa tiếng Việt cho 356 từ, theo đúng cột Vietnamese
   của bảng từ vựng trong giáo trình.
+- `data/vocab-images.json` — ảnh minh họa cho flashcard: map `{"từ": "URL ảnh"}`,
+  đủ 332/332 từ riêng (356 lượt xuất hiện). Ảnh lấy từ **Wikimedia Commons**
+  (ảnh công khai, giấy phép tự do, đường dẫn ổn định dạng
+  `thumb.wikimedia.org/...`, không tự vẽ, không lấy ảnh từ blog/shop);
+  mỗi URL đều đã kiểm chứng trả về ảnh thật (HTTP 200 + content-type image).
+  Ảnh chỉ hiện ở **mặt trước** của flashcard (ảnh ở trên, từ tiếng Anh ở dưới),
+  tải lười (`loading="lazy"`); nếu một ảnh lỗi khi tải thì thẻ tự ẩn ảnh đi
+  và chỉ hiện chữ — không bao giờ hiện icon ảnh vỡ. Từ nào không có ảnh
+  thì mặt trước chỉ hiện từ như cũ.
 - `data/topic-exercises.json` — 65 bài tập từng topic trích từ giáo trình.
 - `data/exam.json` — đề Final Test EIT + đáp án mẫu.
 - `data/mock-pool.json` — nguồn trộn đề luyện: 12 bài đọc chính trong giáo trình

@@ -210,6 +210,11 @@ p.lead { color: var(--muted); margin-top: 0; }
   .flashcard-inner { transition: none; }
 }
 .fc-kicker { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 20px; font-weight: 700; }
+.face.front .fc-kicker { margin-bottom: 12px; }
+.fc-img {
+  width: 100%; max-width: 560px; max-height: 210px; object-fit: contain;
+  background: var(--surface-tint); border-radius: 18px; margin-bottom: 18px;
+}
 .fc-term { font-size: 44px; font-weight: 800; line-height: 1.25; letter-spacing: -.02em; }
 .fc-hint { margin-top: 24px; font-size: 14px; color: var(--muted); }
 .fc-vi { font-size: 32px; font-weight: 800; color: var(--accent-dark); margin-bottom: 16px; letter-spacing: -.01em; }
@@ -361,6 +366,7 @@ html[data-theme="dark"] .context-box { border-color: #713f12; }
   .grid { grid-template-columns: 1fr; }
   input.blank { width: 120px; }
   .fc-term { font-size: 34px; }
+  .fc-img { max-height: 150px; margin-bottom: 12px; }
   .flashcard, .flashcard-inner { min-height: 340px; }
   .flashcard .face { padding: 32px 20px; }
 }

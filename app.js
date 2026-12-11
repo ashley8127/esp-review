@@ -5,13 +5,14 @@
 const app = document.getElementById('app');
 const crumbs = document.getElementById('crumbs');
 
-let DATA = { vocab: null, gloss: null, exercises: null, exam: null, pool: null, grammar: null };
+let DATA = { vocab: null, gloss: null, exercises: null, exam: null, pool: null, grammar: null, images: null };
 
 /* Lazy loading: each JSON is fetched once, on first use, and cached in DATA. */
 const DATA_URLS = {
   vocab: 'data/vocab.json', gloss: 'data/vi-gloss.json',
   exercises: 'data/topic-exercises.json', exam: 'data/exam.json',
   pool: 'data/mock-pool.json', grammar: 'data/grammar.json',
+  images: 'data/vocab-images.json',
 };
 const DATA_PROMISES = {};
 function ensureData(...keys) {
@@ -127,7 +128,7 @@ async function route() {
   const needs = {
     '': ['vocab', 'grammar', 'exercises', 'exam'], // home dashboard reads all of these
     'class': ['vocab'],
-    'topic': ['vocab', 'gloss', 'exercises'],
+    'topic': ['vocab', 'gloss', 'exercises', 'images'],
     'exam': ['exam', 'pool', 'vocab', 'gloss'],
     'grammar': ['vocab', 'exercises', 'grammar'],
   };
@@ -457,6 +458,11 @@ function glossFor(topicKey, term) {
   return DATA.gloss && DATA.gloss[topicKey] ? (DATA.gloss[topicKey][term] || '') : '';
 }
 
+/* Illustration image for a term (Wikimedia Commons, public). Empty when none. */
+function imageFor(term) {
+  return DATA.images ? (DATA.images[term] || '') : '';
+}
+
 /* ---- Flashcards (Quizlet-style): one card at a time, click to flip ---- */
 function buildDeck(topic) {
   const learned = loadJSON(LEARNED_KEY);
@@ -485,6 +491,7 @@ function renderVocabTab() {
   const key = topic.key + '::' + term.term;
   const isLearned = !!learned[key];
   const vi = glossFor(topic.key, term.term);
+  const img = imageFor(term.term);
   body.innerHTML = `
     <div class="toolbar">
       <button class="btn ${lessonFilter === 'all' ? 'active' : ''}" onclick="setFilter('all')">Tất cả (${topic.terms.length})</button>
@@ -496,6 +503,7 @@ function renderVocabTab() {
       <div class="flashcard${deck.flipped ? ' flipped' : ''}${isLearned ? ' learned' : ''}" onclick="flipCard()">
        <div class="flashcard-inner">
         <div class="face front">
+          ${img ? `<img class="fc-img" src="${esc(img)}" alt="Minh họa: ${esc(term.term)}" loading="lazy" onerror="this.remove()">` : ''}
           <div class="fc-kicker">Topic ${topic.id} · ${esc(topic.title)}</div>
           <div class="fc-term">${esc(term.term)}</div>
           ${isLearned ? '<div class="badge-learned">Đã thuộc ✓</div>' : ''}

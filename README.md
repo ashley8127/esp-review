@@ -174,6 +174,24 @@ Lấy key miễn phí tại [Google AI Studio](https://aistudio.google.com/apike
 Nếu chưa có key hoặc gọi API lỗi, web hiện thông báo rõ ràng và tự động dùng lại
 tự chấm Đúng/Sai ở từng câu — mọi tính năng khác vẫn chạy bình thường.
 
+#### Lấy key miễn phí của riêng bạn (dành cho người dùng khác)
+
+Key chấm AI trên máy của chủ repo chỉ dùng được trên máy đó — người khác
+mở web lên sẽ cần key Gemini của riêng mình (miễn phí, lấy trong 1 phút).
+Không cần key vẫn học và làm đề bình thường, chỉ chấm bằng tự chấm Đúng/Sai.
+
+1. Mở [Google AI Studio](https://aistudio.google.com/apikey) và đăng nhập
+   bằng tài khoản Google của bạn.
+2. Bấm **Get API key** (hoặc **Create API key**) để tạo một key mới,
+   rồi bấm biểu tượng copy để sao chép key.
+3. Mở web học, vào mục **Cài đặt chấm AI (Gemini)**, dán key vào ô
+   và bấm lưu — từ đó nút "Chấm bằng AI" và chatbot "Hỏi về đáp án"
+   chạy bằng key của bạn.
+4. Key miễn phí của Google có giới hạn lượt dùng mỗi ngày, nhưng chấm bài
+   ôn thi thì thoải mái. Key chỉ lưu trong trình duyệt của bạn
+   (localStorage), không gửi đi đâu khác ngoài API của Google.
+   **Không chia sẻ key của bạn lên mạng hay đưa vào repo công khai.**
+
 ### Giao diện sáng/tối
 
 Nút 🌙/☀️ ở góc trên bên phải. Lựa chọn được lưu trong trình duyệt;

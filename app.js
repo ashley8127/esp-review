@@ -108,6 +108,9 @@ async function init() {
     if (btn) btn.textContent = document.fullscreenElement ? '⛶ Thoát toàn màn hình' : '⛶ Toàn màn hình';
   });
   setInterval(tickTimers, 1000);
+  if (typeof MutationObserver !== 'undefined' && app) {
+    new MutationObserver(() => observeReveals(app)).observe(app, { childList: true, subtree: true });
+  }
   route();
   window.addEventListener('hashchange', route);
 }
@@ -143,6 +146,35 @@ async function route() {
   if (page === 'history' && arg) return renderHistoryDetail(arg);
   if (page === 'history') return renderHistory();
   return renderHome();
+}
+
+/* ---------------- Scroll reveal (home page) ----------------
+   Elements with .reveal fade + slide up as they enter the viewport.
+   A MutationObserver on #app picks up dynamically rendered content
+   (the dashboard re-renders after data loads). If the browser has no
+   IntersectionObserver (or the QA harness stub), everything is shown
+   immediately instead of staying hidden. */
+let revealObserver = null;
+function observeReveals(root) {
+  const scope = root || document;
+  if (!scope.querySelectorAll) return;
+  // Plain '.reveal' selector + JS filtering (works in real browsers and in
+  // minimal DOM stubs that don't support :not() selectors).
+  const els = Array.from(scope.querySelectorAll('.reveal'))
+    .filter(el => !el.classList.contains('revealed') && el.getAttribute('data-reveal-observed') === null);
+  if (!els.length) return;
+  if (typeof IntersectionObserver === 'undefined') {
+    els.forEach(el => el.classList.add('revealed'));
+    return;
+  }
+  if (!revealObserver) {
+    revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) { en.target.classList.add('revealed'); revealObserver.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  }
+  els.forEach(el => { el.setAttribute('data-reveal-observed', '1'); revealObserver.observe(el); });
 }
 
 /* ---------------- Home dashboard: stats + strengths/weaknesses ----------------
@@ -298,55 +330,55 @@ function dashboardHtml() {
     <h2>📊 Bảng điều khiển</h2>
     <p class="lead">Tổng quan tiến độ ôn tập của bạn — tính từ dữ liệu lưu trên trình duyệt.</p>
     <div class="dash-stats">
-      <div class="dash-stat">
+      <div class="dash-stat reveal" style="transition-delay:0ms">
         <span class="ds-label">Từ đã thuộc</span>
         <b class="ds-num">${d.learnedCountTotal}/${d.totalTerms}</b>
         <span class="ds-sub">${d.totalTerms ? Math.round(d.learnedCountTotal / d.totalTerms * 100) : 0}% từ vựng · Ngữ pháp ${d.grammarDone}/${d.grammarTotal} bài</span>
       </div>
-      <div class="dash-stat">
+      <div class="dash-stat reveal" style="transition-delay:60ms">
         <span class="ds-label">Đề đã làm</span>
         <b class="ds-num">${d.attempts.length}</b>
         <span class="ds-sub">${d.nFinal} Final Test · ${d.nMock} đề trộn</span>
       </div>
-      <div class="dash-stat">
+      <div class="dash-stat reveal" style="transition-delay:120ms">
         <span class="ds-label">Điểm trung bình</span>
         <b class="ds-num">${pct(d.avgPct)}</b>
         <span class="ds-sub">${d.attempts.length ? `từ ${d.attempts.length} lần nộp` : 'chưa có lần nộp nào'}</span>
       </div>
-      <div class="dash-stat">
+      <div class="dash-stat reveal" style="transition-delay:180ms">
         <span class="ds-label">Điểm cao nhất</span>
         <b class="ds-num">${pct(d.bestPct)}</b>
         <span class="ds-sub">${d.lastAttempt ? 'gần nhất: ' + fmtDate(d.lastAttempt.date) : 'chưa có lần nộp nào'}</span>
       </div>
     </div>
     <div class="dash-grid">
-      <div class="dash-card">
+      <div class="dash-card reveal" style="transition-delay:0ms">
         <h3>Hoạt động 7 ngày qua</h3>
         <div class="bars">${activityBars}</div>
         <div class="streak-line">${d.streak > 0
           ? `🔥 Streak: ${d.streak} ngày liên tiếp làm đề — giữ vững nhé!`
           : 'Chưa có streak — làm một đề hôm nay để bắt đầu!'}</div>
       </div>
-      <div class="dash-card">
+      <div class="dash-card reveal" style="transition-delay:80ms">
         <h3>Xu hướng điểm số</h3>
         ${d.trend.length
           ? `<div class="bars">${trendBars}</div><p class="hint">8 lần nộp gần nhất (cũ → mới).</p>`
           : '<p class="empty">Chưa có lần nộp nào — làm xong một đề, điểm của bạn sẽ hiện ở đây.</p>'}
       </div>
     </div>
-    <div class="dash-card">
+    <div class="dash-card reveal">
       <h3>Tiến độ từ vựng theo topic</h3>
       <p class="hint">Bấm vào một topic để mở flashcard của topic đó.</p>
       ${topicRows || '<p class="empty">Chưa tải được dữ liệu từ vựng.</p>'}
     </div>
     <div class="dash-grid">
-      <div class="dash-card">
+      <div class="dash-card reveal" style="transition-delay:0ms">
         <h3>💪 Điểm mạnh</h3>
         ${analysisEmpty
           ? '<p class="empty">Chưa có dữ liệu — làm một đề để xem phân tích.</p>'
           : swListHtml(d.strong, 'strong')}
       </div>
-      <div class="dash-card">
+      <div class="dash-card reveal" style="transition-delay:80ms">
         <h3>🎯 Điểm yếu — cần ôn lại</h3>
         ${analysisEmpty
           ? `<p class="empty">Chưa có dữ liệu — làm một đề để xem phân tích.</p>
@@ -366,34 +398,35 @@ function renderHome() {
   const nAttempts = Array.isArray(attempts) ? attempts.length : 0;
   app.innerHTML = `
     ${dashboardHtml()}
-    <h2 style="margin-top:28px">Chọn lớp học</h2>
-    <p class="lead">Ôn tập Tiếng Anh chuyên ngành theo giáo trình — học từ vựng bằng flashcard, làm bài tập từng topic, rồi làm đề thi thử.</p>
+    <h2 class="reveal" style="margin-top:28px">Chọn lớp học</h2>
+    <p class="lead reveal">Ôn tập Tiếng Anh chuyên ngành theo giáo trình — học từ vựng bằng flashcard, làm bài tập từng topic, rồi làm đề thi thử.</p>
     <div class="grid home-grid">
-      <div class="card" onclick="location.hash='#class'">
+      <div class="card reveal" style="transition-delay:0ms" onclick="location.hash='#class'">
         <div class="big">📚</div>
         <h3>Lớp học — 12 Topic</h3>
         <p>Mỗi topic là một bài học: học từ vựng bằng flashcard (nghĩa tiếng Việt, giải nghĩa tiếng Anh, ví dụ), sau đó làm bài tập trong giáo trình.</p>
         <div class="meta">${DATA.vocab ? `12 topic · ${totalTerms} từ vựng` : 'Đang tải dữ liệu…'} · Đã thuộc ${learned} từ</div>
       </div>
-      <div class="card" onclick="location.hash='#exam'">
+      <div class="card reveal" style="transition-delay:70ms" onclick="location.hash='#exam'">
         <div class="big">📝</div>
         <h3>Lớp ôn thi — Final Test EIT</h3>
         <p>Làm thẳng trên web theo đúng form đề Final Test: từ vựng, đọc hiểu, ngữ pháp, speaking &amp; writing. Có đáp án, tự chấm và chấm bằng AI.</p>
         <div class="meta">${DATA.exam ? `${DATA.exam.title} · ${DATA.exam.total_points} điểm` : 'Đang tải dữ liệu…'} · Có thêm đề luyện tổng hợp</div>
       </div>
-      <div class="card" onclick="location.hash='#grammar'">
+      <div class="card reveal" style="transition-delay:140ms" onclick="location.hash='#grammar'">
         <div class="big">✍️</div>
         <h3>Lớp Ngữ pháp</h3>
         <p>Ngữ pháp từng topic trong giáo trình: giải thích ngắn gọn + ví dụ, rồi làm bài tập ngữ pháp — chấm bằng AI theo nghĩa.</p>
         <div class="meta">${grammarStats().total ? `12 chuyên đề · ${grammarStats().total} bài tập · Đã làm ${grammarStats().done}` : 'Đang tải dữ liệu…'}</div>
       </div>
-      <div class="card" onclick="location.hash='#history'">
+      <div class="card reveal" style="transition-delay:210ms" onclick="location.hash='#history'">
         <div class="big">🕘</div>
         <h3>Lịch sử làm bài</h3>
         <p>Xem lại các lần đã nộp bài: điểm số, từng câu hỏi và câu trả lời của bạn kèm đáp án mẫu.</p>
         <div class="meta">${nAttempts ? `${nAttempts} lần đã nộp` : 'Chưa có lần nộp nào'}</div>
       </div>
     </div>`;
+  observeReveals(app);
 }
 
 /* ---------------- Class: topic grid ---------------- */

@@ -463,3 +463,13 @@ html[data-theme="dark"] .context-box { border-color: #713f12; }
 .rule-card h4 { margin: 0 0 6px; color: var(--accent-dark); }
 .rule-card p { margin: 0 0 6px; line-height: 1.6; }
 .rule-ex { background: var(--surface-tint); border-radius: 10px; padding: 10px 12px; font-size: 14.5px; }
+
+/* Scroll reveal (home page): sections fade + slide up slightly as they
+   enter the viewport. Subtle and fast; .revealed is added by
+   IntersectionObserver in app.js. Stagger comes from inline
+   transition-delay on each element. */
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity .45s ease-out, transform .45s ease-out; }
+.reveal.revealed { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}

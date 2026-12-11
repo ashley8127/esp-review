@@ -31,6 +31,28 @@ function loadingHtml(msg) {
   return `<div class="loading"><div class="spinner"></div><p>${esc(msg || 'Đang tải dữ liệu…')}</p></div>`;
 }
 
+/* Friendly data-load failure message. Most "cannot load data" reports mean
+   the page was opened the wrong way: either index.html was double-clicked
+   (file:// — the browser blocks fetch from local files) or the local
+   server was started in the wrong folder (data/*.json 404s). Tell the user
+   exactly how to open the app instead of a bare error line. */
+function dataLoadErrorHtml(what) {
+  const isFile = location.protocol === 'file:';
+  return `<div class="card" style="max-width:640px;margin:24px auto;text-align:left">
+    <h3>Không tải được ${esc(what)}.</h3>
+    <p>${isFile
+      ? 'Bạn đang mở file <b>index.html</b> trực tiếp nên trình duyệt chặn tải dữ liệu. Web này cần chạy qua máy chủ local.'
+      : 'Máy chủ local không tìm thấy file dữ liệu — có thể bạn đã bật server nhầm thư mục.'}</p>
+    <p><b>Cách mở đúng:</b></p>
+    <ol style="line-height:1.9">
+      <li>Mở Terminal (Mac) hoặc Command Prompt (Windows) <b>trong thư mục esp-review</b> — thư mục chứa file index.html.</li>
+      <li>Chạy lệnh: <code>python3 -m http.server 8000</code><br><span style="opacity:.75">(Windows không có python3 thì dùng <code>python -m http.server 8000</code>)</span></li>
+      <li>Mở trình duyệt vào: <code>http://localhost:8000</code> — đừng mở file index.html trực tiếp.</li>
+    </ol>
+    <p style="opacity:.75">Nếu đã làm đúng các bước trên mà vẫn lỗi, kiểm tra lại Terminal có báo lỗi gì không rồi gửi ảnh chụp cho người quản trị repo.</p>
+  </div>`;
+}
+
 const LEARNED_KEY = 'esp-learned';   // { "Topic01::term": true }
 const EXAM_KEY = 'esp-exam';         // final test state
 const MOCK_KEY = 'esp-mock';         // { exam, answers, marks, ai, checked, startedAt }
@@ -119,6 +141,13 @@ async function init() {
   setInterval(tickTimers, 1000);
   if (typeof MutationObserver !== 'undefined' && app) {
     new MutationObserver(() => observeReveals(app)).observe(app, { childList: true, subtree: true });
+  }
+  if (location.protocol === 'file:') {
+    const warn = document.createElement('div');
+    warn.className = 'card';
+    warn.style.cssText = 'max-width:640px;margin:16px auto;text-align:left';
+    warn.innerHTML = '<b>Bạn đang mở file trực tiếp.</b> Web này cần chạy qua máy chủ local mới tải được dữ liệu: mở Terminal trong thư mục esp-review, chạy <code>python3 -m http.server 8000</code>, rồi vào <code>http://localhost:8000</code>.';
+    app.parentNode.insertBefore(warn, app);
   }
   route();
   window.addEventListener('hashchange', route);
@@ -472,7 +501,7 @@ function learnedCount(topic) {
 
 function renderClass() {
   setCrumbs([{ label: 'Trang chủ', hash: '' }, { label: 'Lớp học — 12 Topic', hash: 'class' }]);
-  if (!DATA.vocab) { app.innerHTML = '<p class="empty">Không tải được dữ liệu từ vựng.</p>'; return; }
+  if (!DATA.vocab) { app.innerHTML = dataLoadErrorHtml('dữ liệu từ vựng'); return; }
   const cards = DATA.vocab.topics.map(t => {
     const done = learnedCount(t);
     const pct = t.terms.length ? Math.round(done / t.terms.length * 100) : 0;
@@ -861,7 +890,7 @@ function grammarTopicDone(topicId) {
 
 function renderGrammarHome() {
   setCrumbs([{ label: 'Trang chủ', hash: '' }, { label: 'Lớp Ngữ pháp', hash: 'grammar' }]);
-  if (!DATA.grammar) { app.innerHTML = '<p class="empty">Không tải được dữ liệu ngữ pháp.</p>'; return; }
+  if (!DATA.grammar) { app.innerHTML = dataLoadErrorHtml('dữ liệu ngữ pháp'); return; }
   const cards = DATA.grammar.topics.map(t => {
     const p = grammarTopicDone(t.id);
     const pct = p.total ? Math.round(p.done / p.total * 100) : 0;
@@ -1636,7 +1665,7 @@ function renderExam() {
       finalBlock.innerHTML = startCardHtml('final', ex, hasExamAnswers('final'));
     }
   } else {
-    finalBlock.innerHTML = '<p class="empty">Không tải được đề thi.</p>';
+    finalBlock.innerHTML = dataLoadErrorHtml('đề thi');
   }
   const mockBlock = document.getElementById('mock-block');
   if (mock && mock.exam) {

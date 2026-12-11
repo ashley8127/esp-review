@@ -213,16 +213,30 @@ Nút "Làm lại" trong lớp ôn thi sẽ xóa bài làm của đề đó.
 
 ## Hiệu năng
 
-- **Tải dữ liệu lười (lazy loading)**: trang chủ chỉ tải `vocab.json`; mỗi trang chỉ tải
-  đúng file dữ liệu nó cần (lớp học: vocab + gloss + exercises; ôn thi: exam + pool + vocab;
-  ngữ pháp: grammar + exercises). Dữ liệu đã tải được giữ trong bộ nhớ nên mở lại là tức thì;
-  đang tải thì hiện trạng thái loading thay vì trang trắng.
+- **Vẽ trang trước, tải dữ liệu sau**: mỗi trang chỉ chặn đợi đúng file dữ liệu mà lần vẽ
+  đầu tiên cần — trang chủ không đợi file nào (vẽ ngay từ dữ liệu đã lưu trong trình duyệt,
+  rồi tải nền và tự làm mới khi xong); lớp học: `vocab.json` (73KB); topic: vocab + gloss
+  (~88KB); ôn thi: chỉ `exam.json` (12KB); ngữ pháp: grammar + exercises (~45KB). Trước đây
+  trang chủ phải đợi ~156KB và trang ôn thi ~250KB mới vẽ. Các file còn lại (vd `mock-pool.json`
+  108KB) chỉ tải nền hoặc khi thật sự cần (bấm "Tạo đề mới").
+- **JSON đã rút gọn (minified)**: các file dữ liệu bỏ khoảng trắng thừa, tổng cộng nhẹ hơn
+  ~46KB so với bản format đẹp (vd `vocab.json` 93KB → 73KB, `mock-pool.json` 127KB → 108KB).
+  Nội dung không đổi; `python http.server` không nén gzip nên số byte này là thật.
+- **Dữ liệu tải một lần, giữ trong bộ nhớ**: mỗi file JSON chỉ fetch + parse đúng 1 lần
+  trong cả phiên (đo bằng harness: 6 file, 293KB → 247KB sau khi minify, mỗi file 1 lần).
+- **localStorage chỉ parse 1 lần mỗi key**: trạng thái bài làm/từ đã thuộc/ngữ pháp/lịch sử
+  được cache trong bộ nhớ sau lần đọc đầu (ghi qua `saveJSON` mới cập nhật cache). Trước đây
+  một lần vẽ trang chủ parse lại state ~76 lần (vd state ngữ pháp ~50 lần); giờ còn ~4 lần
+  parse cho cả phiên.
 - **Chấm AI gộp**: tất cả câu mở của một đề (hoặc một chuyên đề ngữ pháp) chấm trong
   **1 lần gọi Gemini** thay vì 1 lần gọi mỗi câu.
 - **Ít re-render**: tự chấm, chấm ngữ pháp, chấm AI và chatbot chỉ cập nhật đúng câu/bảng điểm
   bị thay đổi — không vẽ lại toàn bộ trang, không mất vị trí cuộn hay vị trí con trỏ khi đang gõ.
-- **Autosave có debounce**: bài làm tự lưu sau 400ms ngừng gõ; nộp bài/chấm AI luôn đồng bộ
-  nội dung đang gõ trước khi tính điểm, nên không mất chữ.
+- **Autosave có debounce**: bài làm tự lưu sau 400ms ngừng gõ — cả ô điền từ ngữ pháp cũng
+  vậy (trước đây mỗi phím gõ là một lần ghi toàn bộ state ra localStorage); nộp bài/chấm AI
+  luôn đồng bộ nội dung đang gõ trước khi tính điểm, nên không mất chữ.
+- **Đo được (harness QA, toàn bộ luồng người dùng)**: 40/40 kiểm tra đạt, chạy hết ~0,3s;
+  số lần fetch dữ liệu không tăng sau tối ưu (vẫn 6 file, mỗi file 1 lần).
 
 ## Quy trình làm việc với repo
 

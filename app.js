@@ -48,10 +48,18 @@ const MOCK_PFX = { explain: 'm1', reading: 'm2', blank: 'm3b', enabling: 'm3e', 
 let chatThread = []; // [{role:'user'|'ai', text}] — in-memory only
 let deck = null;     // flashcard deck state for the current topic
 
+/* In-memory cache for localStorage JSON state. Every read/write of exam,
+   learned-word, grammar and history state goes through loadJSON/saveJSON,
+   so one parse per key per session is enough — before this cache a single
+   home render re-parsed the grammar state ~50 times (once per topic per
+   stats call) and the exam state on every score refresh. */
+const JSON_CACHE = {};
 function loadJSON(key) {
-  try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; }
+  if (key in JSON_CACHE) return JSON_CACHE[key];
+  try { const v = JSON.parse(localStorage.getItem(key)) || {}; JSON_CACHE[key] = v; return v; }
+  catch { return {}; }
 }
-function saveJSON(key, obj) { localStorage.setItem(key, JSON.stringify(obj)); }
+function saveJSON(key, obj) { JSON_CACHE[key] = obj; localStorage.setItem(key, JSON.stringify(obj)); }
 
 function esc(s) {
   return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
@@ -127,26 +135,51 @@ async function route() {
   const mySeq = ++routeSeq;
   const hash = location.hash.replace(/^#/, '');
   const [page, arg] = hash.split('/');
-  // Lazy-load only the data each page needs; show a light loading state.
-  const needs = {
-    '': ['vocab', 'grammar', 'exercises', 'exam'], // home dashboard reads all of these
+  /* Blocking data: only what the first paint of that view needs.
+     Everything else loads in the background after first paint and is
+     cached for when the view needs it — the old code awaited every file
+     a view could ever use before painting anything (home blocked on
+     ~156KB, exam on ~250KB). Views that get background data re-render
+     only when it is safe (home has no inputs); the exam page never
+     re-renders on background load, so typing/focus is never lost. */
+  const blocking = {
+    '': [], // home renders from cache/localStorage; data fills in behind
     'class': ['vocab'],
-    'topic': ['vocab', 'gloss', 'exercises', 'images'],
-    'exam': ['exam', 'pool', 'vocab', 'gloss'],
-    'grammar': ['vocab', 'exercises', 'grammar'],
+    'topic': ['vocab', 'gloss', 'images'],
+    'exam': ['exam'],
+    'grammar': ['exercises', 'grammar'],
   };
-  const keys = needs[page] || [];
+  const background = {
+    '': ['vocab', 'grammar', 'exercises', 'exam'],
+    'topic': ['exercises'],
+    'exam': ['pool', 'vocab', 'gloss'],
+    'grammar': [],
+    'class': [],
+  };
+  const keys = blocking[page] || [];
   if (keys.some(k => !DATA[k])) app.innerHTML = loadingHtml();
   await ensureData(...keys);
   if (mySeq !== routeSeq) return; // user navigated away while loading
-  if (page === 'class') return renderClass();
-  if (page === 'topic' && arg) return renderLesson(parseInt(arg, 10));
-  if (page === 'exam') return renderExam();
-  if (page === 'grammar' && arg) return renderGrammarTopic(parseInt(arg, 10));
-  if (page === 'grammar') return renderGrammarHome();
-  if (page === 'history' && arg) return renderHistoryDetail(arg);
-  if (page === 'history') return renderHistory();
-  return renderHome();
+  if (page === 'class') renderClass();
+  else if (page === 'topic' && arg) renderLesson(parseInt(arg, 10));
+  else if (page === 'exam') renderExam();
+  else if (page === 'grammar' && arg) renderGrammarTopic(parseInt(arg, 10));
+  else if (page === 'grammar') renderGrammarHome();
+  else if (page === 'history' && arg) renderHistoryDetail(arg);
+  else if (page === 'history') renderHistory();
+  else renderHome();
+  const bg = background[page] || [];
+  if (bg.some(k => !DATA[k])) {
+    ensureData(...bg).then(() => {
+      if (mySeq !== routeSeq) return;
+      if (page === '') renderHome();
+      else if (page === 'topic') {
+        const tabEx = document.getElementById('tab-ex');
+        if (tabEx && tabEx.classList.contains('active')) renderExerciseTab();
+      }
+      // exam/class/grammar: background data is cached for later use only.
+    });
+  }
 }
 
 /* ---------------- Scroll reveal (home page) ----------------
@@ -397,6 +430,7 @@ function renderHome() {
   const learned = Object.keys(loadJSON(LEARNED_KEY)).length;
   const attempts = loadJSON(HISTORY_KEY);
   const nAttempts = Array.isArray(attempts) ? attempts.length : 0;
+  const gs = grammarStats(); // compute once (was 3x per render)
   app.innerHTML = `
     ${dashboardHtml()}
     <h2 class="reveal" style="margin-top:28px">Chọn lớp học</h2>
@@ -418,7 +452,7 @@ function renderHome() {
         <div class="big">✍️</div>
         <h3>Lớp Ngữ pháp</h3>
         <p>Ngữ pháp từng topic trong giáo trình: giải thích ngắn gọn + ví dụ, rồi làm bài tập ngữ pháp — chấm bằng AI theo nghĩa.</p>
-        <div class="meta">${grammarStats().total ? `12 chuyên đề · ${grammarStats().total} bài tập · Đã làm ${grammarStats().done}` : 'Đang tải dữ liệu…'}</div>
+        <div class="meta">${gs.total ? `12 chuyên đề · ${gs.total} bài tập · Đã làm ${gs.done}` : 'Đang tải dữ liệu…'}</div>
       </div>
       <div class="card reveal" style="transition-delay:210ms" onclick="location.hash='#history'">
         <div class="big">🕘</div>
@@ -484,7 +518,19 @@ function showLessonTab(which) {
   document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
   const tab = document.getElementById(which === 'vocab' ? 'tab-vocab' : 'tab-ex');
   if (tab) tab.classList.add('active');
-  if (which === 'vocab') renderVocabTab(); else renderExerciseTab();
+  if (which === 'vocab') { renderVocabTab(); return; }
+  // Exercises load in the background after the vocab tab paints; if the
+  // user opens this tab early, show a spinner and render when ready.
+  if (!DATA.exercises) {
+    const body = document.getElementById('lesson-body');
+    if (body) body.innerHTML = loadingHtml();
+    ensureData('exercises').then(() => {
+      const tabEx = document.getElementById('tab-ex');
+      if (tabEx && tabEx.classList.contains('active')) renderExerciseTab();
+    });
+    return;
+  }
+  renderExerciseTab();
 }
 
 function glossFor(topicKey, term) {
@@ -1269,10 +1315,15 @@ function renderGrammarSection(host, sec, st, ctx) {
   div.innerHTML = html;
   host.appendChild(div);
   div.querySelectorAll('input.blank').forEach(inp => {
+    // Debounced save (400ms, like textareas): the old code wrote the whole
+    // exam state to localStorage on every keystroke.
     inp.addEventListener('input', () => {
-      const st2 = examState(ctx.stateKey);
-      st2.answers[`${ctx.pfx.blank}-${inp.dataset.blank}`] = inp.value;
-      saveExamState(ctx.stateKey, st2);
+      clearTimeout(inp._saveTimer);
+      inp._saveTimer = setTimeout(() => {
+        const st2 = examState(ctx.stateKey);
+        st2.answers[`${ctx.pfx.blank}-${inp.dataset.blank}`] = inp.value;
+        saveExamState(ctx.stateKey, st2);
+      }, 400);
     });
   });
   const h = document.createElement('h3');
@@ -1493,9 +1544,12 @@ function buildMockExam() {
 }
 
 function mockState() { return examState(MOCK_KEY); }
-function generateMock(confirmFirst) {
+async function generateMock(confirmFirst) {
   const cur = loadJSON(MOCK_KEY);
   if (confirmFirst && cur.exam && Object.keys(cur.answers || {}).length && !confirm('Tạo đề mới sẽ xóa bài làm của đề hiện tại. Tiếp tục?')) return;
+  // Pool/vocab/gloss load in the background on the exam page; make sure
+  // they are ready before building (exam route no longer blocks on them).
+  await ensureData('pool', 'vocab', 'gloss');
   const exam = buildMockExam();
   if (!exam) { alert('Chưa tải được dữ liệu đề trộn.'); return; }
   saveJSON(MOCK_KEY, { exam, answers: {}, marks: {}, ai: {}, checked: {} });
@@ -1623,9 +1677,14 @@ function startCardHtml(type, examObj, hasAnswers) {
 }
 
 /* ---------------- 60-minute exam timer + fullscreen ---------------- */
+/* startedAt is read FRESH from localStorage (not from the loadJSON cache):
+   it is time-sensitive — the value that matters is the one on disk when the
+   tick runs, e.g. after the page was closed and reopened, or another tab
+   touched the state. One tiny parse per timer tick is negligible. */
 function examStartedAt(type) {
-  const st = examState(type === 'mock' ? MOCK_KEY : EXAM_KEY);
-  return st.startedAt || null;
+  const key = type === 'mock' ? MOCK_KEY : EXAM_KEY;
+  try { const s = JSON.parse(localStorage.getItem(key)) || {}; return s.startedAt || null; }
+  catch { return null; }
 }
 function examRemainingMs(type) {
   const s = examStartedAt(type);
